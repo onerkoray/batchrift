@@ -71,7 +71,7 @@ jobs:
           [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
           test "$REVIEWED_COMMIT" = "$GITHUB_SHA"
           gh api "repos/$GITHUB_REPOSITORY/contents/evidence/v10/day/evidence.zip?ref=$GITHUB_SHA" \
-            -H "Accept: application/vnd.github.raw+json" > endurance.zip
+            --jq .content | base64 --decode > endurance.zip
           echo "$EXPECTED  endurance.zip" | sha256sum --check --strict -
           sha256sum --check --strict SHA256SUMS
           python -m pip install dist/*.whl
