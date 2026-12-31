@@ -1,0 +1,8 @@
+<!-- batchrift-policy-v1 -->
+## BatchRift · BLOCK
+
+| Target | Result | Engine parity | Schedules | dbt runs | Elapsed |
+|---|---|---|---:|---:|---:|
+| `fct_payments` | sensitive | equal | 4 | 40 | 75717 ms |
+
+result_sensitive

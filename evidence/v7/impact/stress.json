@@ -1,0 +1,8 @@
+{
+  "kind": "synthetic_chain",
+  "models": 20000,
+  "selected": 15000,
+  "incremental": 1500,
+  "depth": 14999,
+  "seconds": 0.6676
+}

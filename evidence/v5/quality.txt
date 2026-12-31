@@ -1,0 +1,5 @@
+No broken requirements found.
+BatchRift 0.5.0
+All checks passed!
+46 files already formatted
+PASS identical Python and metadata across test and final wheels, two HTML labels updated

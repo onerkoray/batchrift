@@ -1,0 +1,4 @@
+PASS fixed | exit 0 | ::notice
+PASS broken | exit 1 | ::error
+PASS invalid | exit 2 | ::error
+PASS bad-option | exit 2 | ::error

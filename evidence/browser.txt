@@ -1,0 +1,2 @@
+PASS 1360 pixels | 16 cases, nodes, comparison picker, tabs, filters and overflow
+PASS 390 pixels | 16 cases, nodes, comparison picker, tabs, filters and overflow

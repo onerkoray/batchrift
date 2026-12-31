@@ -1,0 +1,32 @@
+{
+  "measured": {
+    "format": "batchrift.trend/1",
+    "model": "dim_territories",
+    "workload": "8f1f34237e3785d5e7689270fcc0366fc731def4f96a0b6fa68a2dec6a24c7ec",
+    "elapsed_ms": 90241,
+    "samples": 3,
+    "window": 15,
+    "minimum": 3,
+    "percent": 20,
+    "floor_ms": 250,
+    "median_ms": 115449,
+    "mad_ms": 20317,
+    "limit_ms": 176400,
+    "decision": "pass"
+  },
+  "simulated_one_ms_over": {
+    "format": "batchrift.trend/1",
+    "model": "dim_territories",
+    "workload": "8f1f34237e3785d5e7689270fcc0366fc731def4f96a0b6fa68a2dec6a24c7ec",
+    "elapsed_ms": 176401,
+    "samples": 3,
+    "window": 15,
+    "minimum": 3,
+    "percent": 20,
+    "floor_ms": 250,
+    "median_ms": 115449,
+    "mad_ms": 20317,
+    "limit_ms": 176400,
+    "decision": "block"
+  }
+}

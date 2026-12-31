@@ -1,0 +1,357 @@
+{
+  "format": "batchrift.window_probe/1",
+  "model": "fct_energy_hourly",
+  "original": "interval 48 hours",
+  "trial": "interval 49 hours",
+  "before": {
+    "format": "batchrift.matrix/1",
+    "version": "0.8.0",
+    "case_sha256": "00a1dc4dc83f0257020fdf9d5b9629f57159cca2c08b3b68f45a70be0059f766",
+    "project_sha256": "04ab449a78b20ba4dbe4a718c67293c8747d0ccaba3e1e7400a0044715bdeb2c",
+    "model": "fct_energy_hourly",
+    "packages": [],
+    "versions": {
+      "duckdb": {
+        "adapter": "1.10.1",
+        "database": "1.4.4"
+      }
+    },
+    "workers": 2,
+    "repeats": 2,
+    "dbt_runs": 10,
+    "sql_change": {
+      "status": "compared",
+      "initial_matches_refresh": true,
+      "changed": true,
+      "before_sha256": "c8419ab909c906e9308386bc368b698ac4853b0682ce9bff78656ac456301921",
+      "after_sha256": "57cb151bd588005bbee143ba5e6d168108d5c902256311f15187b57d48ef048b",
+      "changed_clauses": [
+        "select_list",
+        "where_clause"
+      ],
+      "feature_delta": {
+        "bounded_lookback": 1,
+        "lower_bound": 1
+      }
+    },
+    "checkpoints": [
+      {
+        "engine": "duckdb",
+        "task": "refresh-1",
+        "through": 1,
+        "rows": 1
+      },
+      {
+        "engine": "duckdb",
+        "task": "refresh-2",
+        "through": 2,
+        "rows": 2
+      },
+      {
+        "engine": "duckdb",
+        "task": "plan-0",
+        "through": 2,
+        "rows": 2
+      },
+      {
+        "engine": "duckdb",
+        "task": "plan-1",
+        "through": 1,
+        "rows": 1
+      },
+      {
+        "engine": "duckdb",
+        "task": "plan-1",
+        "through": 2,
+        "rows": 1
+      }
+    ],
+    "inputs": [
+      {
+        "format": "csv",
+        "sha256": "8606c8faac07bda352663a0b864c2ed9aede88bce9ce6fb85a36473e2ee495c3",
+        "rows": 5
+      },
+      {
+        "format": "csv",
+        "sha256": "661950e6f11495d1942c725454a0f2d4a2a5385d298007a0a328e664eb2d5908",
+        "rows": 3
+      },
+      {
+        "format": "parquet",
+        "sha256": "f4394b7dead074cdd8d1b6445345d70264131a1e3ed218300a7eba968407d3f9",
+        "rows": 5
+      },
+      {
+        "format": "parquet",
+        "sha256": "4df6dd5fb313c0b7297f9faf9cc32403f504160d62af8405b7e994205dd7e333",
+        "rows": 3
+      }
+    ],
+    "stream": {
+      "chunk_rows": 8192,
+      "encodings": [
+        "portable"
+      ],
+      "observed_rows": 7
+    },
+    "performance": {
+      "independent_runs": 10,
+      "reuse": false,
+      "engines": {
+        "duckdb": {
+          "calls": 10,
+          "hits": 0,
+          "skipped": 0,
+          "snapshots": 0
+        }
+      },
+      "elapsed_ms": 23914
+    },
+    "tasks": [
+      {
+        "id": "refresh-1",
+        "refresh": true,
+        "ends": [
+          1
+        ]
+      },
+      {
+        "id": "refresh-2",
+        "refresh": true,
+        "ends": [
+          2
+        ]
+      },
+      {
+        "id": "plan-0",
+        "refresh": false,
+        "ends": [
+          2
+        ],
+        "cuts": []
+      },
+      {
+        "id": "plan-1",
+        "refresh": false,
+        "ends": [
+          1,
+          2
+        ],
+        "cuts": [
+          1
+        ]
+      }
+    ],
+    "engines": {
+      "duckdb": {
+        "verdict": "sensitive",
+        "refresh_mismatches": [
+          {
+            "plan": "plan-1",
+            "through": 2,
+            "diff": {
+              "equal": false,
+              "schema_equal": true,
+              "left_rows": 2,
+              "right_rows": 1,
+              "left_only": 1,
+              "right_only": 0
+            }
+          }
+        ],
+        "schedule_differences": [
+          {
+            "left": "plan-0",
+            "right": "plan-1",
+            "through": 2
+          }
+        ]
+      }
+    },
+    "parity": "not_requested",
+    "comparisons": [],
+    "verdict": "sensitive",
+    "diagnosis": {
+      "format": "batchrift.diagnosis/1",
+      "model": "fct_energy_hourly",
+      "verdict": "sensitive",
+      "findings": 1,
+      "status": "observed",
+      "first_step": 2,
+      "witnesses": [
+        {
+          "scope": "duckdb",
+          "task": "plan-1",
+          "through": 2,
+          "kind": "missing_rows",
+          "left_only": 1,
+          "right_only": 0,
+          "cuts": [
+            1
+          ]
+        }
+      ],
+      "hypothesis": "bounded_lookback",
+      "next_check": "Check arrival delay against the reload window and test the inclusive boundary."
+    }
+  },
+  "after": {
+    "format": "batchrift.matrix/1",
+    "version": "0.8.0",
+    "case_sha256": "00a1dc4dc83f0257020fdf9d5b9629f57159cca2c08b3b68f45a70be0059f766",
+    "project_sha256": "93ff7f4be93f5fb0dfa47932fedb011f85cbded53811d564702e9d45e12596f5",
+    "model": "fct_energy_hourly",
+    "packages": [],
+    "versions": {
+      "duckdb": {
+        "adapter": "1.10.1",
+        "database": "1.4.4"
+      }
+    },
+    "workers": 2,
+    "repeats": 2,
+    "dbt_runs": 10,
+    "sql_change": {
+      "status": "compared",
+      "initial_matches_refresh": true,
+      "changed": true,
+      "before_sha256": "c8419ab909c906e9308386bc368b698ac4853b0682ce9bff78656ac456301921",
+      "after_sha256": "ea0198d25cfa011e64df499ec2d20aa24d120f32c3c9b3b395465dba309ef853",
+      "changed_clauses": [
+        "select_list",
+        "where_clause"
+      ],
+      "feature_delta": {
+        "bounded_lookback": 1,
+        "lower_bound": 1
+      }
+    },
+    "checkpoints": [
+      {
+        "engine": "duckdb",
+        "task": "refresh-1",
+        "through": 1,
+        "rows": 1
+      },
+      {
+        "engine": "duckdb",
+        "task": "refresh-2",
+        "through": 2,
+        "rows": 2
+      },
+      {
+        "engine": "duckdb",
+        "task": "plan-0",
+        "through": 2,
+        "rows": 2
+      },
+      {
+        "engine": "duckdb",
+        "task": "plan-1",
+        "through": 1,
+        "rows": 1
+      },
+      {
+        "engine": "duckdb",
+        "task": "plan-1",
+        "through": 2,
+        "rows": 2
+      }
+    ],
+    "inputs": [
+      {
+        "format": "csv",
+        "sha256": "8606c8faac07bda352663a0b864c2ed9aede88bce9ce6fb85a36473e2ee495c3",
+        "rows": 5
+      },
+      {
+        "format": "csv",
+        "sha256": "661950e6f11495d1942c725454a0f2d4a2a5385d298007a0a328e664eb2d5908",
+        "rows": 3
+      },
+      {
+        "format": "parquet",
+        "sha256": "f4394b7dead074cdd8d1b6445345d70264131a1e3ed218300a7eba968407d3f9",
+        "rows": 5
+      },
+      {
+        "format": "parquet",
+        "sha256": "4df6dd5fb313c0b7297f9faf9cc32403f504160d62af8405b7e994205dd7e333",
+        "rows": 3
+      }
+    ],
+    "stream": {
+      "chunk_rows": 8192,
+      "encodings": [
+        "portable"
+      ],
+      "observed_rows": 8
+    },
+    "performance": {
+      "independent_runs": 10,
+      "reuse": false,
+      "engines": {
+        "duckdb": {
+          "calls": 10,
+          "hits": 0,
+          "skipped": 0,
+          "snapshots": 0
+        }
+      },
+      "elapsed_ms": 20725
+    },
+    "tasks": [
+      {
+        "id": "refresh-1",
+        "refresh": true,
+        "ends": [
+          1
+        ]
+      },
+      {
+        "id": "refresh-2",
+        "refresh": true,
+        "ends": [
+          2
+        ]
+      },
+      {
+        "id": "plan-0",
+        "refresh": false,
+        "ends": [
+          2
+        ],
+        "cuts": []
+      },
+      {
+        "id": "plan-1",
+        "refresh": false,
+        "ends": [
+          1,
+          2
+        ],
+        "cuts": [
+          1
+        ]
+      }
+    ],
+    "engines": {
+      "duckdb": {
+        "verdict": "stable",
+        "refresh_mismatches": [],
+        "schedule_differences": []
+      }
+    },
+    "parity": "not_requested",
+    "comparisons": [],
+    "verdict": "stable",
+    "diagnosis": {
+      "format": "batchrift.diagnosis/1",
+      "model": "fct_energy_hourly",
+      "verdict": "stable",
+      "findings": 0,
+      "status": "no_difference"
+    }
+  }
+}

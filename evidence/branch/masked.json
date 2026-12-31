@@ -1,0 +1,357 @@
+{
+  "format": "batchrift.check/4",
+  "dag": {
+    "target": "model.branch.masked",
+    "nodes": {
+      "model.branch.accepted": {
+        "name": "accepted",
+        "materialized": "incremental",
+        "schema": "main",
+        "alias": "accepted",
+        "parents": [
+          "model.branch.events"
+        ],
+        "external": []
+      },
+      "model.branch.events": {
+        "name": "events",
+        "materialized": "view",
+        "schema": "main",
+        "alias": "events",
+        "parents": [],
+        "external": []
+      },
+      "model.branch.masked": {
+        "name": "masked",
+        "materialized": "incremental",
+        "schema": "main",
+        "alias": "masked",
+        "parents": [
+          "model.branch.accepted"
+        ],
+        "external": []
+      }
+    },
+    "comparisons": [
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [],
+        "first": [],
+        "models": {
+          "model.branch.accepted": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.branch.events": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.branch.masked": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 1,
+        "cuts": [
+          1
+        ],
+        "first": [],
+        "models": {
+          "model.branch.accepted": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.branch.events": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.branch.masked": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [
+          1
+        ],
+        "first": [
+          "model.branch.accepted"
+        ],
+        "models": {
+          "model.branch.accepted": {
+            "left_rows": 2,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 1,
+            "right_only": 0,
+            "equal": false
+          },
+          "model.branch.events": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.branch.masked": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 2,
+        "without": [],
+        "with_cut": [
+          1
+        ],
+        "after_step": 1,
+        "first": [
+          "model.branch.accepted"
+        ],
+        "models": {
+          "model.branch.accepted": {
+            "left_rows": 2,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 1,
+            "right_only": 0,
+            "equal": false
+          },
+          "model.branch.events": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.branch.masked": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      }
+    ],
+    "first_difference": {
+      "kind": "neighbor",
+      "through": 2,
+      "without": [],
+      "with_cut": [
+        1
+      ],
+      "after_step": 1,
+      "first": [
+        "model.branch.accepted"
+      ]
+    },
+    "different_comparisons": 2,
+    "verdict": "sensitive"
+  },
+  "target_verdict": "stable",
+  "sql_diff": {
+    "status": "compared",
+    "initial_matches_refresh": true,
+    "changed": false,
+    "before_sha256": "b33d1d8a3a72ee97d027d7f0132392bc36574cb57330381067bfeb178666c8b2",
+    "after_sha256": "b33d1d8a3a72ee97d027d7f0132392bc36574cb57330381067bfeb178666c8b2",
+    "changed_clauses": [],
+    "feature_delta": {}
+  },
+  "diagnosis": {
+    "status": "no_difference"
+  },
+  "packages": [],
+  "planning": {
+    "mode": "exhaustive",
+    "seed": 0,
+    "budget": null,
+    "watch": [],
+    "signals": {},
+    "estimated_dbt_runs": 10,
+    "all_partitions": true,
+    "reuse_prefixes": false,
+    "independent_dbt_runs": 10
+  },
+  "version": "0.4.0",
+  "verdict": "sensitive",
+  "model": "masked",
+  "case_sha256": "35c8b4f25ab5b4258f87576d24e0518e132c8a17730eb15f14477e8d00a324fe",
+  "project_sha256": "7802b071ab90becb3c15c70ae72fd336c023d6b87a9d34388f5a767a247f76a1",
+  "target": {
+    "schema": "main",
+    "alias": "masked",
+    "strategy": "delete+insert",
+    "nodes": [
+      "accepted",
+      "events",
+      "masked"
+    ]
+  },
+  "versions": {
+    "dbt-core": "1.10.22",
+    "dbt-duckdb": "1.10.1",
+    "duckdb": "1.4.4"
+  },
+  "key": [
+    "id"
+  ],
+  "ignored": [],
+  "steps": 2,
+  "summary": {
+    "tested_plans": 2,
+    "possible_plans": 2,
+    "plans_differing_from_refresh": 0,
+    "final_differences_from_unsplit": 0,
+    "neighbor_pairs": 1,
+    "changed_pairs": 0,
+    "dbt_runs": 10,
+    "repeat_count": 2,
+    "full_refresh_prefixes": [
+      1,
+      2
+    ]
+  },
+  "trials": [
+    {
+      "cuts": [],
+      "checkpoints": [
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        1
+      ],
+      "checkpoints": [
+        {
+          "through": 1,
+          "vs_refresh": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "after_step": 1,
+      "without": [],
+      "with": [
+        1
+      ],
+      "comparisons": [
+        {
+          "through": 2,
+          "diff": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    }
+  ]
+}

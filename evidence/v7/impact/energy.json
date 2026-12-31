@@ -1,0 +1,20 @@
+{
+  "format": "batchrift.impact/1",
+  "project": "energy_platform",
+  "total_models": 6,
+  "direct_resources": 1,
+  "changed_paths": 1,
+  "fallback_all": false,
+  "selected_models": [
+    "fct_energy_hourly",
+    "int_energy__hourly",
+    "mart_daily_energy",
+    "stg_smard__series"
+  ],
+  "incremental_models": [
+    "fct_energy_hourly"
+  ],
+  "downstream_tests": 15,
+  "removed_resources": 0,
+  "max_depth": 3
+}

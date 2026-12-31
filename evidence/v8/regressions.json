@@ -1,0 +1,742 @@
+{
+  "format": "batchrift.regressions/1",
+  "skipped": 0,
+  "duplicates": 0,
+  "events": [
+    {
+      "id": 1,
+      "project": "Subscriptions",
+      "label": "PostgreSQL 16",
+      "model": "fct_payments",
+      "revision": "c9e49899301f",
+      "verdict": "sensitive",
+      "status": "first",
+      "elapsed_ms": 101435,
+      "previous_id": null,
+      "previous_ms": null,
+      "budget": null,
+      "plans": 4,
+      "calls": 40,
+      "checks": 11,
+      "matches": 11,
+      "engine": "duckdb 1.4.4 / PostgreSQL 16.16",
+      "cause": {
+        "first_step": 2,
+        "hypothesis": "bounded_lookback",
+        "next_check": "Check arrival delay against the reload window and test the inclusive boundary.",
+        "findings": 6
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 1
+        },
+        {
+          "format": "csv",
+          "rows": 1
+        },
+        {
+          "format": "parquet",
+          "rows": 1
+        },
+        {
+          "format": "csv",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "project": "Energy platform",
+      "label": "PostgreSQL 16",
+      "model": "fct_energy_hourly",
+      "revision": "04ab449a78b2",
+      "verdict": "sensitive",
+      "status": "first",
+      "elapsed_ms": 43407,
+      "previous_id": null,
+      "previous_ms": null,
+      "budget": null,
+      "plans": 2,
+      "calls": 20,
+      "checks": 5,
+      "matches": 5,
+      "engine": "duckdb 1.4.4 / PostgreSQL 16.16",
+      "cause": {
+        "first_step": 2,
+        "hypothesis": "bounded_lookback",
+        "next_check": "Check arrival delay against the reload window and test the inclusive boundary.",
+        "findings": 2
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 5
+        },
+        {
+          "format": "csv",
+          "rows": 3
+        },
+        {
+          "format": "parquet",
+          "rows": 5
+        },
+        {
+          "format": "parquet",
+          "rows": 3
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "project": "Industrial operations",
+      "label": "PostgreSQL 16",
+      "model": "fct_energy_efficiency",
+      "revision": "53dd061f25ef",
+      "verdict": "stable",
+      "status": "first",
+      "elapsed_ms": 56672,
+      "previous_id": null,
+      "previous_ms": null,
+      "budget": null,
+      "plans": 2,
+      "calls": 20,
+      "checks": 5,
+      "matches": 5,
+      "engine": "duckdb 1.4.4 / PostgreSQL 16.16",
+      "cause": {
+        "first_step": null,
+        "hypothesis": null,
+        "next_check": null,
+        "findings": 0
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 4
+        },
+        {
+          "format": "csv",
+          "rows": 12
+        },
+        {
+          "format": "csv",
+          "rows": 12
+        },
+        {
+          "format": "parquet",
+          "rows": 4
+        },
+        {
+          "format": "parquet",
+          "rows": 16
+        },
+        {
+          "format": "parquet",
+          "rows": 16
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "project": "Territories",
+      "label": "PostgreSQL 16",
+      "model": "dim_territories",
+      "revision": "2322676cb4db",
+      "verdict": "stable",
+      "status": "first",
+      "elapsed_ms": 90840,
+      "previous_id": null,
+      "previous_ms": null,
+      "budget": null,
+      "plans": 2,
+      "calls": 20,
+      "checks": 5,
+      "matches": 5,
+      "engine": "duckdb 1.4.4 / PostgreSQL 16.16",
+      "cause": {
+        "first_step": null,
+        "hypothesis": null,
+        "next_check": null,
+        "findings": 0
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 5
+        },
+        {
+          "format": "csv",
+          "rows": 10
+        },
+        {
+          "format": "csv",
+          "rows": 10
+        },
+        {
+          "format": "parquet",
+          "rows": 5
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "project": "Subscriptions",
+      "label": "PostgreSQL 17",
+      "model": "fct_payments",
+      "revision": "c9e49899301f",
+      "verdict": "sensitive",
+      "status": "first",
+      "elapsed_ms": 66107,
+      "previous_id": null,
+      "previous_ms": null,
+      "budget": null,
+      "plans": 4,
+      "calls": 40,
+      "checks": 11,
+      "matches": 11,
+      "engine": "duckdb 1.4.4 / PostgreSQL 17.12",
+      "cause": {
+        "first_step": 2,
+        "hypothesis": "bounded_lookback",
+        "next_check": "Check arrival delay against the reload window and test the inclusive boundary.",
+        "findings": 6
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 1
+        },
+        {
+          "format": "csv",
+          "rows": 1
+        },
+        {
+          "format": "parquet",
+          "rows": 1
+        },
+        {
+          "format": "csv",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "project": "Energy platform",
+      "label": "PostgreSQL 17",
+      "model": "fct_energy_hourly",
+      "revision": "04ab449a78b2",
+      "verdict": "sensitive",
+      "status": "first",
+      "elapsed_ms": 47673,
+      "previous_id": null,
+      "previous_ms": null,
+      "budget": null,
+      "plans": 2,
+      "calls": 20,
+      "checks": 5,
+      "matches": 5,
+      "engine": "duckdb 1.4.4 / PostgreSQL 17.12",
+      "cause": {
+        "first_step": 2,
+        "hypothesis": "bounded_lookback",
+        "next_check": "Check arrival delay against the reload window and test the inclusive boundary.",
+        "findings": 2
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 5
+        },
+        {
+          "format": "csv",
+          "rows": 3
+        },
+        {
+          "format": "parquet",
+          "rows": 5
+        },
+        {
+          "format": "parquet",
+          "rows": 3
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "project": "Industrial operations",
+      "label": "PostgreSQL 17",
+      "model": "fct_energy_efficiency",
+      "revision": "53dd061f25ef",
+      "verdict": "stable",
+      "status": "first",
+      "elapsed_ms": 38979,
+      "previous_id": null,
+      "previous_ms": null,
+      "budget": null,
+      "plans": 2,
+      "calls": 20,
+      "checks": 5,
+      "matches": 5,
+      "engine": "duckdb 1.4.4 / PostgreSQL 17.12",
+      "cause": {
+        "first_step": null,
+        "hypothesis": null,
+        "next_check": null,
+        "findings": 0
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 4
+        },
+        {
+          "format": "csv",
+          "rows": 12
+        },
+        {
+          "format": "csv",
+          "rows": 12
+        },
+        {
+          "format": "parquet",
+          "rows": 4
+        },
+        {
+          "format": "parquet",
+          "rows": 16
+        },
+        {
+          "format": "parquet",
+          "rows": 16
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "project": "Territories",
+      "label": "PostgreSQL 17",
+      "model": "dim_territories",
+      "revision": "2322676cb4db",
+      "verdict": "stable",
+      "status": "first",
+      "elapsed_ms": 82899,
+      "previous_id": null,
+      "previous_ms": null,
+      "budget": null,
+      "plans": 2,
+      "calls": 20,
+      "checks": 5,
+      "matches": 5,
+      "engine": "duckdb 1.4.4 / PostgreSQL 17.12",
+      "cause": {
+        "first_step": null,
+        "hypothesis": null,
+        "next_check": null,
+        "findings": 0
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 5
+        },
+        {
+          "format": "csv",
+          "rows": 10
+        },
+        {
+          "format": "csv",
+          "rows": 10
+        },
+        {
+          "format": "parquet",
+          "rows": 5
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "project": "Subscriptions",
+      "label": "PostgreSQL 18",
+      "model": "fct_payments",
+      "revision": "c9e49899301f",
+      "verdict": "sensitive",
+      "status": "first",
+      "elapsed_ms": 90149,
+      "previous_id": null,
+      "previous_ms": null,
+      "budget": null,
+      "plans": 4,
+      "calls": 40,
+      "checks": 11,
+      "matches": 11,
+      "engine": "duckdb 1.4.4 / PostgreSQL 18.7",
+      "cause": {
+        "first_step": 2,
+        "hypothesis": "bounded_lookback",
+        "next_check": "Check arrival delay against the reload window and test the inclusive boundary.",
+        "findings": 6
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 1
+        },
+        {
+          "format": "csv",
+          "rows": 1
+        },
+        {
+          "format": "parquet",
+          "rows": 1
+        },
+        {
+          "format": "csv",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "project": "Energy platform",
+      "label": "PostgreSQL 18",
+      "model": "fct_energy_hourly",
+      "revision": "04ab449a78b2",
+      "verdict": "sensitive",
+      "status": "first",
+      "elapsed_ms": 56658,
+      "previous_id": null,
+      "previous_ms": null,
+      "budget": null,
+      "plans": 2,
+      "calls": 20,
+      "checks": 5,
+      "matches": 5,
+      "engine": "duckdb 1.4.4 / PostgreSQL 18.7",
+      "cause": {
+        "first_step": 2,
+        "hypothesis": "bounded_lookback",
+        "next_check": "Check arrival delay against the reload window and test the inclusive boundary.",
+        "findings": 2
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 5
+        },
+        {
+          "format": "csv",
+          "rows": 3
+        },
+        {
+          "format": "parquet",
+          "rows": 5
+        },
+        {
+          "format": "parquet",
+          "rows": 3
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "project": "Industrial operations",
+      "label": "PostgreSQL 18",
+      "model": "fct_energy_efficiency",
+      "revision": "53dd061f25ef",
+      "verdict": "stable",
+      "status": "first",
+      "elapsed_ms": 74916,
+      "previous_id": null,
+      "previous_ms": null,
+      "budget": null,
+      "plans": 2,
+      "calls": 20,
+      "checks": 5,
+      "matches": 5,
+      "engine": "duckdb 1.4.4 / PostgreSQL 18.7",
+      "cause": {
+        "first_step": null,
+        "hypothesis": null,
+        "next_check": null,
+        "findings": 0
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 4
+        },
+        {
+          "format": "csv",
+          "rows": 12
+        },
+        {
+          "format": "csv",
+          "rows": 12
+        },
+        {
+          "format": "parquet",
+          "rows": 4
+        },
+        {
+          "format": "parquet",
+          "rows": 16
+        },
+        {
+          "format": "parquet",
+          "rows": 16
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "project": "Territories",
+      "label": "PostgreSQL 18",
+      "model": "dim_territories",
+      "revision": "2322676cb4db",
+      "verdict": "stable",
+      "status": "first",
+      "elapsed_ms": 41467,
+      "previous_id": null,
+      "previous_ms": null,
+      "budget": null,
+      "plans": 2,
+      "calls": 20,
+      "checks": 5,
+      "matches": 5,
+      "engine": "duckdb 1.4.4 / PostgreSQL 18.7",
+      "cause": {
+        "first_step": null,
+        "hypothesis": null,
+        "next_check": null,
+        "findings": 0
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 5
+        },
+        {
+          "format": "csv",
+          "rows": 10
+        },
+        {
+          "format": "csv",
+          "rows": 10
+        },
+        {
+          "format": "parquet",
+          "rows": 5
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "project": "Territories",
+      "label": "Timing run 2",
+      "model": "dim_territories",
+      "revision": "2322676cb4db",
+      "verdict": "stable",
+      "status": "stable",
+      "elapsed_ms": 64387,
+      "previous_id": 12,
+      "previous_ms": 41467,
+      "budget": null,
+      "plans": 2,
+      "calls": 20,
+      "checks": 5,
+      "matches": 5,
+      "engine": "duckdb 1.4.4 / PostgreSQL 18.7",
+      "cause": {
+        "first_step": null,
+        "hypothesis": null,
+        "next_check": null,
+        "findings": 0
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 5
+        },
+        {
+          "format": "csv",
+          "rows": 10
+        },
+        {
+          "format": "csv",
+          "rows": 10
+        },
+        {
+          "format": "parquet",
+          "rows": 5
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "project": "Territories",
+      "label": "Timing run 3",
+      "model": "dim_territories",
+      "revision": "2322676cb4db",
+      "verdict": "stable",
+      "status": "stable",
+      "elapsed_ms": 57809,
+      "previous_id": 13,
+      "previous_ms": 64387,
+      "budget": null,
+      "plans": 2,
+      "calls": 20,
+      "checks": 5,
+      "matches": 5,
+      "engine": "duckdb 1.4.4 / PostgreSQL 18.7",
+      "cause": {
+        "first_step": null,
+        "hypothesis": null,
+        "next_check": null,
+        "findings": 0
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 5
+        },
+        {
+          "format": "csv",
+          "rows": 10
+        },
+        {
+          "format": "csv",
+          "rows": 10
+        },
+        {
+          "format": "parquet",
+          "rows": 5
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "project": "Territories",
+      "label": "Timing run 4",
+      "model": "dim_territories",
+      "revision": "2322676cb4db",
+      "verdict": "stable",
+      "status": "stable",
+      "elapsed_ms": 36201,
+      "previous_id": 14,
+      "previous_ms": 57809,
+      "budget": {
+        "median_ms": 57809,
+        "mad_ms": 6578,
+        "limit_ms": 77543,
+        "samples": 3,
+        "decision": "pass"
+      },
+      "plans": 2,
+      "calls": 20,
+      "checks": 5,
+      "matches": 5,
+      "engine": "duckdb 1.4.4 / PostgreSQL 18.7",
+      "cause": {
+        "first_step": null,
+        "hypothesis": null,
+        "next_check": null,
+        "findings": 0
+      },
+      "files": [
+        {
+          "format": "csv",
+          "rows": 5
+        },
+        {
+          "format": "csv",
+          "rows": 10
+        },
+        {
+          "format": "csv",
+          "rows": 10
+        },
+        {
+          "format": "parquet",
+          "rows": 5
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "project": "Ledger control",
+      "label": "Baseline",
+      "model": "balances",
+      "revision": "5fec62b67760",
+      "verdict": "stable",
+      "status": "first",
+      "elapsed_ms": 40503,
+      "previous_id": null,
+      "previous_ms": null,
+      "budget": null,
+      "plans": 2,
+      "calls": 10,
+      "checks": 0,
+      "matches": 0,
+      "engine": "duckdb 1.4.4",
+      "cause": {
+        "first_step": null,
+        "hypothesis": null,
+        "next_check": null,
+        "findings": 0
+      },
+      "files": []
+    },
+    {
+      "id": 17,
+      "project": "Ledger control",
+      "label": "Filter enabled",
+      "model": "balances",
+      "revision": "fbfddbed8ef0",
+      "verdict": "sensitive",
+      "status": "regression",
+      "elapsed_ms": 23359,
+      "previous_id": 16,
+      "previous_ms": 40503,
+      "budget": null,
+      "plans": 2,
+      "calls": 10,
+      "checks": 0,
+      "matches": 0,
+      "engine": "duckdb 1.4.4",
+      "cause": {
+        "first_step": 4,
+        "hypothesis": "qualify_row_number",
+        "next_check": "Check whether every event is needed before filtering to one ranked row.",
+        "findings": 1
+      },
+      "files": []
+    },
+    {
+      "id": 18,
+      "project": "Ledger control",
+      "label": "Filter removed",
+      "model": "balances",
+      "revision": "5fec62b67760",
+      "verdict": "stable",
+      "status": "recovered",
+      "elapsed_ms": 32634,
+      "previous_id": 17,
+      "previous_ms": 23359,
+      "budget": null,
+      "plans": 2,
+      "calls": 10,
+      "checks": 0,
+      "matches": 0,
+      "engine": "duckdb 1.4.4",
+      "cause": {
+        "first_step": null,
+        "hypothesis": null,
+        "next_check": null,
+        "findings": 0
+      },
+      "files": []
+    }
+  ]
+}

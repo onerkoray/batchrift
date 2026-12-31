@@ -1,0 +1,22 @@
+{
+  "format": "batchrift.gate/1",
+  "decision": "pass",
+  "reasons": [],
+  "model": "ratios",
+  "case_sha256": "af1753c9f5125c67a8c7cc4de94515b0c712dd7c24b6fa111e30cfa82af893b6",
+  "project_sha256": "21f31a827c7e455c1ecc54f5c73b38b27e61e8126a6853e0a323ec1707e914d2",
+  "result": "stable",
+  "parity": "equal",
+  "plans": 2,
+  "calls": 20,
+  "elapsed_ms": 32425,
+  "baseline_ms": null,
+  "policy": {
+    "require_pair": true,
+    "allow_variant": false,
+    "allow_candidate": false,
+    "min_plans": 2,
+    "max_elapsed_ms": null,
+    "max_regression_percent": null
+  }
+}

@@ -1,0 +1,13 @@
+include .github/workflows/policy.yml .github/workflows/ci.yml .github/workflows/review.yml
+include .github/workflows/release.yml .github/workflows/pages.yml
+include requirements-postgres.txt
+include action.yml
+include README.md LICENSE CHANGELOG.md SECURITY.md CONTRIBUTING.md requirements.txt
+recursive-include docs *.md *.html
+recursive-include examples *.sql *.yml *.json *.csv
+recursive-include validation *.py *.json *.html
+recursive-include evidence *.json *.txt
+recursive-include tests *.py
+recursive-include lab *.html *.py *.sql *.json *.md *.txt LICENSE
+global-exclude *.pyc
+recursive-include site *.html

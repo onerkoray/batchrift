@@ -1,0 +1,46 @@
+name: BatchRift model check
+description: Check one incremental dbt model and add the result to the workflow summary.
+inputs:
+  case:
+    required: true
+    description: Path to the JSON case in the checkout
+  project:
+    required: true
+    description: Directory containing dbt_project.yml
+  dag:
+    description: Compare all materialized ancestors
+    default: "false"
+    required: false
+  reuse-prefixes:
+    description: Reuse identical local histories within a repeat
+    default: "false"
+    required: false
+runs:
+  using: composite
+  steps:
+    - name: Check batch boundaries
+      shell: bash
+      env:
+        CASE_FILE: ${{ inputs.case }}
+        DBT_ROOT: ${{ inputs.project }}
+        DAG_MODE: ${{ inputs.dag }}
+        REUSE: ${{ inputs.reuse-prefixes }}
+      run: |
+        set -euo pipefail
+        version="$(python -I -m batchrift --version)"
+        if [[ "$version" != "BatchRift 1.0.0" ]]; then
+          echo "::error::Install BatchRift 1.0.0 in the active environment."
+          exit 2
+        fi
+        flags=()
+        case "${DAG_MODE:-false}" in
+          true) flags+=(--dag) ;;
+          false) ;;
+          *) echo "::error::Expected true or false for dag."; exit 2 ;;
+        esac
+        case "$REUSE" in
+          true) flags+=(--reuse-prefixes) ;;
+          false) ;;
+          *) echo "::error::Expected true or false for reuse-prefixes."; exit 2 ;;
+        esac
+        python -I -m batchrift check --project="$DBT_ROOT" --github "${flags[@]}" -- "$CASE_FILE"

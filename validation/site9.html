@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Test incremental dbt models across batch boundaries with DuckDB and PostgreSQL. Explore an interactive case, reproduce timing checks and challenge SQL fixes.">
+<meta name="theme-color" content="#0b2229">
+<meta property="og:title" content="BatchRift · Test incremental dbt models">
+<meta property="og:description" content="Find the batch boundary that changes a result. Compare full refreshes, verify SQL fixes and review performance.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>BatchRift · Test incremental dbt models across batch boundaries</title>
+<style>
+:root{--ink:#0b2229;--sea:#006856;--mint:#95f6cf;--paper:#f3f5ed;--muted:#496068;--line:#d5dfd8;--orange:#ed7547;--warn:#993415}
+*{box-sizing:border-box}body{margin:0;font:16px/1.58 system-ui,sans-serif;letter-spacing:-.012em;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}h1,h2,h3,p,pre{margin:0}a{color:inherit;text-decoration:none}button,a,summary{cursor:pointer}button{font:inherit;background:transparent;color:inherit;border:0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ef9025;outline-offset:4px}
+.wrap{width:min(1200px,90%);margin:auto}header,.dark{color:white;background:var(--ink)}header{border-bottom:1px solid #ffffff20}.nav,.brand,.row,.menu,.ctas,.pill,.seg,.stage{display:flex;align-items:center;gap:14px}.nav,.row{justify-content:space-between}.nav{min-height:80px}.brand{font-size:24px;letter-spacing:-1px;font-weight:750;gap:9px}.brand svg{width:33px;height:33px}.menu{gap:32px;font-size:14px;font-weight:560;color:#dfebe8}.menu a:hover{color:var(--mint)}
+.pill,.mono,code,pre,.tag,.eyebrow,.value{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+.pill,.tag{display:inline-flex;align-items:center;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:650;background:#dcf4e8;color:var(--sea)}.nav .pill{color:var(--mint);background:#173b3e;border:1px solid #295052}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sea)}.dark .eyebrow,.mint{color:var(--mint)}
+.hero{background:radial-gradient(ellipse at 90% 10%,#174646,transparent 56%),var(--ink)}.split{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:74px 0 80px}.split>*{min-width:0}
+h1{font-size:clamp(48px,5.45vw,77px);line-height:1.015;letter-spacing:-.061em;font-weight:710;margin:24px 0}
+.lead{font-size:18px;line-height:1.55;color:#c7d7d7;max-width:485px}.ctas{margin:32px 0 22px;flex-wrap:wrap}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:20px;padding:12px 18px;border-radius:9px;font-size:15px;font-weight:680;border:1px solid #537279;color:white}.btn.primary{background:var(--mint);border-color:var(--mint);color:var(--ink)}.btn:hover{border-color:white}.support{font:13px/1.7 ui-monospace,monospace;color:#b2cccc}
+.lab{position:relative;background:#fbfcf7;color:var(--ink);padding:26px;border-radius:20px;box-shadow:0 26px 60px #030f144d;border:1px solid #fff}.lab h2{font-size:24px;letter-spacing:-.04em}.lab p,.note{font-size:14px;color:var(--muted)}
+.lab p{margin-top:5px}.lab .row{flex-wrap:wrap}.reset{font-size:14px;text-decoration:underline;text-underline-offset:4px;color:var(--sea);padding:4px}
+.events{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr;align-items:center;margin:23px 0 12px}.event{background:#e8eeea;border:1px solid #d1dfda;border-radius:10px;text-align:center;padding:10px 0;min-width:0}.event b{display:block;font-size:22px;letter-spacing:-.03em}.event small{font:11px ui-monospace,monospace;color:var(--muted)}
+.cut{height:74px;display:grid;place-items:center;position:relative;color:#536973;padding:0}.cut:before{content:"";height:100%;border-left:1px dashed #93aaa2;position:absolute}.cut span{z-index:1;width:23px;height:23px;line-height:19px;border-radius:50%;background:white;border:1px solid #8ba39d;font-weight:700}
+.cut[aria-pressed=true]:before{border-left:3px solid var(--sea)}.cut[aria-pressed=true] span{background:var(--sea);color:white;border-color:var(--sea)}
+.mono{font-size:13px}.schedule{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--sea);min-height:28px}.schedule i{height:6px;background:#16786a;border-radius:4px;display:block}
+.divider{border-top:1px solid var(--line);margin:18px 0}
+.bar{display:flex;overflow:hidden;border-radius:5px;height:13px;margin:7px 0 13px}.bar i{background:#16856f}.bar i+i{background:#a3bdc2;flex:1}.bar.bad i:first-child{background:var(--orange)}
+.tiny{font-size:14px;font-weight:600}.fail{color:var(--warn);background:#ffe3d3}.lab .status{padding:13px 14px;border-radius:9px;font-size:14px;font-weight:620;line-height:1.4}.ok{color:var(--sea);background:#dbf5e9}.toggle{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:570;margin-top:14px;cursor:pointer}.toggle input{width:18px;height:18px;accent-color:var(--sea)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:32px 0;border-bottom:1px solid var(--line);gap:20px}.metrics div+div{border-left:1px solid var(--line);padding-left:23px}.metrics b{display:block;font-size:clamp(29px,3vw,42px);letter-spacing:-.055em;line-height:1.25}.metrics span{font-size:14px;color:var(--muted)}
+section{scroll-margin-top:15px}.section{padding:72px 0}.title{font-size:clamp(32px,3.8vw,48px);line-height:1.08;letter-spacing:-.054em;margin:12px 0 16px}.desc{color:var(--muted);max-width:720px}.cards{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin:30px 0 14px}.card{padding:25px;background:white;border:1px solid var(--line);border-radius:16px;min-width:0}.card h3{font-size:21px;letter-spacing:-.04em}.seg{border-radius:8px;padding:3px;background:#e6eeea;gap:0}.seg button{padding:6px 11px;font:600 13px system-ui;border-radius:6px}.seg button[aria-pressed=true]{background:var(--sea);color:white}
+.table .row{padding:14px 0;border-bottom:1px solid var(--line);gap:10px;font-size:14px}.table .row:last-child{border:0}.table strong{display:block}.table .note{font-size:13px}.tag{flex:none}.card>.row{flex-wrap:wrap}.stage{margin-top:18px;gap:8px;align-items:stretch}.stage>div{padding:14px 10px;background:#eaf4ee;border-radius:9px;flex:1;min-width:0}.stage span{display:block;color:var(--sea);font-weight:700;font-size:20px}.stage small{font-size:13px}.stage .mono{font-size:12px}.space{margin-top:18px}
+.dark .desc,.dark .note{color:#c1d6d4}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}.experiment{background:#132f38;border:1px solid #33515a;border-radius:16px;padding:24px}.experiment h3{font-size:21px;letter-spacing:-.03em}.experiment .row{margin:14px 0;flex-wrap:wrap}.experiment b{font-size:32px;letter-spacing:-.045em}.experiment .note{font-size:15px}
+.docs{display:grid;grid-template-columns:30% minmax(0,1fr);gap:30px;align-items:start;margin-top:30px}.topics{display:grid;gap:5px}.topics button{padding:13px 15px;text-align:left;border-radius:9px;font-size:15px;font-weight:600}.topics button[aria-pressed=true]{background:#d7e9e1;color:var(--sea)}.command h3{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin-bottom:12px}.command pre{font-size:14px;line-height:1.65;background:#0d2731;padding:18px;color:#aff9dc;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;margin:18px 0}.command p{color:var(--muted)}footer{border-top:1px solid var(--line);padding:30px 0}footer .row{flex-wrap:wrap}
+@media(max-width:960px){.split{grid-template-columns:1fr;gap:38px;padding:45px 0}.cards,.grid{grid-template-columns:1fr}.lead{max-width:650px}.lab{max-width:650px;width:100%}.menu{gap:16px}.metrics{grid-template-columns:1fr 1fr}.metrics div+div{border:0;padding-left:0}}
+@media(max-width:650px){.nav{padding:14px 0;flex-wrap:wrap}.brand{font-size:22px}.menu{order:3;width:100%;justify-content:space-between;font-size:13px;gap:6px}.nav .pill{margin-left:auto}.lead{font-size:16px}h1{font-size:clamp(40px,10vw,54px)}.section{padding:44px 0}.docs{grid-template-columns:1fr;gap:18px}.topics{display:flex;flex-wrap:wrap}.topics button{padding:9px;font-size:14px}.lab,.card,.experiment{padding:17px}.lab h2{font-size:21px}.event b{font-size:18px}.event small{font-size:10px}.events{grid-template-columns:1fr 25px 1fr 25px 1fr 25px 1fr}.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.stage>div{padding:10px 6px}.stage .mono{font-size:10px}.stage span{font-size:17px}.stage small{font-size:11px}.ctas{gap:10px}.btn{padding:11px 14px;gap:10px}.metrics{gap:20px 12px}.metrics span,.note{font-size:13px}.tiny{font-size:13px}.lab .row{gap:4px}.table .row{flex-wrap:wrap}.support{font-size:12px}.wrap{width:91%}}
+</style></head>
+<body id="top">
+<header><div class="wrap nav"><a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#95f6cf" d="M1 4h14v7H1zm0 11h12v7H1zm0 11h9v7H1zm21-22h13v7H22zm-3 11h16v7H19zm-3 11h19v7H16z"/></svg>BatchRift</a><nav class="menu" aria-label="Main"><a href="#demo">Live demo</a><a href="#evidence">Results</a><a href="#repair">SQL fixes</a><a href="#guide">Docs</a></nav><span class="pill">v0.9.0</span></div></header>
+<main>
+<div class="dark hero"><div class="wrap split">
+<div><div class="eyebrow">Incremental dbt testing</div>
+<h1>Same events.<br>New batches.<br><span class="mint">Same result?</span></h1>
+<p class="lead">Replay the same inputs with different batch boundaries. Find the first row difference, check a SQL fix on unseen data and catch regressions before merge.</p>
+<div class="ctas"><a class="btn primary" href="#guide">Get started <span aria-hidden="true">→</span></a><a class="btn" href="#evidence">View results</a></div>
+<div class="support">DuckDB · PostgreSQL 16–18 · Apache 2.0</div></div>
+<section id="demo" class="lab" aria-label="Interactive ledger">
+<div class="row"><h2>Split the transfers</h2><button type="button" class="reset" id="reset">Reset</button></div>
+<p>Both bins start at 100. Tap between events to add or remove a batch boundary.</p>
+<div class="events" id="events"></div>
+<div class="schedule" id="groups" aria-hidden="true"></div>
+<div class="divider"></div>
+<div class="row tiny">Full refresh <span class="mono">A 55 · B 145</span></div><div class="bar"><i style="width:27.5%"></i><i></i></div>
+<div aria-live="polite"><div class="row tiny"><span id="count"></span><span class="mono" id="values"></span></div>
+<div class="bar" id="observed"><i></i><i></i></div>
+<div class="status" id="result"></div></div>
+<label class="toggle"><input id="fix" type="checkbox">Apply every transfer in later batches</label>
+<p id="why" class="space"></p><noscript>Enable JavaScript to test all eight schedules offline.</noscript>
+</section></div></div>
+<div class="wrap">
+<div class="metrics"><div><b>100M</b><span>Rows per completed table</span></div><div><b>78 / 78</b><span>Checks matched per run</span></div><div><b>4</b><span>External dbt projects</span></div><div><b>2</b><span>Models losing late rows</span></div></div>
+<section class="section" id="evidence"><div class="eyebrow">01 / Release evidence</div><h2 class="title">Two engines can miss the same row.</h2>
+<p class="desc">DuckDB and PostgreSQL agreed at every paired checkpoint. Comparing each incremental run to its own full refresh revealed lost payments and missing hourly records.</p>
+<div class="cards"><article class="card"><div class="row"><h3>Project checks</h3><div class="seg" role="group" aria-label="PostgreSQL major" id="major"><button>16</button><button>17</button><button>18</button></div></div><div class="table" id="projects" aria-live="polite"></div><div class="divider"></div>
+<strong>Local GitHub workflow checks</strong>
+<div class="table" id="checks"></div><p class="note">Simulated events with two local Git revisions and a 30% time allowance. The merge group deliberately loses rows.</p></article>
+<article class="card"><div class="eyebrow">Generated workload</div><h3 id="build"></h3><div class="stage" id="stages"></div><p class="space note" id="timing"></p><div class="divider"></div><strong>Recovery under interrupted writes</strong><p class="note space" id="soak"></p><p class="note space" id="restarts" aria-live="polite"></p></article></div>
+<p class="note">The source and installed wheel each matched 78 of 78 paired checks on selected models and local fixtures. Three projects used PostgreSQL variants. Scale checks ran separately on a generated model. Build times reflect different concurrent workloads.</p></section></div>
+<div class="dark"><section class="wrap section" id="repair">
+<div class="eyebrow">02 / Candidate validation</div><h2 class="title">How far back should the model look?</h2>
+<p class="desc">The tool learns an interval from a failing case, then freezes the query. A later period tests the change. A second, more extreme delay shows where that fix stops working.</p>
+<div id="experiments" class="grid"></div>
+<p class="note space">These are DuckDB experiments on real project code with synthetic arrivals. The original files stay unchanged. A passing trial still needs review.</p>
+</section></div>
+<section class="wrap section" id="guide"><div class="eyebrow">03 / Documentation</div><h2 class="title">Run it locally.</h2><p class="desc">Use the extracted release with Python 3.12. Choose a fresh output path for every command.</p><div class="docs"><div class="topics" id="topics" role="group" aria-label="Guide sections"></div><article class="card command" id="command" aria-live="polite"></article></div>
+</section>
+</main><footer class="wrap"><div class="row"><strong>BatchRift 0.9.0</strong><span class="note">Release validation · 30 December 2026 · Offline demo</span><a href="#top">Back to top ↑</a></div></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId("data").textContent);
+function put(parent,tag,text="",cls=""){
+  const n=document.createElement(tag);
+  n.textContent=text;
+  if(cls)n.className=cls;
+  parent.appendChild(n);
+  return n;
+}
+const delta=[-10,-30,5,-10], cuts=[];
+let mask=1;
+delta.forEach((v,i)=>{
+  const event=put(byId("events"),"div","","event");
+  put(event,"small","0"+(i+1));
+  put(event,"b",v>0?"+"+v:"−"+Math.abs(v));
+  if(i===3)return;
+  const button=put(byId("events"),"button","","cut");
+  button.setAttribute("aria-label","Boundary after transfer "+(i+1));
+  put(button,"span");
+  button.onclick=()=>{mask ^= (1<<i);render()};
+  cuts.push(button);
+});
+function render(){
+  const batches=[[]], fixed=byId("fix").checked;
+  delta.forEach((v,i)=>{
+    batches.at(-1).push(v);
+    if(mask&(1<<i))batches.push([]);
+  });
+  cuts.forEach((b,i)=>{
+    const on=!!(mask&(1<<i));
+    b.setAttribute("aria-pressed",on);
+    b.firstChild.textContent=on?"−":"+";
+  });
+  byId("groups").replaceChildren();
+  let a=100, lost=0;
+  batches.forEach((group,i)=>{
+    put(byId("groups"),"i").style.flex=group.length;
+    const applied=(fixed||!i)?group:group.slice(-1);
+    lost+=group.length-applied.length;
+    for(const v of applied)a+=v;
+  });
+  byId("count").textContent=batches.length+" batch"+(batches.length>1?"es":"");
+  byId("values").textContent="A "+a+" · B "+(200-a);
+  byId("observed").firstChild.style.width=a/2+"%";
+  byId("observed").classList.toggle("bad",a!==55);
+  byId("result").className="status "+(a===55?"ok":"fail");
+  byId("result").textContent=a===55?"Match · Both balances agree.":"Mismatch · Bin A is "+Math.abs(a-55)+(a>55?" over":" under")+". The total is still 200.";
+  byId("why").textContent=fixed?"All four movements count. Every split now matches the full refresh.":lost?"Only the last transfer in each later batch counts. This split drops "+lost+" of the four movements.":"No movement was skipped. Try leaving two or more transfers in a later batch.";
+}
+byId("fix").onchange=render;
+byId("reset").onclick=()=>{mask=1;byId("fix").checked=false;render()};
+render();
+function activate(parent,selected){
+  for(const b of parent.children)b.setAttribute("aria-pressed",b===selected);
+}
+function showMajor(b){
+  activate(byId("major"),b);
+  const d=data.majors[b.textContent];
+  byId("restarts").textContent="In a separate 10-minute run, PostgreSQL "+d.version+" recovered from "+d.restarts+" immediate server shutdowns with fsync on. Slowest restart to connection · "+(d.slowest/1000).toFixed(3)+" s.";
+  byId("projects").replaceChildren();
+  for(const [name,matched,outcome] of d.models){
+    const row=put(byId("projects"),"div","","row"), left=put(row,"div");
+    put(left,"strong",name);
+    put(left,"span",matched+" paired checks matched","note");
+    put(row,"span",outcome,"tag"+(outcome==="stable"?"":" fail"));
+  }
+  byId("build").textContent="PostgreSQL "+d.version;
+  byId("stages").replaceChildren();
+  for(const stage of d.stages){
+    const block=put(byId("stages"),"div");
+    put(block,"small",stage.stage.toUpperCase(),"mono");
+    put(block,"span",stage.rows/1e6+"M");
+    put(block,"small",stage.build_s.toFixed(1)+" s");
+  }
+  byId("timing").textContent="Build times only, fsync off. Separate row checks took "+d.stages.reduce((t,s)=>t+s.verify_s,0).toFixed(1)+" s in total. No ID or amount errors.";
+}
+for(const b of byId("major").children)b.onclick=()=>showMajor(b);
+showMajor(byId("major").lastChild);
+byId("soak").textContent=data.recovery.map(r=>r.name+" recovered after "+r.recovered+" writer exits in "+(r.elapsed_ms/60000).toFixed(1)+" min.").join(" ")+" These two runs interrupted clients only.";
+for(const r of data.reviews){
+  const row=put(byId("checks"),"div","","row"), left=put(row,"div");
+  put(left,"strong",r.name);
+  put(left,"span",r.base+" s → "+r.head+" s","note");
+  put(row,"span",r.decision,"tag"+(r.decision==="pass"?"":" fail"));
+}
+for(const r of data.fixes){
+  const card=put(byId("experiments"),"article","","experiment");
+  put(card,"h3",r.name);
+  const row=put(card,"div","","row");
+  put(row,"b",r.change,"mint");
+  put(row,"span","Holdout · "+r.good,"tag");
+  put(card,"p",r.detail+" Export for the longer delay","note");
+  put(card,"div",r.bad.toUpperCase(),"tag fail space");
+}
+const guides=[
+["Install","Install the wheel","From the extracted project root, use a clean Python environment. The PostgreSQL requirements include both adapters.","python -m pip install -r requirements-postgres.txt dist/batchrift-0.9.0-py3-none-any.whl\nbatchrift --version","Use trusted local models only. dbt runs project code."],
+["First replay","Check a file input","Run the included DuckDB model. Compare each result with a fresh rebuild.","batchrift matrix examples/ingest/case.json --engine duckdb --stream --explain --out run.json\nbatchrift diagnose run.json","A stable result covers only the tested inputs and splits."],
+["SQL fix","Test a lookback edit","Supply a failing training case and a later case with distinct event timestamps. Adapt the project path and field to your own model.","batchrift repair train.json --project project --derive-from raw.payments.created_at --holdout unseen.json --proposal-out edit.json --out check.json","A blocked check exits with code 1 and exports no edit. Review successful proposals before use."],
+["Recovery","Plan a full day","Use a continuously available host. Each recorded run covers ten minutes. These commands request a new 24-hour run.","batchrift soak --engine duckdb --seconds 86400 --interval 30 --interrupt-every 10 --max-gap 120 --journal day.txt --out day.json\nbatchrift verify-soak day.json --journal day.txt --min-seconds 86400","The verifier checks the entire journal. Never splice together partial runs."],
+["Merge queue","Compare two revisions","The included workflow uses clean Git checkouts and the case stored at the base commit. Run the local simulation with Bash, Git and PostgreSQL 16 tools on PATH.","python validation/review9.py queue-results","A stable pull request passes within the timing limit. The deliberately faulty merge group must be blocked."],
+["Scale","Start small","Put PostgreSQL 18 server tools on PATH. Use an unprivileged account and a disposable workspace.","python validation/pg_scale9.py 18 smoke.json --rows 10000","Omit the row option to generate 100 million rows. Allow ample disk space for table files, WAL and sorting."]
+];
+guides.forEach(([name,title,desc,code,end])=>{
+  const b=put(byId("topics"),"button",name);
+  b.onclick=()=>{
+    activate(byId("topics"),b);
+    const c=byId("command");
+    c.replaceChildren();
+    put(c,"h3",title);put(c,"p",desc);put(put(c,"pre"),"code",code);put(c,"p",end);
+  };
+});
+byId("topics").firstChild.click();
+</script></body></html>

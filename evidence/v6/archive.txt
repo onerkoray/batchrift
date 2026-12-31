@@ -1,0 +1,13 @@
+PASS control | stable | 20 dbt calls
+PASS repeat | stable | 20 dbt calls
+PASS division | different | 20 dbt calls
+PASS division-promoted | stable | 20 dbt calls
+PASS territories | stable | 20 dbt calls
+PASS energy | sensitive | 20 dbt calls
+PASS industrial | different | 20 dbt calls
+PASS industrial-promoted | stable | 20 dbt calls
+PASS payment-cache | sensitive | 40 dbt calls
+PASS payment-independent | sensitive | 44 dbt calls
+PASS late-probe | sensitive | 40 dbt calls
+PASS late-measured | stable | 40 dbt calls
+PASS 12 matrices, 324 dbt calls, 12 saved calls, 76 of 84 equal paired checks, 9 policy outcomes and portfolio

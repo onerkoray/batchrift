@@ -1,0 +1,21 @@
+{
+  "format": "batchrift.port/1",
+  "project_sha256": "21f31a827c7e455c1ecc54f5c73b38b27e61e8126a6853e0a323ec1707e914d2",
+  "model": "ratios",
+  "models": [
+    "ratios"
+  ],
+  "promote_division": true,
+  "findings": [
+    {
+      "resource": "models/ratios.sql",
+      "line": 3,
+      "rule": "division",
+      "action": "candidate",
+      "guidance": "Check integer truncation and inferred output types. Explicit promotion can lose precision."
+    }
+  ],
+  "outputs": {
+    "models/ratios.sql": "6a750776abd5183edf6187a528962a27959c0ab3d289d7fd5fb9891221b8da18"
+  }
+}

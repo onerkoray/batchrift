@@ -1,0 +1,105 @@
+name: BatchRift policy
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: batchrift-policy-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      decision: ${{ steps.evaluate.outputs.decision }}
+      result: ${{ steps.evaluate.outputs.result }}
+      calls: ${{ steps.evaluate.outputs.calls }}
+      plans: ${{ steps.evaluate.outputs.plans }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-postgres.txt .
+      - id: evaluate
+        name: Evaluate the paired control
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="/usr/lib/postgresql/16/bin:$PATH"
+          temp="$(mktemp -d)"
+          trap 'rm -rf -- "$temp"' EXIT
+          code=0
+          batchrift matrix examples/division/even.json --profile-run --out "$temp/run.json" > /dev/null || code=$?
+          if ((code > 1)); then exit 2; fi
+          status=0
+          batchrift gate "$temp/run.json" --policy examples/policy/strict.json --out "$temp/gate.json" --comment "$temp/summary.md" || status=$?
+          if ((status > 1)); then exit 2; fi
+          cat "$temp/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          python -I - "$temp/gate.json" <<'PY'
+          import json, os, sys
+          data=json.load(open(sys.argv[1],encoding="utf8"))
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf8") as output:
+              for key in ("decision","result","calls","plans"):
+                  print(key+"="+str(data[key]),file=output)
+          PY
+          exit "$status"
+  comment:
+    needs: gate
+    if: >-
+      always() && !cancelled() && vars.BATCHRIFT_PR_COMMENTS == 'true' && github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    permissions:
+      pull-requests: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Update the policy comment without checking out project code
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          DECISION: ${{ needs.gate.outputs.decision }}
+          RESULT: ${{ needs.gate.outputs.result }}
+          PLANS: ${{ needs.gate.outputs.plans }}
+          CALLS: ${{ needs.gate.outputs.calls }}
+          OUTCOME: ${{ needs.gate.result }}
+        run: |
+          python -I - <<'PY'
+          import json, os, re, subprocess
+          env=os.environ
+          number=env["NUMBER"]
+          sha=env["HEAD_SHA"]
+          if not re.fullmatch("[1-9][0-9]*",number) or not re.fullmatch("[0-9a-f]{40}",sha):
+              raise SystemExit("Invalid pull request identity.")
+          root="repos/"+env["GITHUB_REPOSITORY"]
+          def api(*args):
+              return subprocess.check_output(["gh","api",*args],text=True,timeout=40)
+          if json.loads(api(root+"/pulls/"+number))["head"]["sha"]!=sha:
+              print("Skipped an outdated run.")
+              raise SystemExit(0)
+          marker="<!-- batchrift-policy-v1 -->"
+          decision,result,plans,calls=(env.get(k,"") for k in ("DECISION","RESULT","PLANS","CALLS"))
+          if ((decision,env.get("OUTCOME")) in {("pass","success"),("block","failure")}
+              and result in {"stable","sensitive","different","mismatch"}
+              and (decision!="pass" or result=="stable")
+              and all(re.fullmatch("[1-9][0-9]{0,5}",n) for n in (plans,calls))):
+              text=f"**{decision.upper()}** · {result} · {plans} schedules · {calls} dbt runs"
+          else:
+              text="**INCONCLUSIVE** · Review the workflow logs before merging."
+          body=marker+"\n## BatchRift\n"+text+"\n\nRevision `"+sha[:12]+"`"
+          url=root+"/issues/"+number+"/comments"
+          pages=json.loads(api("--paginate","--slurp",url+"?per_page=100"))
+          matches=[c["id"] for page in pages for c in page if c["user"]["login"]=="github-actions[bot]" and c["body"].startswith(marker+"\n")]
+          method="POST"
+          if matches:
+              method="PATCH"
+              url=root+"/issues/comments/"+str(int(matches[0]))
+          api("--method",method,url,"-f","body="+body)
+          PY

@@ -1,0 +1,103 @@
+{
+  "format": "batchrift.port/1",
+  "project_sha256": "04ab449a78b20ba4dbe4a718c67293c8747d0ccaba3e1e7400a0044715bdeb2c",
+  "model": "fct_energy_hourly",
+  "models": [
+    "fct_energy_hourly",
+    "int_energy__hourly",
+    "int_weather__germany_hourly",
+    "stg_open_meteo__weather",
+    "stg_smard__series"
+  ],
+  "promote_division": false,
+  "findings": [
+    {
+      "resource": "models/marts/_marts.yml",
+      "line": 18,
+      "rule": "contract_double",
+      "action": "candidate",
+      "guidance": "Use double precision in the PostgreSQL contract."
+    },
+    {
+      "resource": "models/marts/_marts.yml",
+      "line": 23,
+      "rule": "contract_double",
+      "action": "candidate",
+      "guidance": "Use double precision in the PostgreSQL contract."
+    },
+    {
+      "resource": "models/marts/_marts.yml",
+      "line": 26,
+      "rule": "contract_double",
+      "action": "candidate",
+      "guidance": "Use double precision in the PostgreSQL contract."
+    },
+    {
+      "resource": "models/marts/_marts.yml",
+      "line": 29,
+      "rule": "contract_double",
+      "action": "candidate",
+      "guidance": "Use double precision in the PostgreSQL contract."
+    },
+    {
+      "resource": "models/marts/_marts.yml",
+      "line": 32,
+      "rule": "contract_double",
+      "action": "candidate",
+      "guidance": "Use double precision in the PostgreSQL contract."
+    },
+    {
+      "resource": "models/marts/_marts.yml",
+      "line": 34,
+      "rule": "contract_double",
+      "action": "candidate",
+      "guidance": "Use double precision in the PostgreSQL contract."
+    },
+    {
+      "resource": "models/marts/_marts.yml",
+      "line": 37,
+      "rule": "contract_double",
+      "action": "candidate",
+      "guidance": "Use double precision in the PostgreSQL contract."
+    },
+    {
+      "resource": "models/marts/_marts.yml",
+      "line": 42,
+      "rule": "contract_double",
+      "action": "candidate",
+      "guidance": "Use double precision in the PostgreSQL contract."
+    },
+    {
+      "resource": "models/marts/_marts.yml",
+      "line": 44,
+      "rule": "contract_double",
+      "action": "candidate",
+      "guidance": "Use double precision in the PostgreSQL contract."
+    },
+    {
+      "resource": "models/marts/_marts.yml",
+      "line": 46,
+      "rule": "contract_double",
+      "action": "candidate",
+      "guidance": "Use double precision in the PostgreSQL contract."
+    },
+    {
+      "resource": "models/marts/fct_energy_hourly.sql",
+      "line": 18,
+      "rule": "interval",
+      "action": "candidate",
+      "guidance": "Quote the interval value and unit."
+    },
+    {
+      "resource": "models/marts/fct_energy_hourly.sql",
+      "line": 35,
+      "rule": "round_scale",
+      "action": "candidate",
+      "guidance": "Review rounding of floating point inputs. The candidate rounds numeric then returns double precision."
+    }
+  ],
+  "outputs": {
+    "models/marts/_marts.yml": "163646229e673d2cbc55ac4710fc79c0774f77998bbf9af38ef975414ef3a37a",
+    "models/marts/fct_energy_hourly.sql": "c5a7d5925b74c1137e85576ad87bddee955a6ddbaa93b6a699caba8c455091bb"
+  }
+}

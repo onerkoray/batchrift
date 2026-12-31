@@ -1,0 +1,37 @@
+{
+  "format": "batchrift.pgscale/1",
+  "server": 180007,
+  "fsync": "off",
+  "dbt": "1.10.22",
+  "rows": 100000000,
+  "stages": [
+    {
+      "stage": "initial",
+      "build_s": 35.706,
+      "verify_s": 27.944,
+      "rows": 50000000,
+      "invalid": 0,
+      "sum_id": 1250000025000000,
+      "table_bytes": 1812488192
+    },
+    {
+      "stage": "append",
+      "build_s": 130.584,
+      "verify_s": 121.662,
+      "rows": 100000000,
+      "invalid": 0,
+      "sum_id": 5000000050000000,
+      "table_bytes": 3624869888
+    },
+    {
+      "stage": "refresh",
+      "build_s": 120.999,
+      "verify_s": 93.041,
+      "rows": 100000000,
+      "invalid": 0,
+      "sum_id": 5000000050000000,
+      "table_bytes": 3624845312
+    }
+  ],
+  "elapsed_s": 530.252
+}

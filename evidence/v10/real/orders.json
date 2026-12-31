@@ -1,0 +1,204 @@
+{
+  "format": "batchrift.matrix/1",
+  "version": "1.0.0",
+  "case_sha256": "434ce523e2f4339e3edb9faecafa43f7a25c12f75897fcccf265f4f375c61b49",
+  "project_sha256": "9da3ac79b1acc284e6236246f7ce3422bda54e8ec8cc43e46fc9dbd6b53693f8",
+  "model": "fct_orders",
+  "packages": [],
+  "versions": {
+    "duckdb": {
+      "adapter": "1.10.1",
+      "database": "1.4.4"
+    }
+  },
+  "workers": 2,
+  "repeats": 2,
+  "dbt_runs": 22,
+  "sql_change": {
+    "status": "compared",
+    "initial_matches_refresh": true,
+    "changed": true,
+    "before_sha256": "1cdc3ff3d70cb7ed272b4116cf71c37c694baa216950cc6409f6cb5a6d6038d2",
+    "after_sha256": "3fe5534ff3ddc00be2461848f7315816414cbb3fea8eddd1d658a6322612cd08",
+    "changed_clauses": [
+      "select_list",
+      "where_clause"
+    ],
+    "feature_delta": {
+      "lower_bound": 1,
+      "strict_max_filter": 1
+    }
+  },
+  "stream": {
+    "chunk_rows": 8192,
+    "encodings": [
+      "portable"
+    ],
+    "observed_rows": 21
+  },
+  "performance": {
+    "independent_runs": 22,
+    "reuse": false,
+    "engines": {
+      "duckdb": {
+        "calls": 22,
+        "hits": 0,
+        "skipped": 0,
+        "snapshots": 0
+      }
+    },
+    "elapsed_ms": 35287
+  },
+  "tasks": [
+    {
+      "id": "refresh-1",
+      "refresh": true,
+      "ends": [
+        1
+      ]
+    },
+    {
+      "id": "refresh-2",
+      "refresh": true,
+      "ends": [
+        2
+      ]
+    },
+    {
+      "id": "refresh-3",
+      "refresh": true,
+      "ends": [
+        3
+      ]
+    },
+    {
+      "id": "plan-0",
+      "refresh": false,
+      "ends": [
+        3
+      ],
+      "cuts": []
+    },
+    {
+      "id": "plan-1",
+      "refresh": false,
+      "ends": [
+        1,
+        3
+      ],
+      "cuts": [
+        1
+      ]
+    },
+    {
+      "id": "plan-2",
+      "refresh": false,
+      "ends": [
+        2,
+        3
+      ],
+      "cuts": [
+        2
+      ]
+    },
+    {
+      "id": "plan-3",
+      "refresh": false,
+      "ends": [
+        1,
+        2,
+        3
+      ],
+      "cuts": [
+        1,
+        2
+      ]
+    }
+  ],
+  "engines": {
+    "duckdb": {
+      "verdict": "sensitive",
+      "refresh_mismatches": [
+        {
+          "plan": "plan-1",
+          "through": 3,
+          "diff": {
+            "equal": false,
+            "schema_equal": true,
+            "left_rows": 3,
+            "right_rows": 2,
+            "left_only": 1,
+            "right_only": 0
+          }
+        },
+        {
+          "plan": "plan-3",
+          "through": 2,
+          "diff": {
+            "equal": false,
+            "schema_equal": true,
+            "left_rows": 2,
+            "right_rows": 1,
+            "left_only": 1,
+            "right_only": 0
+          }
+        },
+        {
+          "plan": "plan-3",
+          "through": 3,
+          "diff": {
+            "equal": false,
+            "schema_equal": true,
+            "left_rows": 3,
+            "right_rows": 2,
+            "left_only": 1,
+            "right_only": 0
+          }
+        }
+      ],
+      "schedule_differences": [
+        {
+          "left": "plan-0",
+          "right": "plan-1",
+          "through": 3
+        },
+        {
+          "left": "plan-0",
+          "right": "plan-3",
+          "through": 3
+        },
+        {
+          "left": "plan-2",
+          "right": "plan-3",
+          "through": 2
+        }
+      ]
+    }
+  },
+  "parity": "not_requested",
+  "comparisons": [],
+  "verdict": "sensitive",
+  "diagnosis": {
+    "format": "batchrift.diagnosis/1",
+    "model": "fct_orders",
+    "verdict": "sensitive",
+    "findings": 3,
+    "status": "observed",
+    "first_step": 2,
+    "witnesses": [
+      {
+        "scope": "duckdb",
+        "task": "plan-3",
+        "through": 2,
+        "kind": "missing_rows",
+        "left_only": 1,
+        "right_only": 0,
+        "cuts": [
+          1
+        ]
+      }
+    ],
+    "hypothesis": "strict_max_filter",
+    "next_check": "Replay tied and older timestamps. Check tie handling and key-based deduplication."
+  }
+}

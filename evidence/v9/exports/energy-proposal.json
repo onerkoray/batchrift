@@ -1,0 +1,15 @@
+{
+  "format": "batchrift.suggestion/2",
+  "model": "fct_energy_hourly",
+  "case_sha256": "2081953ded2a135bbdc8b70cf2dd57635bb01734807c6ef64a782a6836dc9486",
+  "project_sha256": "04ab449a78b20ba4dbe4a718c67293c8747d0ccaba3e1e7400a0044715bdeb2c",
+  "rule": "bounded_lookback",
+  "cursor": null,
+  "original_sql_sha256": "efdb8c4f50ea97412a1ef080d7d4f2b7019b0e570bfa3816858511474afaeaaf",
+  "candidate_sql_sha256": "59457dd1915c18365da4e88bbf9a66338614f92a4e9a247b74bb3d445e90b43f",
+  "line": 18,
+  "before": "max(hour_utc) - interval 48 hours",
+  "after": "max(hour_utc) - interval 52 hours",
+  "review": "Observed cross-step lag rounded up to the SQL unit. Verify cursor mapping, inclusivity, time zones and future arrival guarantees.",
+  "derive_from": "raw.smard_series.ts_utc"
+}

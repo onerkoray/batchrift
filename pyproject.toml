@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batchrift"
+version = "1.0.0"
+description = "Find the batch boundary that changes the output of an incremental dbt model."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "Apache-2.0"
+dependencies = [
+  "dbt-core==1.10.22",
+  "dbt-duckdb==1.10.1",
+  "duckdb==1.4.4",
+  "PyYAML>=6.0,<7",
+  "sqlparse==0.5.4",
+  "packaging>=23"
+]
+
+[project.optional-dependencies]
+postgres = ["dbt-postgres==1.10.0", "psycopg2-binary==2.9.13"]
+
+[project.scripts]
+batchrift = "batchrift.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.setuptools.package-data]
+batchrift = ["report.html", "history.html", "portfolio.html", "regressions.html"]

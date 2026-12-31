@@ -1,0 +1,1 @@
+{"format": "batchrift.sql/1", "changed": true, "before_sha256": "556bf94908b8e35e6d52993c99b0b1a7ea93721185aa6dc7e1588103307fff7a", "after_sha256": "302dce774e13ad6503d811b339ba43cd2bb6b4025653188c9152cf768669df96", "changed_clauses": ["select_list", "where_clause"], "feature_delta": {"bounded_lookback": 1, "lower_bound": 1}}

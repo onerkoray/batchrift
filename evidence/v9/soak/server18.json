@@ -1,0 +1,16 @@
+{
+  "format": "batchrift.soak/1",
+  "server_restarts": 50,
+  "slowest_restart_ms": 2589,
+  "engine": "postgres",
+  "database": "180007",
+  "requested_seconds": 600,
+  "elapsed_ms": 602256,
+  "cycles": 250,
+  "recovered": 50,
+  "rows": 256000,
+  "worst_gap_ms": 5781,
+  "limit_ms": 60000,
+  "journal_sha256": "b10c9bcf05ff29c10447a227058daeca0b7f3965bc1612cee741bb83511a9264",
+  "decision": "pass"
+}

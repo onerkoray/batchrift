@@ -1,0 +1,44 @@
+{
+  "requests": {
+    "repository_id": 1400326705,
+    "revision": "9fd05638da0fb4fcc30d3d5cd2e8234a8c4ab604",
+    "project": "dbt",
+    "sql": "models/staging/stg_311__request_versions.sql",
+    "sql_sha256": "7e46e0c8ecfc2bbe962a29ff4e639393e2aca7b05d84bd2b2affe86878ad325a"
+  },
+  "events": {
+    "repository_id": 1412767845,
+    "revision": "58bc91f0b8e888b6c51547a5c78ec42949f54bda",
+    "project": ".",
+    "sql": "models/marts/fct_events_incremental.sql",
+    "sql_sha256": "21bfdd13a895a1087f2762275f97d01be6ccf57494f1e56c30c03a4c1e9ddd95"
+  },
+  "orders": {
+    "repository_id": 1443781423,
+    "revision": "7967ad37e5bb10e6f05313f11275ab2b63034441",
+    "project": ".",
+    "sql": "models/marts/fct_orders.sql",
+    "sql_sha256": "ab6c367266b83f3dcdbcc1fda24d16a6bab368af0660010508d6e7407f6fee70"
+  },
+  "snapshot": {
+    "repository_id": 1513017461,
+    "revision": "acff3671351a2ad5ddc79e8442cdf3941dd0abc4",
+    "project": ".",
+    "sql": "models/marts/fct_orders.sql",
+    "sql_sha256": "6bd7d1bf8bb411d854f78324552443f3c09d7240cb8352d2dd85a03b355471bf"
+  },
+  "commerce": {
+    "repository_id": 1502216351,
+    "revision": "1af809eadf2498fa04ef40080f1337195d3f9767",
+    "project": ".",
+    "sql": "models/marts/fct_orders.sql",
+    "sql_sha256": "a8ee1c70b876ed8b75af0576914752459757a8588962c1f5fb02f92295f62ca5"
+  },
+  "lakehouse": {
+    "repository_id": 1480084080,
+    "revision": "aec3d9dd4938c794906b5abf305193bf949128c6",
+    "project": ".",
+    "sql": "models/marts/fct_orders.sql",
+    "sql_sha256": "6d40f7eefce234daaa78f2560f2920adca8b1dd31705e9fbe92cabc88dd90daf"
+  }
+}

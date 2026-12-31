@@ -1,0 +1,2 @@
+PASS pull_request | stable | pass | two Git checkouts | local step
+PASS merge_group | sensitive | block | two Git checkouts | local step

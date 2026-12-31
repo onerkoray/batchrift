@@ -1,0 +1,5 @@
+PASS 12 external matrices | 300 calls | 78 matching checks | 3 PostgreSQL versions
+PASS 3 additional timing matrices | 60 calls | 3 ledger matrices | 30 calls
+PASS 4 CI selections | 42 calls | 4 window probe matrices | 64 calls
+PASS 100 million rows | 10 calls | 120 independent writer exits and recoveries
+PASS 506 recorded dbt calls | regression, recovery, timing budget and offline report

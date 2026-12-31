@@ -1,0 +1,4 @@
+PASS 12 project matrices | 300 dbt calls | 78 matched checkpoints | 3 PostgreSQL majors
+PASS 3 volume matrices | 60 dbt calls | 120 million paired row observations
+PASS 3 additional timing matrices | 60 dbt calls | measured pass | simulated block
+PASS graph records, memory observations and offline dashboard

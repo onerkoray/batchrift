@@ -1,0 +1,386 @@
+{
+  "format": "batchrift.check/4",
+  "dag": {
+    "target": "model.subscription_analytics.fct_payments",
+    "nodes": {
+      "model.subscription_analytics.fct_payments": {
+        "name": "fct_payments",
+        "materialized": "incremental",
+        "schema": "main",
+        "alias": "fct_payments",
+        "parents": [
+          "model.subscription_analytics.stg_payments",
+          "model.subscription_analytics.stg_subscriptions"
+        ],
+        "external": []
+      },
+      "model.subscription_analytics.stg_payments": {
+        "name": "stg_payments",
+        "materialized": "view",
+        "schema": "main",
+        "alias": "stg_payments",
+        "parents": [],
+        "external": [
+          "source.subscription_analytics.raw.payments"
+        ]
+      },
+      "model.subscription_analytics.stg_subscriptions": {
+        "name": "stg_subscriptions",
+        "materialized": "view",
+        "schema": "main",
+        "alias": "stg_subscriptions",
+        "parents": [],
+        "external": [
+          "source.subscription_analytics.raw.subscriptions"
+        ]
+      }
+    },
+    "comparisons": [
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [],
+        "first": [],
+        "models": {
+          "model.subscription_analytics.fct_payments": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.subscription_analytics.stg_payments": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.subscription_analytics.stg_subscriptions": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 1,
+        "cuts": [
+          1
+        ],
+        "first": [],
+        "models": {
+          "model.subscription_analytics.fct_payments": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.subscription_analytics.stg_payments": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.subscription_analytics.stg_subscriptions": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [
+          1
+        ],
+        "first": [
+          "model.subscription_analytics.fct_payments"
+        ],
+        "models": {
+          "model.subscription_analytics.fct_payments": {
+            "left_rows": 2,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 1,
+            "right_only": 0,
+            "equal": false,
+            "missing_keys": 1,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.subscription_analytics.stg_payments": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.subscription_analytics.stg_subscriptions": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 2,
+        "without": [],
+        "with_cut": [
+          1
+        ],
+        "after_step": 1,
+        "first": [
+          "model.subscription_analytics.fct_payments"
+        ],
+        "models": {
+          "model.subscription_analytics.fct_payments": {
+            "left_rows": 2,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 1,
+            "right_only": 0,
+            "equal": false,
+            "missing_keys": 1,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.subscription_analytics.stg_payments": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.subscription_analytics.stg_subscriptions": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      }
+    ],
+    "first_difference": {
+      "kind": "neighbor",
+      "through": 2,
+      "without": [],
+      "with_cut": [
+        1
+      ],
+      "after_step": 1,
+      "first": [
+        "model.subscription_analytics.fct_payments"
+      ]
+    },
+    "different_comparisons": 2,
+    "verdict": "sensitive"
+  },
+  "target_verdict": "sensitive",
+  "sql_diff": {
+    "status": "compared",
+    "initial_matches_refresh": true,
+    "changed": true,
+    "before_sha256": "2e54f4f8a031376fc671c042ce207ff21d41dd95d35fc3762f99adef98fa6acf",
+    "after_sha256": "765eae3428ecad551e70277cba291e4e08da642631fa045f61542fbf4cfda152",
+    "changed_clauses": [
+      "select_list",
+      "where_clause"
+    ],
+    "feature_delta": {
+      "bounded_lookback": 1,
+      "join": 1,
+      "lower_bound": 2
+    }
+  },
+  "diagnosis": {
+    "status": "hypothesis",
+    "pattern": "bounded_lookback",
+    "witness": {
+      "through": 2,
+      "after_step": 1,
+      "without": [],
+      "with": [
+        1
+      ],
+      "signals": [],
+      "comparison": "neighbor"
+    },
+    "counts": {
+      "left_only": 1,
+      "right_only": 0,
+      "missing_keys": 1,
+      "extra_keys": 0,
+      "changed_keys": 0
+    },
+    "next_check": "Check arrival delay against the reload window and test the inclusive boundary."
+  },
+  "packages": [],
+  "planning": {
+    "mode": "explicit",
+    "seed": 0,
+    "budget": null,
+    "watch": [],
+    "signals": {},
+    "estimated_dbt_runs": 10,
+    "all_partitions": true,
+    "reuse_prefixes": true,
+    "independent_dbt_runs": 10
+  },
+  "version": "0.4.0",
+  "verdict": "sensitive",
+  "model": "fct_payments",
+  "case_sha256": "2ad23bd4a2f327bd625e83150683d93bde4204d2361dcb0e348470ce19bed11c",
+  "project_sha256": "c9e49899301ffad9bf80b88b91abdfe915c4afd7d018a5cd02fe28183c9d76e2",
+  "target": {
+    "schema": "main",
+    "alias": "fct_payments",
+    "strategy": "delete+insert",
+    "nodes": [
+      "fct_payments",
+      "stg_payments",
+      "stg_subscriptions"
+    ]
+  },
+  "versions": {
+    "dbt-core": "1.10.22",
+    "dbt-duckdb": "1.10.1",
+    "duckdb": "1.4.4"
+  },
+  "key": [
+    "payment_id"
+  ],
+  "ignored": [],
+  "steps": 2,
+  "summary": {
+    "tested_plans": 2,
+    "possible_plans": 2,
+    "plans_differing_from_refresh": 1,
+    "final_differences_from_unsplit": 1,
+    "neighbor_pairs": 1,
+    "changed_pairs": 1,
+    "dbt_runs": 10,
+    "repeat_count": 2,
+    "full_refresh_prefixes": [
+      1,
+      2
+    ]
+  },
+  "trials": [
+    {
+      "cuts": [],
+      "checkpoints": [
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        1
+      ],
+      "checkpoints": [
+        {
+          "through": 1,
+          "vs_refresh": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 1,
+            "right_only": 0,
+            "equal": false,
+            "missing_keys": 1,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "after_step": 1,
+      "without": [],
+      "with": [
+        1
+      ],
+      "comparisons": [
+        {
+          "through": 2,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 1,
+            "right_only": 0,
+            "equal": false,
+            "missing_keys": 1,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    }
+  ]
+}

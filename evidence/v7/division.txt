@@ -1,0 +1,2 @@
+PostgreSQL build differs. Checking all other fields.
+PASS division | different | 20 dbt calls

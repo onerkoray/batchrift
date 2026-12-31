@@ -1,0 +1,61 @@
+{
+  "model": "fct_events_incremental",
+  "key": [
+    "event_id"
+  ],
+  "relations": {
+    "main.events_raw": {
+      "columns": {
+        "event_id": "INTEGER",
+        "user_id": "INTEGER",
+        "event_type": "VARCHAR",
+        "event_at": "TIMESTAMP"
+      }
+    }
+  },
+  "steps": [
+    {
+      "main.events_raw": [
+        [
+          1,
+          1,
+          "event",
+          "2026-01-15 12:00:00"
+        ]
+      ]
+    },
+    {
+      "main.events_raw": [
+        [
+          2,
+          1,
+          "event",
+          "2026-01-09 12:00:00"
+        ]
+      ]
+    },
+    {
+      "main.events_raw": [
+        [
+          3,
+          1,
+          "event",
+          "2026-01-16 12:00:00"
+        ]
+      ]
+    }
+  ],
+  "plans": [
+    [],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ]
+}

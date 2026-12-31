@@ -1,0 +1,22 @@
+{
+  "format": "batchrift.gate/1",
+  "decision": "pass",
+  "reasons": [],
+  "model": "fct_energy_efficiency",
+  "case_sha256": "b7711379dd487a2766869eef2bd3c5c366a1744ae2b07808da2da98e4bc32341",
+  "project_sha256": "53dd061f25ef9d8a3e8d8e198c549f29e869d639b8bc1df3f5132508884bc9e0",
+  "result": "stable",
+  "parity": "equal",
+  "plans": 2,
+  "calls": 20,
+  "elapsed_ms": 38259,
+  "baseline_ms": null,
+  "policy": {
+    "require_pair": true,
+    "allow_variant": true,
+    "allow_candidate": false,
+    "min_plans": 2,
+    "max_elapsed_ms": null,
+    "max_regression_percent": null
+  }
+}

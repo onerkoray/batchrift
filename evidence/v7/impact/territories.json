@@ -1,0 +1,20 @@
+{
+  "format": "batchrift.impact/1",
+  "project": "my_dbt_duckdb",
+  "total_models": 9,
+  "direct_resources": 1,
+  "changed_paths": 1,
+  "fallback_all": false,
+  "selected_models": [
+    "dim_territories",
+    "fact_sale",
+    "stg_territories"
+  ],
+  "incremental_models": [
+    "dim_territories",
+    "fact_sale"
+  ],
+  "downstream_tests": 0,
+  "removed_resources": 0,
+  "max_depth": 2
+}

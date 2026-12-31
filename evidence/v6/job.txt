@@ -1,0 +1,2 @@
+PASS local policy job | installed wheel, paired exact division, 20 calls, pass and summary
+PASS division | different | 20 dbt calls

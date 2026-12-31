@@ -1,0 +1,10 @@
+{
+  "model": "events",
+  "relations": {
+    "raw.ranges": {"columns": {"lo": "BIGINT", "hi": "BIGINT"}}
+  },
+  "steps": [
+    {"raw.ranges": [[1,5000000]]},
+    {"raw.ranges": [[5000001,10000000]]}
+  ]
+}

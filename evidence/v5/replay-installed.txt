@@ -1,0 +1,7 @@
+Prepared territories variant with 1 modified resources.
+PASS territories-port | stable | 20 dbt calls
+Prepared industrial variant with 2 modified resources.
+PASS industrial-port | different | 20 dbt calls
+Prepared energy variant with 2 modified resources.
+PASS energy-port | sensitive | 20 dbt calls
+PASS payment-candidate | stable | 20 dbt calls

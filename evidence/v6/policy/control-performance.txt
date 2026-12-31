@@ -1,0 +1,8 @@
+<!-- batchrift-policy-v1 -->
+## BatchRift · BLOCK
+
+| Target | Result | Engine parity | Schedules | dbt runs | Elapsed |
+|---|---|---|---:|---:|---:|
+| `ratios` | stable | equal | 2 | 20 | 32425 ms |
+
+elapsed_regression

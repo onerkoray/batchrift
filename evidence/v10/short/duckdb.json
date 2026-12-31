@@ -1,0 +1,14 @@
+{
+  "format": "batchrift.soak/1",
+  "engine": "duckdb",
+  "database": "1.4.4",
+  "requested_seconds": 600,
+  "elapsed_ms": 604539,
+  "cycles": 21,
+  "recovered": 2,
+  "rows": 21504,
+  "worst_gap_ms": 30524,
+  "limit_ms": 120000,
+  "journal_sha256": "45b299a4306c3fde2109490873f497a717ba517254e935a51ccce739088b83e3",
+  "decision": "pass"
+}

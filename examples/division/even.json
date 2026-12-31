@@ -1,0 +1,11 @@
+{
+  "model": "ratios",
+  "key": ["id"],
+  "relations": {
+    "raw.feed": {"columns": {"id": "INTEGER", "numerator": "INTEGER", "denominator": "INTEGER"}}
+  },
+  "steps": [
+    {"raw.feed": [[1, 6, 2]]},
+    {"raw.feed": [[2, 8, 2]]}
+  ]
+}

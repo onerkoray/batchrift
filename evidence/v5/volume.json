@@ -1,0 +1,13 @@
+{
+  "version": "0.5.0",
+  "engine": "1.4.4",
+  "events": 10000000,
+  "input_ranges": 2,
+  "dbt_calls": 10,
+  "seconds": 42.776,
+  "peak_tree_rss_mib": 801.3,
+  "sample_count": 815,
+  "verdict": "stable",
+  "case_sha256": "ef328bfcf91f29c403c36637108a0cd6c863f708af43f3a950014877e66d149f",
+  "project_sha256": "7de363744b9b11bc0afbe8d6f2c88302b271096fc75ac65557bbd93037b6b8c8"
+}

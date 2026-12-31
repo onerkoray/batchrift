@@ -1,0 +1,105 @@
+{
+  "model": "fct_orders",
+  "key": [
+    "order_id"
+  ],
+  "relations": {
+    "raw.raw_order_events": {
+      "columns": {
+        "event_id": "INTEGER",
+        "order_id": "VARCHAR",
+        "customer_id": "VARCHAR",
+        "status": "VARCHAR",
+        "event_ts": "TIMESTAMP",
+        "ingested_at": "TIMESTAMP"
+      }
+    },
+    "raw.raw_order_items": {
+      "columns": {
+        "order_id": "VARCHAR",
+        "line_number": "INTEGER",
+        "product_id": "INTEGER",
+        "quantity": "INTEGER",
+        "unit_price_brl": "DOUBLE"
+      }
+    }
+  },
+  "steps": [
+    {
+      "raw.raw_order_events": [
+        [
+          1,
+          "1",
+          "1",
+          "paid",
+          "2026-01-15 12:00:00",
+          "2026-01-15 12:00:00"
+        ]
+      ],
+      "raw.raw_order_items": [
+        [
+          "1",
+          1,
+          1,
+          2,
+          4.0
+        ]
+      ]
+    },
+    {
+      "raw.raw_order_events": [
+        [
+          2,
+          "2",
+          "1",
+          "paid",
+          "2026-01-09 12:00:00",
+          "2026-01-09 12:00:00"
+        ]
+      ],
+      "raw.raw_order_items": [
+        [
+          "2",
+          1,
+          1,
+          2,
+          4.0
+        ]
+      ]
+    },
+    {
+      "raw.raw_order_events": [
+        [
+          3,
+          "3",
+          "1",
+          "paid",
+          "2026-01-16 12:00:00",
+          "2026-01-16 12:00:00"
+        ]
+      ],
+      "raw.raw_order_items": [
+        [
+          "3",
+          1,
+          1,
+          2,
+          4.0
+        ]
+      ]
+    }
+  ],
+  "plans": [
+    [],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ]
+}

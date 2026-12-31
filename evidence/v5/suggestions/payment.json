@@ -1,0 +1,14 @@
+{
+  "format": "batchrift.suggestion/1",
+  "model": "fct_payments",
+  "case_sha256": "2ad23bd4a2f327bd625e83150683d93bde4204d2361dcb0e348470ce19bed11c",
+  "project_sha256": "c9e49899301ffad9bf80b88b91abdfe915c4afd7d018a5cd02fe28183c9d76e2",
+  "rule": "bounded_lookback",
+  "cursor": null,
+  "original_sql_sha256": "d216967a5944460a0540900ed08371bfb72329e7de7fae8f123bc4776dbd7f3b",
+  "candidate_sql_sha256": "e222060600e414ea05543df675def5e475c6fcc0ed8ae44f9a09d5bfcdac26f1",
+  "line": 24,
+  "before": "max(created_at) - interval '7 days'",
+  "after": "max(created_at) - interval '8 days'",
+  "review": "One additional interval unit is a probe. Check late-arrival guarantees and recomputation cost."
+}

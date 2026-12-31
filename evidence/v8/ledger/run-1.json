@@ -1,0 +1,100 @@
+{
+  "format": "batchrift.matrix/1",
+  "version": "0.8.0",
+  "case_sha256": "44ed7d18377b92c521d713245d1bd3a247980bd4230189aba4e5afdaf7f86ccd",
+  "project_sha256": "5fec62b67760830f7cfd8b6a4668d1f2b8f2c65795498b1f3b3a5ef93607118b",
+  "model": "balances",
+  "packages": [],
+  "versions": {
+    "duckdb": {
+      "adapter": "1.10.1",
+      "database": "1.4.4"
+    }
+  },
+  "workers": 2,
+  "repeats": 2,
+  "dbt_runs": 10,
+  "sql_change": {
+    "status": "compared",
+    "initial_matches_refresh": true,
+    "changed": true,
+    "before_sha256": "9b526c21f8df7220ce9a43dc8f11b234197ed5affdbad9795236d9e1afeb706a",
+    "after_sha256": "88e330a2f3cfb2d56593ed530221ca79f589f2a11c4fd38f2866e100260036f2",
+    "changed_clauses": [
+      "select_list"
+    ],
+    "feature_delta": {}
+  },
+  "stream": {
+    "chunk_rows": 8192,
+    "encodings": [
+      "portable"
+    ],
+    "observed_rows": 10
+  },
+  "performance": {
+    "independent_runs": 10,
+    "reuse": false,
+    "engines": {
+      "duckdb": {
+        "calls": 10,
+        "hits": 0,
+        "skipped": 0,
+        "snapshots": 0
+      }
+    },
+    "elapsed_ms": 40503
+  },
+  "tasks": [
+    {
+      "id": "refresh-1",
+      "refresh": true,
+      "ends": [
+        1
+      ]
+    },
+    {
+      "id": "refresh-4",
+      "refresh": true,
+      "ends": [
+        4
+      ]
+    },
+    {
+      "id": "plan-0",
+      "refresh": false,
+      "ends": [
+        4
+      ],
+      "cuts": []
+    },
+    {
+      "id": "plan-1",
+      "refresh": false,
+      "ends": [
+        1,
+        4
+      ],
+      "cuts": [
+        1
+      ]
+    }
+  ],
+  "engines": {
+    "duckdb": {
+      "verdict": "stable",
+      "refresh_mismatches": [],
+      "schedule_differences": []
+    }
+  },
+  "parity": "not_requested",
+  "comparisons": [],
+  "verdict": "stable",
+  "diagnosis": {
+    "format": "batchrift.diagnosis/1",
+    "model": "balances",
+    "verdict": "stable",
+    "findings": 0,
+    "status": "no_difference"
+  }
+}

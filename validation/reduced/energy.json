@@ -1,0 +1,160 @@
+{
+  "model": "fct_energy_hourly",
+  "relations": {
+    "raw.smard_series": {
+      "columns": {
+        "series_id": "VARCHAR",
+        "ts_utc": "TIMESTAMP",
+        "value": "DOUBLE",
+        "_loaded_at": "TIMESTAMP"
+      },
+      "mode": "append"
+    },
+    "raw.weather_hourly": {
+      "columns": {
+        "location": "VARCHAR",
+        "ts_utc": "TIMESTAMP",
+        "temperature_2m": "DOUBLE",
+        "wind_speed_100m": "DOUBLE",
+        "shortwave_radiation": "DOUBLE",
+        "_loaded_at": "TIMESTAMP"
+      },
+      "mode": "append"
+    }
+  },
+  "vars": {},
+  "key": [
+    "hour_utc"
+  ],
+  "ignore": [
+    "updated_at"
+  ],
+  "steps": [
+    {
+      "raw.smard_series": [
+        [
+          "day_ahead_price",
+          "2026-02-10 12:00:00",
+          41,
+          "2026-02-10 18:00:00"
+        ],
+        [
+          "solar_generation",
+          "2026-02-10 12:00:00",
+          19,
+          "2026-02-10 18:00:00"
+        ],
+        [
+          "grid_load",
+          "2026-02-10 12:00:00",
+          101,
+          "2026-02-10 18:00:00"
+        ],
+        [
+          "wind_onshore_generation",
+          "2026-02-10 12:00:00",
+          12,
+          "2026-02-10 18:00:00"
+        ],
+        [
+          "wind_offshore_generation",
+          "2026-02-10 12:00:00",
+          11,
+          "2026-02-10 18:00:00"
+        ]
+      ],
+      "raw.weather_hourly": [
+        [
+          "hamburg",
+          "2026-02-10 12:00:00",
+          8,
+          13,
+          210,
+          "2026-02-10 18:00:00"
+        ],
+        [
+          "munich",
+          "2026-02-10 12:00:00",
+          8,
+          13,
+          210,
+          "2026-02-10 18:00:00"
+        ],
+        [
+          "frankfurt",
+          "2026-02-10 12:00:00",
+          8,
+          13,
+          210,
+          "2026-02-10 18:00:00"
+        ]
+      ]
+    },
+    {
+      "raw.smard_series": [
+        [
+          "day_ahead_price",
+          "2026-02-08 11:00:00",
+          41,
+          "2026-02-10 19:00:00"
+        ],
+        [
+          "solar_generation",
+          "2026-02-08 11:00:00",
+          19,
+          "2026-02-10 19:00:00"
+        ],
+        [
+          "grid_load",
+          "2026-02-08 11:00:00",
+          101,
+          "2026-02-10 19:00:00"
+        ],
+        [
+          "wind_onshore_generation",
+          "2026-02-08 11:00:00",
+          12,
+          "2026-02-10 19:00:00"
+        ],
+        [
+          "wind_offshore_generation",
+          "2026-02-08 11:00:00",
+          11,
+          "2026-02-10 19:00:00"
+        ]
+      ],
+      "raw.weather_hourly": [
+        [
+          "hamburg",
+          "2026-02-08 11:00:00",
+          8,
+          13,
+          210,
+          "2026-02-10 19:00:00"
+        ],
+        [
+          "munich",
+          "2026-02-08 11:00:00",
+          8,
+          13,
+          210,
+          "2026-02-10 19:00:00"
+        ],
+        [
+          "frankfurt",
+          "2026-02-08 11:00:00",
+          8,
+          13,
+          210,
+          "2026-02-10 19:00:00"
+        ]
+      ]
+    }
+  ],
+  "plans": [
+    [],
+    [
+      1
+    ]
+  ]
+}

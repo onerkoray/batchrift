@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>BatchRift · Regression history</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152d37;--light:#f5f6f2;--sea:#006b5d;--soft:#dfefe8;--rule:#dbe3df;--muted:#4c626a;--red:#a23622}
+body{margin:0;background:var(--light);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102a34;color:white}
+.wrap,main,footer{width:min(1180px,92%);margin:auto}
+nav,.row,.controls,.metrics,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:20px 0;border-bottom:1px solid #ffffff25}
+.brand{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:700;letter-spacing:-.8px}
+small,.eyebrow{font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+small{color:#90ebce}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,4.5vw,60px);line-height:1.05;letter-spacing:-.052em;margin:30px 0 14px}
+h2{font-size:24px;letter-spacing:-.8px;line-height:1.2}h3{font-size:18px;letter-spacing:-.35px}
+header p{color:#d0dfe1;max-width:760px;font-size:16px}.metrics{padding:28px 0 30px;justify-content:start;gap:7%}.metrics div{color:#c0d6da;font-size:14px}.metrics b{display:block;color:#90ebce;font-size:30px;line-height:1.2}
+main{padding-top:24px}
+.card{background:white;border-radius:15px;border:1px solid var(--rule);padding:22px;min-width:0}
+#scale{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:26px}
+#scale:empty{display:none}
+.card p,.muted,footer{color:var(--muted);font-size:14px}
+.card p{margin-top:7px}.eyebrow{color:var(--sea);margin-bottom:5px}
+.controls{margin:14px 0;flex-wrap:wrap;justify-content:start}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
+input,select,button{font:inherit;background:white;color:var(--ink);min-width:0;cursor:pointer;border:1px solid #b8cac6;border-radius:8px;padding:9px 12px}
+input{cursor:text;width:100%}.controls label:first-child{flex:1;min-width:min(180px,100%)}.controls button{align-self:end;padding:8px 15px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ce8d0a;outline-offset:2px}
+#plot{display:flex;align-items:end;gap:5px;height:105px;overflow-x:auto;margin-top:15px}
+#plot button{flex:1;min-width:20px;border:0;background:#edf1ef;border-radius:5px;padding:0;height:94px;display:flex;align-items:end;overflow:hidden}
+#plot button i{width:100%;border-radius:4px;display:block;background:var(--sea)}
+#plot button.fail i{background:#b94933}#plot button[aria-pressed=true]{outline:2px solid #162f3d;outline-offset:-2px}#plot button:focus-visible{outline:3px solid #ce8d0a;outline-offset:-3px}
+.layout{display:grid;grid-template-columns:1.16fr 1fr;align-items:start;gap:14px;margin-top:14px}
+#list{max-height:568px;overflow:auto;padding:5px}
+.record{display:grid;width:100%;grid-template-columns:1fr auto;gap:6px;text-align:left;align-items:center;padding:14px;border:1px solid transparent;background:white;overflow-wrap:anywhere}
+.record+.record{border-top:1px solid var(--rule)}.record:hover{background:#f0f6f3}.record[aria-pressed=true]{background:#e9f6f1;border-color:#3a9881}
+.record strong{display:block}.record span{font-size:13px}
+.pill{display:inline-block;background:var(--soft);color:#075b46;border-radius:6px;padding:4px 8px;font-size:13px;font-weight:650;white-space:nowrap}.pill.fail{background:#ffebe5;color:var(--red)}
+#detail{overflow-wrap:anywhere}#detail h2{margin:6px 0 12px}#detail p+p{margin-top:14px}
+dl{margin:18px 0}dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--rule)}dt{color:var(--muted)}dd{margin:0;text-align:right;font-weight:600}
+footer{padding:20px 0 38px}footer p{margin-bottom:10px}
+@media(max-width:760px){#scale,.layout{grid-template-columns:1fr}.card{padding:16px}.metrics{gap:14px;display:grid;grid-template-columns:1fr 1fr}.metrics b{font-size:25px}.metrics div{font-size:13px}.controls label{width:100%}nav small{font-size:10px;text-align:right}.row,.head{align-items:start;flex-wrap:wrap}#list{max-height:320px}#plot{gap:3px}.record{padding:12px 9px}.brand{font-size:19px}.pill{white-space:normal}.record strong{word-break:break-word}}
+@media print{.controls,#plot{display:none}#list{max-height:none}.layout{display:block}body{background:white}}
+</style></head>
+<body>
+<header><div class="wrap">
+<nav><div class="brand"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><path fill="#8eebcc" d="M1 4h14v7H1zm0 11h12v7H1zm0 11h9v7H1zm21-22h13v7H22zm-3 11h16v7H19zm-3 11h19v7H16z"/></svg>BatchRift</div><small id="edition">Regression history</small></nav>
+<h1 id="title">Run history</h1><p id="intro">Review changes in correctness and duration between comparable runs. Select any result to inspect its evidence.</p>
+<div class="metrics" id="metrics"></div></div></header>
+<main>
+<div id="scale"></div>
+<div class="head"><div><div class="eyebrow">01 / Timeline</div><h2>Inspect a run</h2></div><div id="count" aria-live="polite"></div></div>
+<div class="controls">
+<label>Find a model<input type="search" id="query" placeholder="Search models or projects"></label>
+<label>Project<select id="project"><option value="">All projects</option></select></label>
+<label>Result<select id="status"><option value="">All results</option><option value="fail">Needs review</option><option value="stable">Stable</option><option value="regression">Regressions</option><option value="recovered">Recoveries</option><option value="timed">With timing limits</option></select></label>
+<button id="reset">Reset</button></div>
+<div class="card"><div class="row"><h3>Elapsed time</h3><span class="muted" id="max"></span></div><div id="plot" aria-label="Runs in import order"></div><p>Left to right in import order. Green indicates a stable result within any available timing limit. Red flags a run for review.</p></div>
+<div class="layout"><div id="list" class="card" aria-label="Runs"></div><section class="card" aria-live="polite" id="detail"></section></div>
+<noscript>Enable JavaScript to explore the embedded data.</noscript>
+</main>
+<footer><p id="note"></p><p>Transitions compare the same workload within a project digest or an explicitly assigned label. Timing limits use up to 15 prior stable observations. Concurrent workloads can affect durations.</p><strong>BatchRift · Offline report</strong></footer>
+<script type="application/json" id="data"><!--DATA--></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),{summary:s,release:r}=JSON.parse($("data").textContent);
+const all=s.events,secs=n=>(n/1000).toFixed(3)+" s",fail=x=>x.verdict!=="stable"||x.budget?.decision==="block";
+function node(tag,parent,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;parent.appendChild(x);return x}
+function metric(label,value){let box=node("div",$("metrics"));node("b",box,value);node("span",box,label)}
+function card(sub,title,copy){let box=node("article",$("scale"),undefined,"card");node("div",box,sub,"eyebrow");node("h3",box,title);node("p",box,copy)}
+if(r){
+ $("edition").textContent="Release 0.8.0 / 30 Dec 2026";$("title").textContent="Batch boundaries under load";
+ $("intro").textContent="Four external dbt projects ran on DuckDB and three PostgreSQL versions. Both engines missed late data in the subscription and energy cases.";
+ metric("Matched project checks",r.matches+" / "+r.checks);metric("External matrices",r.matrices);metric("Rows in scale table","100M");metric("Recovery cycles",r.cycles);
+ card("Mixed input","50M CSV + 50M Parquet","DuckDB completed ten dbt calls in "+r.seconds+" s. Sampled peak process-tree RSS reached "+r.rss+" MiB.");
+ card("Recovery",r.cycles+" interrupted writers","Each reopen checked all 100 million positions and the committed markers. The recovery loop ran for "+r.recovery+" s.");
+ card("Selective CI","One pass · Three blocks","Two selected models lost rows. A third project lacked case coverage. A separate ledger control below introduces and then removes a regression.");
+}else{
+ metric("Distinct runs",all.length);metric("Regressions",all.filter(x=>x.status==="regression").length);metric("Recoveries",all.filter(x=>x.status==="recovered").length);metric("Timing blocks",all.filter(x=>x.budget?.decision==="block").length)
+}
+$("note").textContent=s.skipped+" unprofiled or incompatible records skipped. "+s.duplicates+" repeated imports excluded.";
+for(const name of new Set(all.map(x=>x.project)))node("option",$("project"),name).value=name;
+function detail(x){
+ const box=$("detail");box.replaceChildren();
+ if(!x){node("p",box,"No matching runs. Reset the filters to see every result.");return}
+ node("div",box,"Run "+x.id+" / "+x.project,"eyebrow");node("h2",box,x.model);node("span",box,x.verdict+" · "+x.status,"pill"+(fail(x)?" fail":""));
+ node("p",box,x.label+" · "+x.engine);const dl=node("dl",box);
+ function field(a,b){const div=node("div",dl);node("dt",div,a);node("dd",div,b)}
+ field("Duration",secs(x.elapsed_ms));field("Previous compatible run",x.previous_id?"#"+x.previous_id+" · "+secs(x.previous_ms):"None");
+ field("Timing limit",x.budget?secs(x.budget.limit_ms)+" · "+x.budget.decision:"Unavailable");
+ field("Schedules / dbt calls",x.plans+" / "+x.calls);field("Paired checks",x.checks?x.matches+" of "+x.checks+" equal":"Single engine");
+ if(x.files.length)field("File rows",x.files.reduce((a,f)=>a+f.rows,0).toLocaleString("en-US"));
+ if(x.cause?.first_step)field("First differing step",x.cause.first_step);
+ field("Project digest",x.revision);
+ if(x.cause?.hypothesis)node("h3",box,"Possible cause · "+x.cause.hypothesis.replaceAll("_"," "));
+ if(x.cause?.next_check)node("p",box,x.cause.next_check);
+ if(x.budget)node("p",box,"Based on "+x.budget.samples+" prior stable runs with a median of "+secs(x.budget.median_ms)+".")
+}
+function choose(x){
+ for(const b of document.querySelectorAll("button[data-run]"))b.setAttribute("aria-pressed",String(b.dataset.run===String(x.id)));
+ detail(x)
+}
+function draw(){
+ const q=$("query").value.toLowerCase(),project=$("project").value,status=$("status").value;
+ const rows=all.filter(x=>(!project||x.project===project)&&[x.project,x.label,x.model].join(" ").toLowerCase().includes(q)&&(!status||(status==="fail"?fail(x):status==="stable"?x.verdict==="stable":status==="timed"?!!x.budget:x.status===status)));
+ $("list").replaceChildren();$("plot").replaceChildren();$("count").textContent=rows.length+" / "+all.length+" runs";
+ const max=rows.reduce((v,x)=>Math.max(v,x.elapsed_ms),0);$("max").textContent="Peak "+secs(max);
+ for(const x of rows){
+  const b=node("button",$("list"),undefined,"record"),bar=node("button",$("plot"),undefined,fail(x)?"fail":"");
+  for(const a of [b,bar]){a.dataset.run=x.id;a.onclick=()=>choose(x)}
+  bar.title="#"+x.id+" "+x.model+" · "+x.verdict+" · "+secs(x.elapsed_ms);bar.setAttribute("aria-label",bar.title);
+  node("i",bar).style.height=Math.max(5,100*x.elapsed_ms/max)+"%";
+  const text=node("div",b);node("strong",text,x.model);node("span",text,"#"+x.id+" · "+x.project+" · "+secs(x.elapsed_ms),"muted");
+  node("span",b,["regression","recovered"].includes(x.status)?x.status:x.budget?.decision==="block"?"slow":x.verdict,"pill"+(fail(x)?" fail":""))
+ }
+ if(rows.length)choose(rows[0]);else detail()
+}
+for(const id of ["query","project","status"])$(id).oninput=draw;
+$("reset").onclick=()=>{for(const id of ["query","project","status"])$(id).value="";draw()};draw()
+</script></body></html>

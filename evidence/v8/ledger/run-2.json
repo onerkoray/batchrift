@@ -1,0 +1,138 @@
+{
+  "format": "batchrift.matrix/1",
+  "version": "0.8.0",
+  "case_sha256": "44ed7d18377b92c521d713245d1bd3a247980bd4230189aba4e5afdaf7f86ccd",
+  "project_sha256": "fbfddbed8ef0bd3e158784a3c130a134b8ab8862eda196bc20577409d1cced3f",
+  "model": "balances",
+  "packages": [],
+  "versions": {
+    "duckdb": {
+      "adapter": "1.10.1",
+      "database": "1.4.4"
+    }
+  },
+  "workers": 2,
+  "repeats": 2,
+  "dbt_runs": 10,
+  "sql_change": {
+    "status": "compared",
+    "initial_matches_refresh": true,
+    "changed": true,
+    "before_sha256": "9b526c21f8df7220ce9a43dc8f11b234197ed5affdbad9795236d9e1afeb706a",
+    "after_sha256": "7cb239c474624c2a666a721984cb67c7f243e079dcd996669eedf61ee2894865",
+    "changed_clauses": [
+      "qualify",
+      "select_list"
+    ],
+    "feature_delta": {
+      "qualify_row_number": 1
+    }
+  },
+  "stream": {
+    "chunk_rows": 8192,
+    "encodings": [
+      "portable"
+    ],
+    "observed_rows": 10
+  },
+  "performance": {
+    "independent_runs": 10,
+    "reuse": false,
+    "engines": {
+      "duckdb": {
+        "calls": 10,
+        "hits": 0,
+        "skipped": 0,
+        "snapshots": 0
+      }
+    },
+    "elapsed_ms": 23359
+  },
+  "tasks": [
+    {
+      "id": "refresh-1",
+      "refresh": true,
+      "ends": [
+        1
+      ]
+    },
+    {
+      "id": "refresh-4",
+      "refresh": true,
+      "ends": [
+        4
+      ]
+    },
+    {
+      "id": "plan-0",
+      "refresh": false,
+      "ends": [
+        4
+      ],
+      "cuts": []
+    },
+    {
+      "id": "plan-1",
+      "refresh": false,
+      "ends": [
+        1,
+        4
+      ],
+      "cuts": [
+        1
+      ]
+    }
+  ],
+  "engines": {
+    "duckdb": {
+      "verdict": "sensitive",
+      "refresh_mismatches": [
+        {
+          "plan": "plan-1",
+          "through": 4,
+          "diff": {
+            "equal": false,
+            "schema_equal": true,
+            "left_rows": 2,
+            "right_rows": 2,
+            "left_only": 2,
+            "right_only": 2
+          }
+        }
+      ],
+      "schedule_differences": [
+        {
+          "left": "plan-0",
+          "right": "plan-1",
+          "through": 4
+        }
+      ]
+    }
+  },
+  "parity": "not_requested",
+  "comparisons": [],
+  "verdict": "sensitive",
+  "diagnosis": {
+    "format": "batchrift.diagnosis/1",
+    "model": "balances",
+    "verdict": "sensitive",
+    "findings": 1,
+    "status": "observed",
+    "first_step": 4,
+    "witnesses": [
+      {
+        "scope": "duckdb",
+        "task": "plan-1",
+        "through": 4,
+        "kind": "changed_rows",
+        "left_only": 2,
+        "right_only": 2,
+        "cuts": [
+          1
+        ]
+      }
+    ],
+    "hypothesis": "qualify_row_number",
+    "next_check": "Check whether every event is needed before filtering to one ranked row."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "case": "payments",
+  "events": 100000,
+  "seconds": 112.944,
+  "peak_tree_rss_mib": 473.09,
+  "samples": 1895,
+  "models": 3,
+  "verdict": "sensitive",
+  "dbt_calls": 10,
+  "delta": {
+    "left_rows": 100000,
+    "right_rows": 99999,
+    "schema_equal": true,
+    "left_only": 1,
+    "right_only": 0,
+    "equal": false,
+    "missing_keys": 1,
+    "extra_keys": 0,
+    "changed_keys": 0,
+    "changed_columns": {}
+  },
+  "case_sha256": "181259d11a9d65148bbf0f2d21f0d18f46d7ea9ef4d3b674e635719d71f44476",
+  "project_sha256": "c9e49899301ffad9bf80b88b91abdfe915c4afd7d018a5cd02fe28183c9d76e2"
+}

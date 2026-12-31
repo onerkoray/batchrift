@@ -1,0 +1,82 @@
+{
+  "model": "fct_payments",
+  "relations": {
+    "raw.payments": {
+      "columns": {
+        "payment_id": "INTEGER",
+        "subscription_id": "INTEGER",
+        "customer_id": "INTEGER",
+        "payment_date": "DATE",
+        "amount_eur": "DECIMAL(10,2)",
+        "currency": "VARCHAR",
+        "status": "VARCHAR",
+        "created_at": "TIMESTAMP"
+      },
+      "mode": "append"
+    },
+    "raw.subscriptions": {
+      "columns": {
+        "subscription_id": "INTEGER",
+        "customer_id": "INTEGER",
+        "plan_id": "INTEGER",
+        "status": "VARCHAR",
+        "started_at": "DATE",
+        "canceled_at": "DATE",
+        "updated_at": "TIMESTAMP"
+      },
+      "mode": "replace"
+    }
+  },
+  "vars": {},
+  "key": [
+    "payment_id"
+  ],
+  "ignore": [],
+  "steps": [
+    {
+      "raw.payments": [
+        [
+          1,
+          77,
+          51,
+          "2026-01-20",
+          "32.99",
+          "EUR",
+          "succeeded",
+          "2026-01-20"
+        ]
+      ],
+      "raw.subscriptions": [
+        [
+          77,
+          51,
+          2,
+          "active",
+          "2025-12-01",
+          null,
+          "2025-12-01"
+        ]
+      ]
+    },
+    {
+      "raw.payments": [
+        [
+          2,
+          77,
+          51,
+          "2026-01-12",
+          "32.99",
+          "EUR",
+          "succeeded",
+          "2026-01-12"
+        ]
+      ]
+    }
+  ],
+  "plans": [
+    [],
+    [
+      1
+    ]
+  ]
+}

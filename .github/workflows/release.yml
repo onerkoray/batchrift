@@ -1,0 +1,111 @@
+name: Verify Python release
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified tag to PyPI after environment approval
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: batchrift-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Build and verify both formats
+        run: |
+          python -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/pip" install build twine
+          "$RUNNER_TEMP/tools/bin/python" -m build
+          "$RUNNER_TEMP/tools/bin/twine" check --strict dist/*
+          python -m pip install -r requirements-postgres.txt dist/*.whl
+          python -m pip check
+          test "$(batchrift --version)" = "BatchRift 1.0.0"
+          python -m unittest discover -s tests
+          (cd lab && python -m unittest discover -s tests)
+          python validation/check_release10.py
+          mkdir inventory
+          python validation/sbom10.py inventory/batchrift-1.0.0.cdx.json
+          sha256sum dist/*.whl dist/*.tar.gz inventory/*.json > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-python
+          if-no-files-found: error
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+            inventory/*.json
+            SHA256SUMS
+  endurance:
+    if: inputs.publish && github.ref == 'refs/tags/v1.0.0'
+    needs: build
+    environment: endurance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: verified-python
+      - name: Fetch approved full-day evidence for this tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ vars.ENDURANCE_SHA256 }}
+          REVIEWED_COMMIT: ${{ vars.ENDURANCE_COMMIT }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+          test "$REVIEWED_COMMIT" = "$GITHUB_SHA"
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern 'endurance.zip'
+          echo "$EXPECTED  endurance.zip" | sha256sum --check --strict -
+          sha256sum --check --strict SHA256SUMS
+          python -m pip install dist/*.whl
+          batchrift qualify endurance.zip --out qualification.json
+          echo "Verified both recovery journals for at least 86400 seconds." >> "$GITHUB_STEP_SUMMARY"
+  attest:
+    if: inputs.publish && github.ref == 'refs/tags/v1.0.0'
+    needs: [build, endurance]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: verified-python
+      - run: sha256sum --check --strict SHA256SUMS
+      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be
+        with:
+          subject-path: |
+            dist/*.whl
+            dist/*.tar.gz
+            inventory/*.json
+  publish:
+    if: inputs.publish && github.ref == 'refs/tags/v1.0.0'
+    needs: attest
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: verified-python
+      - run: sha256sum --check --strict SHA256SUMS
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          attestations: true
+          skip-existing: false

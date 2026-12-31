@@ -1,0 +1,2 @@
+PASS industrial-promoted | stable | 20 calls | elapsed time excluded
+PASS payment-cache | sensitive | 40 calls | elapsed time excluded

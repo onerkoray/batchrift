@@ -1,0 +1,233 @@
+{
+  "format": "batchrift.matrix/1",
+  "version": "0.6.0",
+  "case_sha256": "6eacbcc0a094dd8488d9a36c550e296e9ca7bfe84f7f877c7253d991ef7a525a",
+  "project_sha256": "c9e49899301ffad9bf80b88b91abdfe915c4afd7d018a5cd02fe28183c9d76e2",
+  "model": "fct_payments",
+  "candidate": "a342e19fd77aa050fd5aa05e21d0e90d460d76086fa78a88d1204e64427de37f",
+  "packages": [],
+  "versions": {
+    "duckdb": {
+      "adapter": "1.10.1",
+      "database": "1.4.4"
+    },
+    "postgres": {
+      "adapter": "1.10.0",
+      "database": "160002"
+    }
+  },
+  "workers": 2,
+  "repeats": 2,
+  "dbt_runs": 40,
+  "performance": {
+    "independent_runs": 44,
+    "reuse": true,
+    "engines": {
+      "duckdb": {
+        "calls": 20,
+        "hits": 2,
+        "skipped": 2,
+        "snapshots": 2
+      },
+      "postgres": {
+        "calls": 20,
+        "hits": 2,
+        "skipped": 2,
+        "snapshots": 2
+      }
+    },
+    "elapsed_ms": 87731
+  },
+  "tasks": [
+    {
+      "id": "refresh-1",
+      "refresh": true,
+      "ends": [
+        1
+      ]
+    },
+    {
+      "id": "refresh-2",
+      "refresh": true,
+      "ends": [
+        2
+      ]
+    },
+    {
+      "id": "refresh-3",
+      "refresh": true,
+      "ends": [
+        3
+      ]
+    },
+    {
+      "id": "plan-0",
+      "refresh": false,
+      "ends": [
+        3
+      ],
+      "cuts": []
+    },
+    {
+      "id": "plan-1",
+      "refresh": false,
+      "ends": [
+        1,
+        3
+      ],
+      "cuts": [
+        1
+      ]
+    },
+    {
+      "id": "plan-2",
+      "refresh": false,
+      "ends": [
+        2,
+        3
+      ],
+      "cuts": [
+        2
+      ]
+    },
+    {
+      "id": "plan-3",
+      "refresh": false,
+      "ends": [
+        1,
+        2,
+        3
+      ],
+      "cuts": [
+        1,
+        2
+      ]
+    }
+  ],
+  "engines": {
+    "duckdb": {
+      "verdict": "stable",
+      "refresh_mismatches": [],
+      "schedule_differences": []
+    },
+    "postgres": {
+      "verdict": "stable",
+      "refresh_mismatches": [],
+      "schedule_differences": []
+    }
+  },
+  "parity": "equal",
+  "comparisons": [
+    {
+      "task": "refresh-1",
+      "through": 1,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 1,
+      "right_rows": 1,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "refresh-2",
+      "through": 2,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 2,
+      "right_rows": 2,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "refresh-3",
+      "through": 3,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 3,
+      "right_rows": 3,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-0",
+      "through": 3,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 3,
+      "right_rows": 3,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-1",
+      "through": 1,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 1,
+      "right_rows": 1,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-1",
+      "through": 3,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 3,
+      "right_rows": 3,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-2",
+      "through": 2,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 2,
+      "right_rows": 2,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-2",
+      "through": 3,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 3,
+      "right_rows": 3,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-3",
+      "through": 1,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 1,
+      "right_rows": 1,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-3",
+      "through": 2,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 2,
+      "right_rows": 2,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-3",
+      "through": 3,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 3,
+      "right_rows": 3,
+      "left_only": 0,
+      "right_only": 0
+    }
+  ],
+  "verdict": "stable"
+}

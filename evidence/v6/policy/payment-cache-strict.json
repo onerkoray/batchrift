@@ -1,0 +1,24 @@
+{
+  "format": "batchrift.gate/1",
+  "decision": "block",
+  "reasons": [
+    "result_sensitive"
+  ],
+  "model": "fct_payments",
+  "case_sha256": "78cabd4ebe360d207e32b04d943b89cb2e746c6c23c059acc08a8fd9c44e71f3",
+  "project_sha256": "c9e49899301ffad9bf80b88b91abdfe915c4afd7d018a5cd02fe28183c9d76e2",
+  "result": "sensitive",
+  "parity": "equal",
+  "plans": 4,
+  "calls": 40,
+  "elapsed_ms": 36734,
+  "baseline_ms": null,
+  "policy": {
+    "require_pair": true,
+    "allow_variant": false,
+    "allow_candidate": false,
+    "min_plans": 2,
+    "max_elapsed_ms": null,
+    "max_regression_percent": null
+  }
+}

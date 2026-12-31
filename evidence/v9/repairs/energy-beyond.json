@@ -1,0 +1,549 @@
+{
+  "format": "batchrift.repair/1",
+  "model": "fct_energy_hourly",
+  "training_sha256": "2081953ded2a135bbdc8b70cf2dd57635bb01734807c6ef64a782a6836dc9486",
+  "candidate_sql_sha256": "59457dd1915c18365da4e88bbf9a66338614f92a4e9a247b74bb3d445e90b43f",
+  "candidate_project_sha256": "d25d9c0ea55f4653f8b85e654f43b79528075b0b221b5bc4ab0082982e9aea75",
+  "rule": "bounded_lookback",
+  "field": "raw.smard_series.ts_utc",
+  "edit": {
+    "line": 18,
+    "before": "max(hour_utc) - interval 48 hours",
+    "after": "max(hour_utc) - interval 52 hours"
+  },
+  "pairs": [
+    {
+      "original": {
+        "format": "batchrift.matrix/1",
+        "version": "0.9.0",
+        "case_sha256": "2081953ded2a135bbdc8b70cf2dd57635bb01734807c6ef64a782a6836dc9486",
+        "project_sha256": "04ab449a78b20ba4dbe4a718c67293c8747d0ccaba3e1e7400a0044715bdeb2c",
+        "model": "fct_energy_hourly",
+        "packages": [],
+        "versions": {
+          "duckdb": {
+            "adapter": "1.10.1",
+            "database": "1.4.4"
+          }
+        },
+        "workers": 2,
+        "repeats": 2,
+        "dbt_runs": 10,
+        "sql_change": {
+          "status": "compared",
+          "initial_matches_refresh": true,
+          "changed": true,
+          "before_sha256": "c8419ab909c906e9308386bc368b698ac4853b0682ce9bff78656ac456301921",
+          "after_sha256": "57cb151bd588005bbee143ba5e6d168108d5c902256311f15187b57d48ef048b",
+          "changed_clauses": [
+            "select_list",
+            "where_clause"
+          ],
+          "feature_delta": {
+            "bounded_lookback": 1,
+            "lower_bound": 1
+          }
+        },
+        "stream": {
+          "chunk_rows": 8192,
+          "encodings": [
+            "portable"
+          ],
+          "observed_rows": 10
+        },
+        "performance": {
+          "independent_runs": 10,
+          "reuse": false,
+          "engines": {
+            "duckdb": {
+              "calls": 10,
+              "hits": 0,
+              "skipped": 0,
+              "snapshots": 0
+            }
+          },
+          "elapsed_ms": 47538
+        },
+        "tasks": [
+          {
+            "id": "refresh-1",
+            "refresh": true,
+            "ends": [
+              1
+            ]
+          },
+          {
+            "id": "refresh-3",
+            "refresh": true,
+            "ends": [
+              3
+            ]
+          },
+          {
+            "id": "plan-0",
+            "refresh": false,
+            "ends": [
+              3
+            ],
+            "cuts": []
+          },
+          {
+            "id": "plan-1",
+            "refresh": false,
+            "ends": [
+              1,
+              3
+            ],
+            "cuts": [
+              1
+            ]
+          }
+        ],
+        "engines": {
+          "duckdb": {
+            "verdict": "sensitive",
+            "refresh_mismatches": [
+              {
+                "plan": "plan-1",
+                "through": 3,
+                "diff": {
+                  "equal": false,
+                  "schema_equal": true,
+                  "left_rows": 3,
+                  "right_rows": 2,
+                  "left_only": 1,
+                  "right_only": 0
+                }
+              }
+            ],
+            "schedule_differences": [
+              {
+                "left": "plan-0",
+                "right": "plan-1",
+                "through": 3
+              }
+            ]
+          }
+        },
+        "parity": "not_requested",
+        "comparisons": [],
+        "verdict": "sensitive",
+        "diagnosis": {
+          "format": "batchrift.diagnosis/1",
+          "model": "fct_energy_hourly",
+          "verdict": "sensitive",
+          "findings": 1,
+          "status": "observed",
+          "first_step": 3,
+          "witnesses": [
+            {
+              "scope": "duckdb",
+              "task": "plan-1",
+              "through": 3,
+              "kind": "missing_rows",
+              "left_only": 1,
+              "right_only": 0,
+              "cuts": [
+                1
+              ]
+            }
+          ],
+          "hypothesis": "bounded_lookback",
+          "next_check": "Check arrival delay against the reload window and test the inclusive boundary."
+        }
+      },
+      "candidate": {
+        "format": "batchrift.matrix/1",
+        "version": "0.9.0",
+        "case_sha256": "2081953ded2a135bbdc8b70cf2dd57635bb01734807c6ef64a782a6836dc9486",
+        "project_sha256": "04ab449a78b20ba4dbe4a718c67293c8747d0ccaba3e1e7400a0044715bdeb2c",
+        "model": "fct_energy_hourly",
+        "packages": [],
+        "versions": {
+          "duckdb": {
+            "adapter": "1.10.1",
+            "database": "1.4.4"
+          }
+        },
+        "workers": 2,
+        "repeats": 2,
+        "dbt_runs": 10,
+        "sql_change": {
+          "status": "compared",
+          "initial_matches_refresh": true,
+          "changed": true,
+          "before_sha256": "c8419ab909c906e9308386bc368b698ac4853b0682ce9bff78656ac456301921",
+          "after_sha256": "64850c73bf1a7c04a9039365deac4a5f810c777aee988b09b149feefbc3006f2",
+          "changed_clauses": [
+            "select_list",
+            "where_clause"
+          ],
+          "feature_delta": {
+            "bounded_lookback": 1,
+            "lower_bound": 1
+          }
+        },
+        "stream": {
+          "chunk_rows": 8192,
+          "encodings": [
+            "portable"
+          ],
+          "observed_rows": 11
+        },
+        "performance": {
+          "independent_runs": 10,
+          "reuse": false,
+          "engines": {
+            "duckdb": {
+              "calls": 10,
+              "hits": 0,
+              "skipped": 0,
+              "snapshots": 0
+            }
+          },
+          "elapsed_ms": 33105
+        },
+        "tasks": [
+          {
+            "id": "refresh-1",
+            "refresh": true,
+            "ends": [
+              1
+            ]
+          },
+          {
+            "id": "refresh-3",
+            "refresh": true,
+            "ends": [
+              3
+            ]
+          },
+          {
+            "id": "plan-0",
+            "refresh": false,
+            "ends": [
+              3
+            ],
+            "cuts": []
+          },
+          {
+            "id": "plan-1",
+            "refresh": false,
+            "ends": [
+              1,
+              3
+            ],
+            "cuts": [
+              1
+            ]
+          }
+        ],
+        "engines": {
+          "duckdb": {
+            "verdict": "stable",
+            "refresh_mismatches": [],
+            "schedule_differences": []
+          }
+        },
+        "parity": "not_requested",
+        "comparisons": [],
+        "verdict": "stable",
+        "diagnosis": {
+          "format": "batchrift.diagnosis/1",
+          "model": "fct_energy_hourly",
+          "verdict": "stable",
+          "findings": 0,
+          "status": "no_difference"
+        },
+        "candidate": "59457dd1915c18365da4e88bbf9a66338614f92a4e9a247b74bb3d445e90b43f"
+      },
+      "same_references": true
+    },
+    {
+      "original": {
+        "format": "batchrift.matrix/1",
+        "version": "0.9.0",
+        "case_sha256": "2aa4a8ae9beae8af9784b3e5014415686c69315f0cfd8802ab0204c078f99e50",
+        "project_sha256": "04ab449a78b20ba4dbe4a718c67293c8747d0ccaba3e1e7400a0044715bdeb2c",
+        "model": "fct_energy_hourly",
+        "packages": [],
+        "versions": {
+          "duckdb": {
+            "adapter": "1.10.1",
+            "database": "1.4.4"
+          }
+        },
+        "workers": 2,
+        "repeats": 2,
+        "dbt_runs": 10,
+        "sql_change": {
+          "status": "compared",
+          "initial_matches_refresh": true,
+          "changed": true,
+          "before_sha256": "c8419ab909c906e9308386bc368b698ac4853b0682ce9bff78656ac456301921",
+          "after_sha256": "57cb151bd588005bbee143ba5e6d168108d5c902256311f15187b57d48ef048b",
+          "changed_clauses": [
+            "select_list",
+            "where_clause"
+          ],
+          "feature_delta": {
+            "bounded_lookback": 1,
+            "lower_bound": 1
+          }
+        },
+        "stream": {
+          "chunk_rows": 8192,
+          "encodings": [
+            "portable"
+          ],
+          "observed_rows": 10
+        },
+        "performance": {
+          "independent_runs": 10,
+          "reuse": false,
+          "engines": {
+            "duckdb": {
+              "calls": 10,
+              "hits": 0,
+              "skipped": 0,
+              "snapshots": 0
+            }
+          },
+          "elapsed_ms": 27215
+        },
+        "tasks": [
+          {
+            "id": "refresh-1",
+            "refresh": true,
+            "ends": [
+              1
+            ]
+          },
+          {
+            "id": "refresh-3",
+            "refresh": true,
+            "ends": [
+              3
+            ]
+          },
+          {
+            "id": "plan-0",
+            "refresh": false,
+            "ends": [
+              3
+            ],
+            "cuts": []
+          },
+          {
+            "id": "plan-1",
+            "refresh": false,
+            "ends": [
+              1,
+              3
+            ],
+            "cuts": [
+              1
+            ]
+          }
+        ],
+        "engines": {
+          "duckdb": {
+            "verdict": "sensitive",
+            "refresh_mismatches": [
+              {
+                "plan": "plan-1",
+                "through": 3,
+                "diff": {
+                  "equal": false,
+                  "schema_equal": true,
+                  "left_rows": 3,
+                  "right_rows": 2,
+                  "left_only": 1,
+                  "right_only": 0
+                }
+              }
+            ],
+            "schedule_differences": [
+              {
+                "left": "plan-0",
+                "right": "plan-1",
+                "through": 3
+              }
+            ]
+          }
+        },
+        "parity": "not_requested",
+        "comparisons": [],
+        "verdict": "sensitive",
+        "diagnosis": {
+          "format": "batchrift.diagnosis/1",
+          "model": "fct_energy_hourly",
+          "verdict": "sensitive",
+          "findings": 1,
+          "status": "observed",
+          "first_step": 3,
+          "witnesses": [
+            {
+              "scope": "duckdb",
+              "task": "plan-1",
+              "through": 3,
+              "kind": "missing_rows",
+              "left_only": 1,
+              "right_only": 0,
+              "cuts": [
+                1
+              ]
+            }
+          ],
+          "hypothesis": "bounded_lookback",
+          "next_check": "Check arrival delay against the reload window and test the inclusive boundary."
+        }
+      },
+      "candidate": {
+        "format": "batchrift.matrix/1",
+        "version": "0.9.0",
+        "case_sha256": "2aa4a8ae9beae8af9784b3e5014415686c69315f0cfd8802ab0204c078f99e50",
+        "project_sha256": "04ab449a78b20ba4dbe4a718c67293c8747d0ccaba3e1e7400a0044715bdeb2c",
+        "model": "fct_energy_hourly",
+        "packages": [],
+        "versions": {
+          "duckdb": {
+            "adapter": "1.10.1",
+            "database": "1.4.4"
+          }
+        },
+        "workers": 2,
+        "repeats": 2,
+        "dbt_runs": 10,
+        "sql_change": {
+          "status": "compared",
+          "initial_matches_refresh": true,
+          "changed": true,
+          "before_sha256": "c8419ab909c906e9308386bc368b698ac4853b0682ce9bff78656ac456301921",
+          "after_sha256": "64850c73bf1a7c04a9039365deac4a5f810c777aee988b09b149feefbc3006f2",
+          "changed_clauses": [
+            "select_list",
+            "where_clause"
+          ],
+          "feature_delta": {
+            "bounded_lookback": 1,
+            "lower_bound": 1
+          }
+        },
+        "stream": {
+          "chunk_rows": 8192,
+          "encodings": [
+            "portable"
+          ],
+          "observed_rows": 10
+        },
+        "performance": {
+          "independent_runs": 10,
+          "reuse": false,
+          "engines": {
+            "duckdb": {
+              "calls": 10,
+              "hits": 0,
+              "skipped": 0,
+              "snapshots": 0
+            }
+          },
+          "elapsed_ms": 23164
+        },
+        "tasks": [
+          {
+            "id": "refresh-1",
+            "refresh": true,
+            "ends": [
+              1
+            ]
+          },
+          {
+            "id": "refresh-3",
+            "refresh": true,
+            "ends": [
+              3
+            ]
+          },
+          {
+            "id": "plan-0",
+            "refresh": false,
+            "ends": [
+              3
+            ],
+            "cuts": []
+          },
+          {
+            "id": "plan-1",
+            "refresh": false,
+            "ends": [
+              1,
+              3
+            ],
+            "cuts": [
+              1
+            ]
+          }
+        ],
+        "engines": {
+          "duckdb": {
+            "verdict": "sensitive",
+            "refresh_mismatches": [
+              {
+                "plan": "plan-1",
+                "through": 3,
+                "diff": {
+                  "equal": false,
+                  "schema_equal": true,
+                  "left_rows": 3,
+                  "right_rows": 2,
+                  "left_only": 1,
+                  "right_only": 0
+                }
+              }
+            ],
+            "schedule_differences": [
+              {
+                "left": "plan-0",
+                "right": "plan-1",
+                "through": 3
+              }
+            ]
+          }
+        },
+        "parity": "not_requested",
+        "comparisons": [],
+        "verdict": "sensitive",
+        "diagnosis": {
+          "format": "batchrift.diagnosis/1",
+          "model": "fct_energy_hourly",
+          "verdict": "sensitive",
+          "findings": 1,
+          "status": "observed",
+          "first_step": 3,
+          "witnesses": [
+            {
+              "scope": "duckdb",
+              "task": "plan-1",
+              "through": 3,
+              "kind": "missing_rows",
+              "left_only": 1,
+              "right_only": 0,
+              "cuts": [
+                1
+              ]
+            }
+          ],
+          "hypothesis": "bounded_lookback",
+          "next_check": "Check arrival delay against the reload window and test the inclusive boundary."
+        },
+        "candidate": "59457dd1915c18365da4e88bbf9a66338614f92a4e9a247b74bb3d445e90b43f"
+      },
+      "same_references": true
+    }
+  ],
+  "reasons": [
+    "candidate_failed_1"
+  ],
+  "decision": "block"
+}

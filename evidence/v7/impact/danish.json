@@ -1,0 +1,23 @@
+{
+  "format": "batchrift.impact/1",
+  "project": "danish_democracy_data",
+  "total_models": 106,
+  "direct_resources": 1,
+  "changed_paths": 1,
+  "fallback_all": false,
+  "selected_models": [
+    "actor",
+    "actor_cv",
+    "bronze_ddd_aktoer",
+    "individual_votes",
+    "silver_ddd_aktoer",
+    "silver_ddd_aktoer_cv",
+    "silver_load_history"
+  ],
+  "incremental_models": [
+    "silver_ddd_aktoer"
+  ],
+  "downstream_tests": 36,
+  "removed_resources": 0,
+  "max_depth": 4
+}

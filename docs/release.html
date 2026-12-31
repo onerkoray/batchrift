@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>BatchRift · Verification 0.7.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#162d36;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header>div,footer{width:min(1120px,91%);margin:auto}header{background:#102932;color:#fff}nav,section,.line,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px;border-bottom:1px solid #fff2}nav strong{font-size:23px;display:flex;align-items:center;gap:12px;letter-spacing:-1px}svg{width:34px}small,.eyebrow,.meta{font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px}small{color:#9aefda}h1,h2,h3,p{margin:0}h1{font-size:clamp(33px,4.5vw,61px);line-height:1.04;letter-spacing:-.048em;max-width:870px;margin:14px 0 20px}header p{color:#c3d3da;max-width:790px;font-size:17px}.hero{padding:38px 0 44px}.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0;border-top:1px solid #fff2}.stats>div{padding-right:14px;color:#c3d3da}.stats b{display:block;font-size:28px;color:#89f2d9;letter-spacing:-1px}section{margin:36px 0 16px;flex-wrap:wrap}h2{font-size:25px;letter-spacing:-.8px;line-height:1.25}h3{font-size:19px;margin-bottom:12px;letter-spacing:-.45px}.eyebrow,.meta{color:#356362}.tabs{gap:4px;background:#dfe9e5;border-radius:10px;padding:4px}button{border:0;background:none;color:#194144;cursor:pointer;padding:9px 16px;font:600 14px system-ui;border-radius:7px}button[aria-pressed=true]{background:#125d56;color:#fff}button:focus-visible{outline:3px solid #d58b10}.card{padding:24px;background:white;border:1px solid #d8e1dd;border-radius:15px;min-width:0}#cases{padding:0 24px}.case{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;align-items:center;gap:10px;padding:18px 0;border-top:1px solid #dee7e4}.case:first-child{border:0}.case span:last-child{text-align:right}.chip{font-size:13px;font-weight:700;border-radius:7px;background:#def5ed;color:#145b51;padding:5px 9px;display:inline-block}.sensitive{background:#fff0d5;color:#844813}.muted,article p,footer{color:#556b73;font-size:14px}code{font-size:13px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}article p{margin-top:10px}.number{font-size:29px;font-weight:650;letter-spacing:-1px;display:block;color:#125d56}.line{margin-top:15px}.track{border-radius:8px;background:#e7efed;height:9px;margin-top:6px;overflow:hidden}.fill{display:block;height:100%;background:#178777}.note{margin:14px 0 26px}footer{padding:22px 0 40px}strong{font-weight:650}
+@media(max-width:700px){.stats{gap:8px;font-size:12px}.stats b{font-size:22px}.stats>div{padding:0}.grid{grid-template-columns:1fr}.case{grid-template-columns:1fr auto;gap:10px}.case.meta{display:none}.case span:nth-child(2){text-align:right}.case span:nth-child(n+3){font-size:13px}.card,#cases{padding:16px}#cases{padding-block:0}.hero{padding:28px 0}nav strong{font-size:20px}small,.eyebrow{font-size:11px}.line{font-size:13px}.case:nth-child(2){border-top:0}}
+</style>
+</head>
+<body>
+<header><div><nav><strong><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#79efd0" d="M1 4h14v7H1zm0 11h12v7H1zm0 11h9v7H1zm21-22h13v7H22zm-3 11h16v7H19zm-3 11h19v7H16z"/></svg>BatchRift</strong><small>Release · 0.7.0</small></nav>
+<div class="hero"><small>Validation report &nbsp;/&nbsp; 29 Dec 2026</small>
+<h1>Both engines agreed.<br>Two models still lost data.</h1>
+<p>Every paired checkpoint matched. Changing a batch boundary exposed late payments and an omitted hour of energy data on both engines.</p></div>
+<div class="stats"><div><b>78 / 78</b>Matched project checks</div><div><b>12</b>Project runs across three majors</div><div><b>10M</b>Rows per final scale table</div></div></div></header>
+<main>
+<section><div><div class="eyebrow">01 &nbsp; Project results</div><h2>DuckDB 1.4.4 × PostgreSQL <span id="build"></span></h2></div>
+<div class="tabs" role="group" aria-label="PostgreSQL major"><button>16</button><button>17</button><button>18</button></div></section>
+<div id="cases" class="card" aria-live="polite"></div>
+<p class="muted note">Sensitive means the output changed with batch boundaries. Stable applies to the tested schedules. Only subscriptions used the original project on both engines. The other three used PostgreSQL variants.</p>
+<section><div><div class="eyebrow">02 &nbsp; Scale and timing</div><h2>What the measurements cover</h2></div></section>
+<div class="grid">
+<article class="card"><h3 id="volume"></h3><div class="number" id="wall"></div><div id="rss"></div><p>Each engine materialized 10 million rows. Five comparisons covered 40 million paired row observations, including repeated rows. Sampled process memory can count shared pages twice.</p></article>
+<article class="card"><h3>Python allocation peak</h3><div id="memory"></div><p>Separate 100,000-row text reads with a 1,024-row batch for streaming. These numbers exclude native database allocations.</p></article>
+<article class="card"><h3>Performance budget · PG 17 only</h3><div id="trend"></div><p>Three prior territory runs set the limit. A simulated duration one millisecond above it was blocked. Concurrent workloads make this a demonstration of the decision rule.</p></article>
+<article class="card"><h3>Manifest impact · selected models</h3><div id="graph"></div><p>Five model edits and one separate macro edit. The Danish project was parsed only. Selections indicate what to check next.</p></article>
+</div>
+<noscript>Enable JavaScript to review the embedded results.</noscript>
+</main>
+<footer>BatchRift 0.7.0 &nbsp; / &nbsp; Local Linux validation &nbsp; / &nbsp; Offline report · No network access required</footer>
+<script type="application/json" id="data">{"runs":{"16":{"build":"16.16","cases":[{"label":"Subscriptions","model":"fct_payments","ms":150259,"state":"sensitive","checks":11,"calls":40,"variant":false,"miss":3},{"label":"Industrial operations","model":"fct_energy_efficiency","ms":108558,"state":"stable","checks":5,"calls":20,"variant":true,"miss":0},{"label":"Territories","model":"dim_territories","ms":114896,"state":"stable","checks":5,"calls":20,"variant":true,"miss":0},{"label":"Energy platform","model":"fct_energy_hourly","ms":47092,"state":"sensitive","checks":5,"calls":20,"variant":true,"miss":1}],"wall":269.896,"rss":1135.24,"samples":1577},"17":{"build":"17.12","cases":[{"label":"Subscriptions","model":"fct_payments","ms":123814,"state":"sensitive","checks":11,"calls":40,"variant":false,"miss":3},{"label":"Industrial operations","model":"fct_energy_efficiency","ms":109498,"state":"stable","checks":5,"calls":20,"variant":true,"miss":0},{"label":"Territories","model":"dim_territories","ms":53998,"state":"stable","checks":5,"calls":20,"variant":true,"miss":0},{"label":"Energy platform","model":"fct_energy_hourly","ms":143585,"state":"sensitive","checks":5,"calls":20,"variant":true,"miss":1}],"wall":502.438,"rss":1145.81,"samples":2793},"18":{"build":"18.7","cases":[{"label":"Subscriptions","model":"fct_payments","ms":67434,"state":"sensitive","checks":11,"calls":40,"variant":false,"miss":3},{"label":"Industrial operations","model":"fct_energy_efficiency","ms":115061,"state":"stable","checks":5,"calls":20,"variant":true,"miss":0},{"label":"Territories","model":"dim_territories","ms":125985,"state":"stable","checks":5,"calls":20,"variant":true,"miss":0},{"label":"Energy platform","model":"fct_energy_hourly","ms":127784,"state":"sensitive","checks":5,"calls":20,"variant":true,"miss":1}],"wall":523.589,"rss":1179.36,"samples":2782}},"trend":{"format":"batchrift.trend/1","model":"dim_territories","workload":"8f1f34237e3785d5e7689270fcc0366fc731def4f96a0b6fa68a2dec6a24c7ec","elapsed_ms":90241,"samples":3,"window":15,"minimum":3,"percent":20,"floor_ms":250,"median_ms":115449,"mad_ms":20317,"limit_ms":176400,"decision":"pass"},"memory":{"rows":100000,"chunk_rows":1024,"metric":"tracemalloc_peak_mib","eager":36.264,"stream":0.369},"graph":[{"name":"Subscriptions","total":12,"selected":2,"inc":1},{"name":"Industrial operations","total":7,"selected":2,"inc":1},{"name":"Territories","total":9,"selected":3,"inc":2},{"name":"Energy platform","total":6,"selected":4,"inc":1},{"name":"Danish democracy","total":106,"selected":7,"inc":1},{"name":"Danish macro","total":106,"selected":24,"inc":8}]}</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el("data").textContent);
+const bar=(label,value,max,text)=>'<div class="line"><span>'+label+'</span><strong>'+text+'</strong></div><div class="track"><span class="fill" style="width:'+100*value/max+'%"></span></div>';
+const seconds=ms=>(ms/1000).toFixed(3)+' s';
+function select(major){
+ const r=data.runs[major];
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(major===b.textContent)));
+ el('build').textContent=r.build;
+ el('cases').innerHTML='<div class="case meta"><span>Project / Target</span><span>Batch result</span><span>Engine parity</span><span>Wall time</span></div>'+r.cases.map(x=>'<div class="case record"><span><strong>'+x.label+'</strong><br><code>'+x.model+'</code></span><span><span class="chip '+x.state+'">'+x.state+'</span></span><span>'+x.checks+' / '+x.checks+' equal</span><span>'+seconds(x.ms)+'</span></div>').join('');
+ el('volume').textContent='Scale test · PostgreSQL '+r.build;
+ el('wall').textContent=seconds(r.wall*1000);
+ el('rss').textContent=r.rss.toFixed(2)+' MiB peak RSS · '+r.samples+' samples';
+}
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>select(b.textContent)));
+select('18');
+const m=data.memory,t=data.trend;
+el('memory').innerHTML=['eager','stream'].map(k=>bar(k==='eager'?'Eager':'Streaming',m[k],m.eager,m[k]+' MiB')).join('');
+el('trend').innerHTML='<span class="chip">Measured run passed</span>'+[['Held out',t.elapsed_ms],['Median',t.median_ms],['Limit',t.limit_ms]].map(([k,v])=>bar(k,v,t.limit_ms,seconds(v))).join('');
+el('graph').innerHTML=data.graph.map(g=>bar(g.name,g.selected,g.total,g.selected+' / '+g.total)).join('');
+</script></body></html>

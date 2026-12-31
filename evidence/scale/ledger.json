@@ -1,0 +1,24 @@
+{
+  "case": "ledger",
+  "events": 1000000,
+  "seconds": 121.1,
+  "peak_tree_rss_mib": 781.62,
+  "samples": 1969,
+  "models": 2,
+  "verdict": "stable",
+  "dbt_calls": 10,
+  "delta": {
+    "left_rows": 2,
+    "right_rows": 2,
+    "schema_equal": true,
+    "left_only": 0,
+    "right_only": 0,
+    "equal": true,
+    "missing_keys": 0,
+    "extra_keys": 0,
+    "changed_keys": 0,
+    "changed_columns": {}
+  },
+  "case_sha256": "34732b2675ab4e5a7daa03bc1fb3f7a9a073faf8c7c93eeaab5036fd95ed7f7d",
+  "project_sha256": "fbfddbed8ef0bd3e158784a3c130a134b8ab8862eda196bc20577409d1cced3f"
+}

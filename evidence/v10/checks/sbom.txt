@@ -1,0 +1,1 @@
+PASS CycloneDX 1.6 schema | 56 libraries | 103 dependency edges

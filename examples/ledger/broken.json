@@ -1,0 +1,14 @@
+{
+  "model": "balances",
+  "key": ["bin"],
+  "vars": {"latest_only": true},
+  "relations": {
+    "raw.transfers": {"columns": {"seq": "BIGINT", "delta_a": "BIGINT"}}
+  },
+  "steps": [
+    {"raw.transfers": [[1,-10]]},
+    {"raw.transfers": [[2,-30]]},
+    {"raw.transfers": [[3,5]]},
+    {"raw.transfers": [[4,-10]]}
+  ]
+}

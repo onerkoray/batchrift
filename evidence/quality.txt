@@ -1,0 +1,5 @@
+All checks passed!
+33 files already formatted
+No broken requirements found.
+BatchRift 0.4.0
+balances | valid structure | 8 schedules

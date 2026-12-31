@@ -1,0 +1,6 @@
+PASS simulated PR comment | create
+PASS simulated PR comment | update
+PASS simulated PR comment | block
+Skipped an outdated run.
+PASS simulated PR comment | stale
+PASS simulated PR comment | invalid

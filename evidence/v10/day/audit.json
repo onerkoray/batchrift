@@ -1,0 +1,93 @@
+{
+  "decision": "PASS",
+  "run": {
+    "id": "day-20261230T114211Z-53ee87c1",
+    "mode": "day",
+    "finished_utc": "20261231T114223Z",
+    "batchrift": "1.0.0",
+    "wheel_sha256": "6abebb4dcef615582d6d55b3eddff6e244506930ee672559a8d0bc1de628b909",
+    "driver_sha256": "76e77b43cd9f0fe013caa18e4a2a44a465303b95fd7db87199d2e3572fdbc789",
+    "issue": "",
+    "outcome": "PASS"
+  },
+  "submitted_sha256": "72445b2f6f99ef2a3158e2e9929160b2b0d2413e2af3b16e29dba3159606df03",
+  "evidence_sha256": "9325d72832fa609850838908099823b4bf965c0df7b68c727322b78c0cffc328",
+  "samples": 17259,
+  "max_clock_gap_ms": [
+    6642,
+    6644
+  ],
+  "max_drift_ms": 2,
+  "elapsed_clocks_ms": [
+    86411138,
+    86411138
+  ],
+  "qualification": {
+    "format": "batchrift.qualification/1",
+    "requested_seconds": 86400,
+    "minimum_seconds": 86400,
+    "decision": "pass",
+    "jobs": [
+      {
+        "format": "batchrift.soak/1",
+        "engine": "duckdb",
+        "database": "1.4.4",
+        "requested_seconds": 86400,
+        "elapsed_ms": 86406282,
+        "cycles": 2856,
+        "recovered": 285,
+        "rows": 2924544,
+        "worst_gap_ms": 37175,
+        "limit_ms": 120000,
+        "journal_sha256": "2dd1a3cb1ca6bfd8e14275d504db315df0be7fab4e39b1b009caefd8441d820e",
+        "decision": "pass"
+      },
+      {
+        "format": "batchrift.soak/1",
+        "engine": "postgres",
+        "database": "180007",
+        "requested_seconds": 86400,
+        "elapsed_ms": 86406679,
+        "cycles": 2857,
+        "recovered": 285,
+        "rows": 2925568,
+        "worst_gap_ms": 35384,
+        "limit_ms": 120000,
+        "journal_sha256": "7e3bbe797ea82f75aa34051ffc3fb1c35f5eab394a104463c4b086b12138f437",
+        "decision": "pass",
+        "server_restarts": 285,
+        "slowest_restart_ms": 3159
+      }
+    ],
+    "reasons": []
+  },
+  "statistics": {
+    "duckdb": {
+      "first_to_last_ms": 86406231,
+      "gap_ms": {
+        "p50": 30225,
+        "p95": 30545,
+        "p99": 31011,
+        "max": 37175
+      },
+      "max_gap_cycle": 2581
+    },
+    "postgres": {
+      "first_to_last_ms": 86406660,
+      "gap_ms": {
+        "p50": 30083,
+        "p95": 31844,
+        "p99": 32516,
+        "max": 35384
+      },
+      "max_gap_cycle": 2580,
+      "restart_ms": {
+        "p50": 1052,
+        "p95": 1625,
+        "p99": 2825,
+        "max": 3159
+      },
+      "slowest_restart_cycle": 2840
+    }
+  }
+}

@@ -1,0 +1,11 @@
+PASS division | different | parity different
+PASS energy-candidate | stable | parity not_requested
+PASS energy-port | sensitive | parity equal
+PASS industrial-port | different | parity different
+PASS ledger-candidate | stable | parity not_requested
+PASS payment-candidate | stable | parity equal
+PASS payment-original | sensitive | parity equal
+PASS payment-parallel | sensitive | parity equal
+PASS payment-serial | sensitive | parity equal
+PASS territories-port | stable | parity equal
+PASS 230 dbt calls in 10 records, 32 of 40 equal paired comparisons, 3 native errors, volume and 24 history entries

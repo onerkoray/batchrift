@@ -1,0 +1,62 @@
+{
+  "format": "batchrift.port/1",
+  "project_sha256": "53dd061f25ef9d8a3e8d8e198c549f29e869d639b8bc1df3f5132508884bc9e0",
+  "model": "fct_energy_efficiency",
+  "models": [
+    "fct_energy_efficiency",
+    "int_rejected_production",
+    "int_valid_production",
+    "stg_energy",
+    "stg_equipment",
+    "stg_production"
+  ],
+  "promote_division": false,
+  "findings": [
+    {
+      "resource": "models/marts/fct_energy_efficiency.sql",
+      "line": 76,
+      "rule": "division",
+      "action": "review",
+      "guidance": "Check integer truncation and inferred output types. Explicit promotion can lose precision."
+    },
+    {
+      "resource": "models/staging/stg_energy.sql",
+      "line": 12,
+      "rule": "try_cast",
+      "action": "candidate",
+      "guidance": "Validate text with pg_input_is_valid on PostgreSQL 16 before casting. Review rejected values."
+    },
+    {
+      "resource": "models/staging/stg_energy.sql",
+      "line": 14,
+      "rule": "try_cast",
+      "action": "candidate",
+      "guidance": "Validate text with pg_input_is_valid on PostgreSQL 16 before casting. Review rejected values."
+    },
+    {
+      "resource": "models/staging/stg_production.sql",
+      "line": 12,
+      "rule": "try_cast",
+      "action": "candidate",
+      "guidance": "Validate text with pg_input_is_valid on PostgreSQL 16 before casting. Review rejected values."
+    },
+    {
+      "resource": "models/staging/stg_production.sql",
+      "line": 14,
+      "rule": "try_cast",
+      "action": "candidate",
+      "guidance": "Validate text with pg_input_is_valid on PostgreSQL 16 before casting. Review rejected values."
+    },
+    {
+      "resource": "models/staging/stg_production.sql",
+      "line": 15,
+      "rule": "try_cast",
+      "action": "candidate",
+      "guidance": "Validate text with pg_input_is_valid on PostgreSQL 16 before casting. Review rejected values."
+    }
+  ],
+  "outputs": {
+    "models/staging/stg_energy.sql": "ee2106e44a4dacdf68acf6e2c6dace6ce546c7182361386303a1e8d413d836fb",
+    "models/staging/stg_production.sql": "b3236ad0c58606420adda0f839003ebfd599c5ed3923d6f0f2985c49b152b36e"
+  }
+}

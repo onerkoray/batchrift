@@ -1,0 +1,6 @@
+PASS 24 external matrices | source and wheel | 156 matching checkpoints | 600 calls
+PASS 4 candidate experiments | 2 accepted exports replayed | 2 blocked | 180 calls
+PASS local pull request and merge group | 4 matrices | 80 calls
+PASS PostgreSQL 16, 17 and 18 | 50M initial, 100M append and 100M refresh | 9 calls
+PASS 5 separate ten-minute journals | 150 immediate server restarts
+PASS regenerated product page | 46 matrices and 9 scale stages | 869 dbt calls

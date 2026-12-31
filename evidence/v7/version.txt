@@ -1,0 +1,2 @@
+{"verdict": "inconclusive", "reason": "Wrong PostgreSQL server major."}
+PASS mismatched major | exit 2

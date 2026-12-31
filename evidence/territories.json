@@ -1,0 +1,317 @@
+{
+  "format": "batchrift.check/4",
+  "dag": {
+    "target": "model.my_dbt_duckdb.dim_territories",
+    "nodes": {
+      "model.my_dbt_duckdb.dim_territories": {
+        "name": "dim_territories",
+        "materialized": "incremental",
+        "schema": "curated",
+        "alias": "dim_territories",
+        "parents": [
+          "model.my_dbt_duckdb.stg_territories"
+        ],
+        "external": []
+      },
+      "model.my_dbt_duckdb.stg_territories": {
+        "name": "stg_territories",
+        "materialized": "view",
+        "schema": "staging",
+        "alias": "stg_territories",
+        "parents": [],
+        "external": [
+          "source.my_dbt_duckdb.landing.territories_20250801",
+          "source.my_dbt_duckdb.landing.territories_20250802",
+          "source.my_dbt_duckdb.landing.territories_20250803"
+        ]
+      }
+    },
+    "comparisons": [
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [],
+        "first": [],
+        "models": {
+          "model.my_dbt_duckdb.dim_territories": {
+            "left_rows": 10,
+            "right_rows": 10,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.my_dbt_duckdb.stg_territories": {
+            "left_rows": 30,
+            "right_rows": 30,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 1,
+        "cuts": [
+          1
+        ],
+        "first": [],
+        "models": {
+          "model.my_dbt_duckdb.dim_territories": {
+            "left_rows": 5,
+            "right_rows": 5,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.my_dbt_duckdb.stg_territories": {
+            "left_rows": 25,
+            "right_rows": 25,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [
+          1
+        ],
+        "first": [],
+        "models": {
+          "model.my_dbt_duckdb.dim_territories": {
+            "left_rows": 10,
+            "right_rows": 10,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.my_dbt_duckdb.stg_territories": {
+            "left_rows": 30,
+            "right_rows": 30,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 2,
+        "without": [],
+        "with_cut": [
+          1
+        ],
+        "after_step": 1,
+        "first": [],
+        "models": {
+          "model.my_dbt_duckdb.dim_territories": {
+            "left_rows": 10,
+            "right_rows": 10,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.my_dbt_duckdb.stg_territories": {
+            "left_rows": 30,
+            "right_rows": 30,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      }
+    ],
+    "first_difference": null,
+    "different_comparisons": 0,
+    "verdict": "stable"
+  },
+  "target_verdict": "stable",
+  "sql_diff": {
+    "status": "compared",
+    "initial_matches_refresh": true,
+    "changed": true,
+    "before_sha256": "a7b27c0ba1bdb2072d3ae82097518fb4d328e1b14ba036d1746f25f5f2837d65",
+    "after_sha256": "ad1cad3ccdf7757d23ca9e2b35addb3d398a0f9c8d81f61877d59857ee116386",
+    "changed_clauses": [
+      "join_condition",
+      "select_list",
+      "where_clause"
+    ],
+    "feature_delta": {
+      "join": 1
+    }
+  },
+  "diagnosis": {
+    "status": "no_difference"
+  },
+  "packages": [
+    {
+      "name": "dbt_utils",
+      "kind": "registry",
+      "locked_version": "1.3.0",
+      "sha256": "346cdd9e9a22cf8d571f642c743f1a3f5c9d9b5be33cc1a3d078459e985c2220"
+    }
+  ],
+  "planning": {
+    "mode": "exhaustive",
+    "seed": 0,
+    "budget": null,
+    "watch": [],
+    "signals": {},
+    "estimated_dbt_runs": 10,
+    "all_partitions": true,
+    "reuse_prefixes": true,
+    "independent_dbt_runs": 10
+  },
+  "version": "0.4.0",
+  "verdict": "stable",
+  "model": "dim_territories",
+  "case_sha256": "ebdafd868e4f95007199d383c4d5216f9686cf048cf5ab684dfec7861d2f81c5",
+  "project_sha256": "2322676cb4dbdc135dfa26d19b695db0dc537f1223a8d908c54ad941710e1b73",
+  "target": {
+    "schema": "curated",
+    "alias": "dim_territories",
+    "strategy": "merge",
+    "nodes": [
+      "dim_territories",
+      "stg_territories"
+    ]
+  },
+  "versions": {
+    "dbt-core": "1.10.22",
+    "dbt-duckdb": "1.10.1",
+    "duckdb": "1.4.4"
+  },
+  "key": [
+    "sales_territory_key",
+    "effective_date"
+  ],
+  "ignored": [],
+  "steps": 2,
+  "summary": {
+    "tested_plans": 2,
+    "possible_plans": 2,
+    "plans_differing_from_refresh": 0,
+    "final_differences_from_unsplit": 0,
+    "neighbor_pairs": 1,
+    "changed_pairs": 0,
+    "dbt_runs": 10,
+    "repeat_count": 2,
+    "full_refresh_prefixes": [
+      1,
+      2
+    ]
+  },
+  "trials": [
+    {
+      "cuts": [],
+      "checkpoints": [
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 10,
+            "right_rows": 10,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        1
+      ],
+      "checkpoints": [
+        {
+          "through": 1,
+          "vs_refresh": {
+            "left_rows": 5,
+            "right_rows": 5,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 10,
+            "right_rows": 10,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "after_step": 1,
+      "without": [],
+      "with": [
+        1
+      ],
+      "comparisons": [
+        {
+          "through": 2,
+          "diff": {
+            "left_rows": 10,
+            "right_rows": 10,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+PASS DuckDB csv 11000 rows | ordered values, NULL, empty text, Unicode, quotes and newlines
+PASS DuckDB parquet 11000 rows | ordered values, NULL, empty text, Unicode, quotes and newlines
+PASS PostgreSQL 16 csv 11000 rows | ordered values, NULL, empty text, Unicode, quotes and newlines
+PASS PostgreSQL 16 parquet 11000 rows | ordered values, NULL, empty text, Unicode, quotes and newlines
+PASS DuckDB csv 11000 rows | ordered values, NULL, empty text, Unicode, quotes and newlines
+PASS DuckDB parquet 11000 rows | ordered values, NULL, empty text, Unicode, quotes and newlines
+PASS PostgreSQL 17 csv 11000 rows | ordered values, NULL, empty text, Unicode, quotes and newlines
+PASS PostgreSQL 17 parquet 11000 rows | ordered values, NULL, empty text, Unicode, quotes and newlines
+PASS DuckDB csv 11000 rows | ordered values, NULL, empty text, Unicode, quotes and newlines
+PASS DuckDB parquet 11000 rows | ordered values, NULL, empty text, Unicode, quotes and newlines
+PASS PostgreSQL 18 csv 11000 rows | ordered values, NULL, empty text, Unicode, quotes and newlines
+PASS PostgreSQL 18 parquet 11000 rows | ordered values, NULL, empty text, Unicode, quotes and newlines

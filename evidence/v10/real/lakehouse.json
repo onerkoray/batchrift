@@ -1,0 +1,204 @@
+{
+  "format": "batchrift.matrix/1",
+  "version": "1.0.0",
+  "case_sha256": "1c23f32890fc13a12c17a639c28a5d2fe23a1e97f3f55dfa7a758abb6621bff1",
+  "project_sha256": "f74a8ba07cb1845e95e548ae13f35aceda4ac3176e419de92031280bd87f28a6",
+  "model": "fct_orders",
+  "packages": [],
+  "versions": {
+    "duckdb": {
+      "adapter": "1.10.1",
+      "database": "1.4.4"
+    }
+  },
+  "workers": 2,
+  "repeats": 2,
+  "dbt_runs": 22,
+  "sql_change": {
+    "status": "compared",
+    "initial_matches_refresh": true,
+    "changed": true,
+    "before_sha256": "bf044887f63719ce6623123d5a3f1e2539fda66285b3917bb51ccd7f68ae18bc",
+    "after_sha256": "6aa6697470afe4d1bbe8fe7adc6ce0e4af3f2be7c902176f8e501bffd0234c20",
+    "changed_clauses": [
+      "select_list",
+      "where_clause"
+    ],
+    "feature_delta": {
+      "bounded_lookback": 1,
+      "lower_bound": 1
+    }
+  },
+  "stream": {
+    "chunk_rows": 8192,
+    "encodings": [
+      "portable"
+    ],
+    "observed_rows": 21
+  },
+  "performance": {
+    "independent_runs": 22,
+    "reuse": false,
+    "engines": {
+      "duckdb": {
+        "calls": 22,
+        "hits": 0,
+        "skipped": 0,
+        "snapshots": 0
+      }
+    },
+    "elapsed_ms": 85615
+  },
+  "tasks": [
+    {
+      "id": "refresh-1",
+      "refresh": true,
+      "ends": [
+        1
+      ]
+    },
+    {
+      "id": "refresh-2",
+      "refresh": true,
+      "ends": [
+        2
+      ]
+    },
+    {
+      "id": "refresh-3",
+      "refresh": true,
+      "ends": [
+        3
+      ]
+    },
+    {
+      "id": "plan-0",
+      "refresh": false,
+      "ends": [
+        3
+      ],
+      "cuts": []
+    },
+    {
+      "id": "plan-1",
+      "refresh": false,
+      "ends": [
+        1,
+        3
+      ],
+      "cuts": [
+        1
+      ]
+    },
+    {
+      "id": "plan-2",
+      "refresh": false,
+      "ends": [
+        2,
+        3
+      ],
+      "cuts": [
+        2
+      ]
+    },
+    {
+      "id": "plan-3",
+      "refresh": false,
+      "ends": [
+        1,
+        2,
+        3
+      ],
+      "cuts": [
+        1,
+        2
+      ]
+    }
+  ],
+  "engines": {
+    "duckdb": {
+      "verdict": "sensitive",
+      "refresh_mismatches": [
+        {
+          "plan": "plan-1",
+          "through": 3,
+          "diff": {
+            "equal": false,
+            "schema_equal": true,
+            "left_rows": 3,
+            "right_rows": 2,
+            "left_only": 1,
+            "right_only": 0
+          }
+        },
+        {
+          "plan": "plan-3",
+          "through": 2,
+          "diff": {
+            "equal": false,
+            "schema_equal": true,
+            "left_rows": 2,
+            "right_rows": 1,
+            "left_only": 1,
+            "right_only": 0
+          }
+        },
+        {
+          "plan": "plan-3",
+          "through": 3,
+          "diff": {
+            "equal": false,
+            "schema_equal": true,
+            "left_rows": 3,
+            "right_rows": 2,
+            "left_only": 1,
+            "right_only": 0
+          }
+        }
+      ],
+      "schedule_differences": [
+        {
+          "left": "plan-0",
+          "right": "plan-1",
+          "through": 3
+        },
+        {
+          "left": "plan-0",
+          "right": "plan-3",
+          "through": 3
+        },
+        {
+          "left": "plan-2",
+          "right": "plan-3",
+          "through": 2
+        }
+      ]
+    }
+  },
+  "parity": "not_requested",
+  "comparisons": [],
+  "verdict": "sensitive",
+  "diagnosis": {
+    "format": "batchrift.diagnosis/1",
+    "model": "fct_orders",
+    "verdict": "sensitive",
+    "findings": 3,
+    "status": "observed",
+    "first_step": 2,
+    "witnesses": [
+      {
+        "scope": "duckdb",
+        "task": "plan-3",
+        "through": 2,
+        "kind": "missing_rows",
+        "left_only": 1,
+        "right_only": 0,
+        "cuts": [
+          1
+        ]
+      }
+    ],
+    "hypothesis": "bounded_lookback",
+    "next_check": "Check arrival delay against the reload window and test the inclusive boundary."
+  }
+}

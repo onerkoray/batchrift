@@ -1,0 +1,135 @@
+{
+  "format": "batchrift.matrix/1",
+  "version": "1.0.0",
+  "case_sha256": "668bd308f2b936934607c60d6c5a261d8dbd5660ca15e32d2b4ec70a2c7e7131",
+  "project_sha256": "88e20f88f143a509ff0531f288210098ed04767f37812e29293acecc7892c994",
+  "model": "stg_311__request_versions",
+  "packages": [],
+  "versions": {
+    "duckdb": {
+      "adapter": "1.10.1",
+      "database": "1.4.4"
+    }
+  },
+  "workers": 2,
+  "repeats": 2,
+  "dbt_runs": 22,
+  "sql_change": {
+    "status": "compared",
+    "initial_matches_refresh": true,
+    "changed": true,
+    "before_sha256": "78b0b3ba7904828fb2d8d931b3975663cbfa7e5925d0017faf0fe15e739617f1",
+    "after_sha256": "cf8be2176d4f9dacee4d05cf91ad9d1ed6c1d3366871869aabf7d966af0a0efc",
+    "changed_clauses": [
+      "select_list",
+      "where_clause"
+    ],
+    "feature_delta": {
+      "lower_bound": 1,
+      "strict_max_filter": 1
+    }
+  },
+  "stream": {
+    "chunk_rows": 8192,
+    "encodings": [
+      "portable"
+    ],
+    "observed_rows": 24
+  },
+  "performance": {
+    "independent_runs": 22,
+    "reuse": false,
+    "engines": {
+      "duckdb": {
+        "calls": 22,
+        "hits": 0,
+        "skipped": 0,
+        "snapshots": 0
+      }
+    },
+    "elapsed_ms": 29803
+  },
+  "tasks": [
+    {
+      "id": "refresh-1",
+      "refresh": true,
+      "ends": [
+        1
+      ]
+    },
+    {
+      "id": "refresh-2",
+      "refresh": true,
+      "ends": [
+        2
+      ]
+    },
+    {
+      "id": "refresh-3",
+      "refresh": true,
+      "ends": [
+        3
+      ]
+    },
+    {
+      "id": "plan-0",
+      "refresh": false,
+      "ends": [
+        3
+      ],
+      "cuts": []
+    },
+    {
+      "id": "plan-1",
+      "refresh": false,
+      "ends": [
+        1,
+        3
+      ],
+      "cuts": [
+        1
+      ]
+    },
+    {
+      "id": "plan-2",
+      "refresh": false,
+      "ends": [
+        2,
+        3
+      ],
+      "cuts": [
+        2
+      ]
+    },
+    {
+      "id": "plan-3",
+      "refresh": false,
+      "ends": [
+        1,
+        2,
+        3
+      ],
+      "cuts": [
+        1,
+        2
+      ]
+    }
+  ],
+  "engines": {
+    "duckdb": {
+      "verdict": "stable",
+      "refresh_mismatches": [],
+      "schedule_differences": []
+    }
+  },
+  "parity": "not_requested",
+  "comparisons": [],
+  "verdict": "stable",
+  "diagnosis": {
+    "format": "batchrift.diagnosis/1",
+    "model": "stg_311__request_versions",
+    "verdict": "stable",
+    "findings": 0,
+    "status": "no_difference"
+  }
+}

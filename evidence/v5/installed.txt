@@ -1,0 +1,5 @@
+PASS division control from installed wheel
+PASS paired payment candidate from installed wheel
+{"runs": 2, "imported": 0, "exported": true}
+PASS payments-reduced | reuse | sensitive | exit 1
+PASS ledger-fixed | reuse | stable | exit 0

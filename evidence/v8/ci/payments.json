@@ -1,0 +1,59 @@
+{
+  "format": "batchrift.ci/1",
+  "project_sha256": "c9e49899301ffad9bf80b88b91abdfe915c4afd7d018a5cd02fe28183c9d76e2",
+  "selection": {
+    "format": "batchrift.impact/1",
+    "project": "subscription_analytics",
+    "total_models": 12,
+    "direct_resources": 1,
+    "changed_paths": 1,
+    "fallback_all": false,
+    "selected_models": [
+      "fct_payments",
+      "stg_payments"
+    ],
+    "incremental_models": [
+      "fct_payments"
+    ],
+    "downstream_tests": 29,
+    "removed_resources": 0,
+    "max_depth": 1,
+    "selected_cases": [
+      "payments.json"
+    ],
+    "uncovered": []
+  },
+  "runs": [
+    {
+      "case": "payments.json",
+      "case_sha256": "87c7a82d99dd17eb4138532d7de2881c6a212f78ed56fb0796d3543d777e56ca",
+      "model": "fct_payments",
+      "verdict": "sensitive",
+      "calls": 22,
+      "diagnosis": {
+        "format": "batchrift.diagnosis/1",
+        "model": "fct_payments",
+        "verdict": "sensitive",
+        "findings": 3,
+        "status": "observed",
+        "first_step": 2,
+        "witnesses": [
+          {
+            "scope": "duckdb",
+            "task": "plan-3",
+            "through": 2,
+            "kind": "missing_rows",
+            "left_only": 1,
+            "right_only": 0,
+            "cuts": [
+              1
+            ]
+          }
+        ],
+        "hypothesis": "bounded_lookback",
+        "next_check": "Check arrival delay against the reload window and test the inclusive boundary."
+      }
+    }
+  ],
+  "decision": "block"
+}

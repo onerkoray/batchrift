@@ -1,0 +1,6 @@
+PASS payments | exported proposal replays on training input
+PASS payments | max(created_at) - interval '10 days' | pass | disjoint holdout | export True
+PASS energy | exported proposal replays on training input
+PASS energy | max(hour_utc) - interval 52 hours | pass | disjoint holdout | export True
+PASS payments | max(created_at) - interval '10 days' | block | disjoint holdout | export False
+PASS energy | max(hour_utc) - interval 52 hours | block | disjoint holdout | export False

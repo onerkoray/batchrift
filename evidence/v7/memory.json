@@ -1,0 +1,7 @@
+{
+  "rows": 100000,
+  "chunk_rows": 1024,
+  "metric": "tracemalloc_peak_mib",
+  "eager": 36.264,
+  "stream": 0.369
+}

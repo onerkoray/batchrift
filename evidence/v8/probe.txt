@@ -1,0 +1,2 @@
+PASS energy | one window edit | identical case and refresh query | sensitive to stable
+PASS payments | one window edit | identical case and refresh query | sensitive to stable

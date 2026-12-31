@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://batchrift.korayoner.dev/sitemap.xml

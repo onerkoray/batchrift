@@ -1,0 +1,3 @@
+PASS 1360 pixels | 18 records, chart, filters, diagnosis, timing, reset and overflow
+PASS 390 pixels | 18 records, chart, filters, diagnosis, timing, reset and overflow
+PASS 320 pixels | 18 records, chart, filters, diagnosis, timing, reset and overflow

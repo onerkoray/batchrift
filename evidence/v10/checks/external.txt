@@ -1,0 +1,22 @@
+PASS energy | PG 16 | sensitive | 20 calls | matched archived comparisons
+PASS energy | PG 17 | sensitive | 20 calls | matched archived comparisons
+PASS energy | PG 18 | sensitive | 20 calls | matched archived comparisons
+PASS events late sensitive 22 dbt calls
+PASS industrial | PG 16 | stable | 20 calls | matched archived comparisons
+PASS industrial | PG 17 | stable | 20 calls | matched archived comparisons
+PASS industrial | PG 18 | stable | 20 calls | matched archived comparisons
+PASS orders late sensitive 22 dbt calls
+PASS payments | PG 16 | sensitive | 40 calls | matched archived comparisons
+PASS payments | PG 17 | sensitive | 40 calls | matched archived comparisons
+PASS payments | PG 18 | sensitive | 40 calls | matched archived comparisons
+PASS requests late sensitive 22 dbt calls
+PASS snapshot late stable 22 dbt calls
+PASS territories | PG 16 | stable | 20 calls | matched archived comparisons
+PASS territories | PG 17 | stable | 20 calls | matched archived comparisons
+PASS territories | PG 18 | stable | 20 calls | matched archived comparisons
+PASS commerce ordered stable 22 dbt calls
+PASS events ordered stable 22 dbt calls
+PASS lakehouse ordered stable 22 dbt calls
+PASS orders ordered stable 22 dbt calls
+PASS requests ordered stable 22 dbt calls
+PASS snapshot ordered stable 22 dbt calls

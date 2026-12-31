@@ -1,0 +1,14 @@
+{
+  "format": "batchrift.suggestion/1",
+  "model": "fct_energy_hourly",
+  "case_sha256": "b7a319425011063533b8ae15cda5ca19768e27f252c973dfa0ffb11621061ab7",
+  "project_sha256": "04ab449a78b20ba4dbe4a718c67293c8747d0ccaba3e1e7400a0044715bdeb2c",
+  "rule": "bounded_lookback",
+  "cursor": null,
+  "original_sql_sha256": "efdb8c4f50ea97412a1ef080d7d4f2b7019b0e570bfa3816858511474afaeaaf",
+  "candidate_sql_sha256": "7695447603534d65b90039d72f7f20c21e59840a494833c7ef390db79d16f6c9",
+  "line": 18,
+  "before": "max(hour_utc) - interval 48 hours",
+  "after": "max(hour_utc) - interval 49 hours",
+  "review": "One additional interval unit is a probe. Check late-arrival guarantees and recomputation cost."
+}

@@ -1,0 +1,1184 @@
+{
+  "format": "batchrift.check/4",
+  "dag": {
+    "target": "model.energy_platform.fct_energy_hourly",
+    "nodes": {
+      "model.energy_platform.fct_energy_hourly": {
+        "name": "fct_energy_hourly",
+        "materialized": "incremental",
+        "schema": "marts",
+        "alias": "fct_energy_hourly",
+        "parents": [
+          "model.energy_platform.int_energy__hourly",
+          "model.energy_platform.int_weather__germany_hourly"
+        ],
+        "external": []
+      },
+      "model.energy_platform.int_energy__hourly": {
+        "name": "int_energy__hourly",
+        "materialized": "view",
+        "schema": "intermediate",
+        "alias": "int_energy__hourly",
+        "parents": [
+          "model.energy_platform.stg_smard__series"
+        ],
+        "external": []
+      },
+      "model.energy_platform.int_weather__germany_hourly": {
+        "name": "int_weather__germany_hourly",
+        "materialized": "view",
+        "schema": "intermediate",
+        "alias": "int_weather__germany_hourly",
+        "parents": [
+          "model.energy_platform.stg_open_meteo__weather"
+        ],
+        "external": []
+      },
+      "model.energy_platform.stg_open_meteo__weather": {
+        "name": "stg_open_meteo__weather",
+        "materialized": "view",
+        "schema": "staging",
+        "alias": "stg_open_meteo__weather",
+        "parents": [],
+        "external": [
+          "source.energy_platform.raw.weather_hourly"
+        ]
+      },
+      "model.energy_platform.stg_smard__series": {
+        "name": "stg_smard__series",
+        "materialized": "view",
+        "schema": "staging",
+        "alias": "stg_smard__series",
+        "parents": [],
+        "external": [
+          "source.energy_platform.raw.smard_series"
+        ]
+      }
+    },
+    "comparisons": [
+      {
+        "kind": "refresh",
+        "through": 3,
+        "cuts": [],
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 9,
+            "right_rows": 9,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 15,
+            "right_rows": 15,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 1,
+        "cuts": [
+          1
+        ],
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 5,
+            "right_rows": 5,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 3,
+        "cuts": [
+          1
+        ],
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 9,
+            "right_rows": 9,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 15,
+            "right_rows": 15,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [
+          2
+        ],
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 6,
+            "right_rows": 6,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 10,
+            "right_rows": 10,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 3,
+        "cuts": [
+          2
+        ],
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 9,
+            "right_rows": 9,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 15,
+            "right_rows": 15,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 1,
+        "cuts": [
+          1,
+          2
+        ],
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 5,
+            "right_rows": 5,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [
+          1,
+          2
+        ],
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 6,
+            "right_rows": 6,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 10,
+            "right_rows": 10,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 3,
+        "cuts": [
+          1,
+          2
+        ],
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 9,
+            "right_rows": 9,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 15,
+            "right_rows": 15,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 3,
+        "without": [],
+        "with_cut": [
+          1
+        ],
+        "after_step": 1,
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 9,
+            "right_rows": 9,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 15,
+            "right_rows": 15,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 3,
+        "without": [],
+        "with_cut": [
+          2
+        ],
+        "after_step": 2,
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 9,
+            "right_rows": 9,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 15,
+            "right_rows": 15,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 2,
+        "without": [
+          2
+        ],
+        "with_cut": [
+          1,
+          2
+        ],
+        "after_step": 1,
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 6,
+            "right_rows": 6,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 10,
+            "right_rows": 10,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 3,
+        "without": [
+          2
+        ],
+        "with_cut": [
+          1,
+          2
+        ],
+        "after_step": 1,
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 9,
+            "right_rows": 9,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 15,
+            "right_rows": 15,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 3,
+        "without": [
+          1
+        ],
+        "with_cut": [
+          1,
+          2
+        ],
+        "after_step": 2,
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 9,
+            "right_rows": 9,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 15,
+            "right_rows": 15,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "unsplit",
+        "through": 3,
+        "cuts": [
+          1,
+          2
+        ],
+        "first": [],
+        "models": {
+          "model.energy_platform.fct_energy_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.energy_platform.int_energy__hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.int_weather__germany_hourly": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_open_meteo__weather": {
+            "left_rows": 9,
+            "right_rows": 9,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.energy_platform.stg_smard__series": {
+            "left_rows": 15,
+            "right_rows": 15,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      }
+    ],
+    "first_difference": null,
+    "different_comparisons": 0,
+    "verdict": "stable"
+  },
+  "target_verdict": "stable",
+  "sql_diff": {
+    "status": "compared",
+    "initial_matches_refresh": true,
+    "changed": true,
+    "before_sha256": "a12a86f3804f4fcdc8fcc603e3ff2186afecd9b78e71af0a29f37782ee706869",
+    "after_sha256": "0f1dbf07d7f4aa58525a3faf6a1db865391ad50e513b01ef4a13f8083ecf1c5b",
+    "changed_clauses": [
+      "select_list",
+      "where_clause"
+    ],
+    "feature_delta": {
+      "bounded_lookback": 1,
+      "lower_bound": 1
+    }
+  },
+  "diagnosis": {
+    "status": "no_difference"
+  },
+  "packages": [],
+  "planning": {
+    "mode": "exhaustive",
+    "seed": 0,
+    "budget": null,
+    "watch": [],
+    "signals": {},
+    "estimated_dbt_runs": 20,
+    "all_partitions": true,
+    "reuse_prefixes": true,
+    "independent_dbt_runs": 22
+  },
+  "version": "0.4.0",
+  "verdict": "stable",
+  "model": "fct_energy_hourly",
+  "case_sha256": "6a40fc08a8bcf05eac904a977b484c8be064cc9ef08d6dbf05b839bb550a5b71",
+  "project_sha256": "04ab449a78b20ba4dbe4a718c67293c8747d0ccaba3e1e7400a0044715bdeb2c",
+  "target": {
+    "schema": "marts",
+    "alias": "fct_energy_hourly",
+    "strategy": "delete+insert",
+    "nodes": [
+      "fct_energy_hourly",
+      "int_energy__hourly",
+      "int_weather__germany_hourly",
+      "stg_open_meteo__weather",
+      "stg_smard__series"
+    ]
+  },
+  "versions": {
+    "dbt-core": "1.10.22",
+    "dbt-duckdb": "1.10.1",
+    "duckdb": "1.4.4"
+  },
+  "key": [
+    "hour_utc"
+  ],
+  "ignored": [
+    "updated_at"
+  ],
+  "steps": 3,
+  "summary": {
+    "tested_plans": 4,
+    "possible_plans": 4,
+    "plans_differing_from_refresh": 0,
+    "final_differences_from_unsplit": 0,
+    "neighbor_pairs": 4,
+    "changed_pairs": 0,
+    "dbt_runs": 20,
+    "repeat_count": 2,
+    "full_refresh_prefixes": [
+      1,
+      2,
+      3
+    ]
+  },
+  "trials": [
+    {
+      "cuts": [],
+      "checkpoints": [
+        {
+          "through": 3,
+          "vs_refresh": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        1
+      ],
+      "checkpoints": [
+        {
+          "through": 1,
+          "vs_refresh": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 3,
+          "vs_refresh": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        2
+      ],
+      "checkpoints": [
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 3,
+          "vs_refresh": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        1,
+        2
+      ],
+      "checkpoints": [
+        {
+          "through": 1,
+          "vs_refresh": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 3,
+          "vs_refresh": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "after_step": 1,
+      "without": [],
+      "with": [
+        1
+      ],
+      "comparisons": [
+        {
+          "through": 3,
+          "diff": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 2,
+      "without": [],
+      "with": [
+        2
+      ],
+      "comparisons": [
+        {
+          "through": 3,
+          "diff": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 1,
+      "without": [
+        2
+      ],
+      "with": [
+        1,
+        2
+      ],
+      "comparisons": [
+        {
+          "through": 2,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 3,
+          "diff": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 2,
+      "without": [
+        1
+      ],
+      "with": [
+        1,
+        2
+      ],
+      "comparisons": [
+        {
+          "through": 3,
+          "diff": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    }
+  ]
+}

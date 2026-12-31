@@ -1,0 +1,95 @@
+name: BatchRift checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install .
+      - run: python -m pip check
+      - run: python validation/check_evidence.py
+      - run: python validation/check_graph.py
+      - run: python validation/check_matrix.py
+      - run: python validation/check_release6.py
+      - run: python validation/check_release7.py
+      - run: python validation/check_release8.py
+      - run: python validation/check_release9.py
+      - run: python validation/check_release10.py
+      - run: python evidence/v10/day/audit.py
+      - run: batchrift qualify evidence/v10/day/evidence.zip --min-seconds 86400
+      - run: python validation/check_comments.py
+      - run: python validation/check_planner.py
+      - run: python -m unittest discover -s tests -v
+      - run: python -m unittest discover -s tests -v
+        working-directory: lab
+      - run: python validation/replay.py ledger-broken
+      - run: python validation/replay.py ledger-fixed
+      - name: Check the fixed ledger using the local action
+        uses: ./
+        with:
+          case: examples/ledger/fixed.json
+          project: examples/ledger
+          dag: "true"
+          reuse-prefixes: "true"
+  paired:
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: [16, 17, 18]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-postgres.txt .
+      - run: python -m pip check
+      - name: Check paired row streams and deliberate integer division
+        env:
+          PG_MAJOR: ${{ matrix.postgres }}
+        run: |
+          runtime="$(python validation/pg_runtime.py "$PG_MAJOR" "$RUNNER_TEMP/test-pg")"
+          export PATH="$runtime:$PATH"
+          python validation/stream_volume.py control.json --small --pg-major "$PG_MAJOR"
+          python validation/ingest_edges.py "$PG_MAJOR"
+          python validation/pg_scale9.py "$PG_MAJOR" smoke.json --rows 10000
+          initdb --version
+          python validation/replay_matrix.py division
+  selective:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt .
+      - name: Select and replay affected fixture cases
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python validation/parse_project.py examples/ingest "$RUNNER_TEMP/manifest.json"
+          selection=(--changed dbt_project.yml)
+          if [[ -n "$BASE_SHA" ]]; then
+            selection=(--git-base "$BASE_SHA")
+          fi
+          batchrift ci "$RUNNER_TEMP/manifest.json" --project examples/ingest --cases-dir examples/ingest "${selection[@]}" --results-dir "$RUNNER_TEMP/runs" --out "$RUNNER_TEMP/selection.json"

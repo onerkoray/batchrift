@@ -1,0 +1,160 @@
+{
+  "format": "batchrift.matrix/1",
+  "version": "0.5.0",
+  "case_sha256": "2ad23bd4a2f327bd625e83150683d93bde4204d2361dcb0e348470ce19bed11c",
+  "project_sha256": "c9e49899301ffad9bf80b88b91abdfe915c4afd7d018a5cd02fe28183c9d76e2",
+  "model": "fct_payments",
+  "packages": [],
+  "versions": {
+    "duckdb": {
+      "adapter": "1.10.1",
+      "database": "1.4.4"
+    },
+    "postgres": {
+      "adapter": "1.10.0",
+      "database": "160002"
+    }
+  },
+  "workers": 4,
+  "repeats": 2,
+  "dbt_runs": 20,
+  "tasks": [
+    {
+      "id": "refresh-1",
+      "refresh": true,
+      "ends": [
+        1
+      ]
+    },
+    {
+      "id": "refresh-2",
+      "refresh": true,
+      "ends": [
+        2
+      ]
+    },
+    {
+      "id": "plan-0",
+      "refresh": false,
+      "ends": [
+        2
+      ],
+      "cuts": []
+    },
+    {
+      "id": "plan-1",
+      "refresh": false,
+      "ends": [
+        1,
+        2
+      ],
+      "cuts": [
+        1
+      ]
+    }
+  ],
+  "engines": {
+    "duckdb": {
+      "verdict": "sensitive",
+      "refresh_mismatches": [
+        {
+          "plan": "plan-1",
+          "through": 2,
+          "diff": {
+            "equal": false,
+            "schema_equal": true,
+            "left_rows": 2,
+            "right_rows": 1,
+            "left_only": 1,
+            "right_only": 0
+          }
+        }
+      ],
+      "schedule_differences": [
+        {
+          "left": "plan-0",
+          "right": "plan-1",
+          "through": 2
+        }
+      ]
+    },
+    "postgres": {
+      "verdict": "sensitive",
+      "refresh_mismatches": [
+        {
+          "plan": "plan-1",
+          "through": 2,
+          "diff": {
+            "equal": false,
+            "schema_equal": true,
+            "left_rows": 2,
+            "right_rows": 1,
+            "left_only": 1,
+            "right_only": 0
+          }
+        }
+      ],
+      "schedule_differences": [
+        {
+          "left": "plan-0",
+          "right": "plan-1",
+          "through": 2
+        }
+      ]
+    }
+  },
+  "parity": "equal",
+  "comparisons": [
+    {
+      "task": "refresh-1",
+      "through": 1,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 1,
+      "right_rows": 1,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "refresh-2",
+      "through": 2,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 2,
+      "right_rows": 2,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-0",
+      "through": 2,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 2,
+      "right_rows": 2,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-1",
+      "through": 1,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 1,
+      "right_rows": 1,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-1",
+      "through": 2,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 1,
+      "right_rows": 1,
+      "left_only": 0,
+      "right_only": 0
+    }
+  ],
+  "verdict": "sensitive"
+}

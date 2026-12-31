@@ -1,0 +1,15 @@
+{
+  "format": "batchrift.suggestion/2",
+  "model": "fct_payments",
+  "case_sha256": "f325024b767ae7afcbda42db9c30d59e6180d6268a9a0bf7c8c7fb5ba24e0e2e",
+  "project_sha256": "c9e49899301ffad9bf80b88b91abdfe915c4afd7d018a5cd02fe28183c9d76e2",
+  "rule": "bounded_lookback",
+  "cursor": null,
+  "original_sql_sha256": "d216967a5944460a0540900ed08371bfb72329e7de7fae8f123bc4776dbd7f3b",
+  "candidate_sql_sha256": "da9ff054923cf7ff1971586a2b3c8fc218f1671abf038b8e2652dd804621a627",
+  "line": 24,
+  "before": "max(created_at) - interval '7 days'",
+  "after": "max(created_at) - interval '10 days'",
+  "review": "Observed cross-step lag rounded up to the SQL unit. Verify cursor mapping, inclusivity, time zones and future arrival guarantees.",
+  "derive_from": "raw.payments.created_at"
+}

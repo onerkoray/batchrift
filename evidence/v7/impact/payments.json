@@ -1,0 +1,22 @@
+{
+  "format": "batchrift.impact/1",
+  "project": "subscription_analytics",
+  "total_models": 12,
+  "direct_resources": 1,
+  "changed_paths": 1,
+  "fallback_all": false,
+  "selected_models": [
+    "fct_payments",
+    "stg_payments"
+  ],
+  "incremental_models": [
+    "fct_payments"
+  ],
+  "downstream_tests": 29,
+  "removed_resources": 0,
+  "max_depth": 1,
+  "selected_cases": [
+    "payments-12.json"
+  ],
+  "uncovered": []
+}

@@ -1,0 +1,14 @@
+{
+  "format": "batchrift.suggestion/1",
+  "model": "balances",
+  "case_sha256": "7f0c692774b8de67d4dbeb73f5ef87276212edf4f457f5a90c58479721237731",
+  "project_sha256": "fbfddbed8ef0bd3e158784a3c130a134b8ab8862eda196bc20577409d1cced3f",
+  "rule": "qualify_row_number",
+  "cursor": null,
+  "original_sql_sha256": "a9e81e42b426f9a96b51d85be0887abac8bbbf0d2d85cc2d8f5519bfb029bd0e",
+  "candidate_sql_sha256": "810c8d071f56d98080add9b21bb87466e5e657629042c4229e90af23cbee1f1a",
+  "line": 14,
+  "before": "qualify row_number() over (order by seq desc) = 1",
+  "after": "",
+  "review": "Remove ranking only if all rows are additive changes. Recheck duplicate handling."
+}

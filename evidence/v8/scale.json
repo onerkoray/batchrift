@@ -1,0 +1,133 @@
+{
+  "format": "batchrift.scale/2",
+  "rows": 100000000,
+  "matrix": {
+    "format": "batchrift.matrix/1",
+    "version": "0.8.0",
+    "case_sha256": "1504b88f1737b795fe5911af65cec14edc1bd15c76a78cbb044af1451b958ad9",
+    "project_sha256": "9e494009af4a28334bbeb142a570c7a345e48dae07287ca1d1c4579fea6847c5",
+    "model": "received",
+    "packages": [],
+    "versions": {
+      "duckdb": {
+        "adapter": "1.10.1",
+        "database": "1.4.4"
+      }
+    },
+    "workers": 1,
+    "repeats": 2,
+    "dbt_runs": 10,
+    "checkpoints": [
+      {
+        "engine": "duckdb",
+        "task": "refresh-1",
+        "through": 1,
+        "rows": 50000000
+      },
+      {
+        "engine": "duckdb",
+        "task": "refresh-2",
+        "through": 2,
+        "rows": 100000000
+      },
+      {
+        "engine": "duckdb",
+        "task": "plan-0",
+        "through": 2,
+        "rows": 100000000
+      },
+      {
+        "engine": "duckdb",
+        "task": "plan-1",
+        "through": 1,
+        "rows": 50000000
+      },
+      {
+        "engine": "duckdb",
+        "task": "plan-1",
+        "through": 2,
+        "rows": 100000000
+      }
+    ],
+    "inputs": [
+      {
+        "format": "csv",
+        "sha256": "9613212040bc1f0481b3bedfd45f337700af3942906c5088d1665e38fca07c78",
+        "rows": 50000000
+      },
+      {
+        "format": "parquet",
+        "sha256": "292e858c71ad2c12d815da5bc35e530d993d24d8da7456aabd65d36dcb5a2737",
+        "rows": 50000000
+      }
+    ],
+    "stream": {
+      "chunk_rows": 8192,
+      "encodings": [
+        "integer"
+      ],
+      "observed_rows": 400000000
+    },
+    "performance": {
+      "independent_runs": 10,
+      "reuse": false,
+      "engines": {
+        "duckdb": {
+          "calls": 10,
+          "hits": 0,
+          "skipped": 0,
+          "snapshots": 0
+        }
+      },
+      "elapsed_ms": 879159
+    },
+    "tasks": [
+      {
+        "id": "refresh-1",
+        "refresh": true,
+        "ends": [
+          1
+        ]
+      },
+      {
+        "id": "refresh-2",
+        "refresh": true,
+        "ends": [
+          2
+        ]
+      },
+      {
+        "id": "plan-0",
+        "refresh": false,
+        "ends": [
+          2
+        ],
+        "cuts": []
+      },
+      {
+        "id": "plan-1",
+        "refresh": false,
+        "ends": [
+          1,
+          2
+        ],
+        "cuts": [
+          1
+        ]
+      }
+    ],
+    "engines": {
+      "duckdb": {
+        "verdict": "stable",
+        "refresh_mismatches": [],
+        "schedule_differences": []
+      }
+    },
+    "parity": "not_requested",
+    "comparisons": [],
+    "verdict": "stable"
+  },
+  "elapsed_seconds": 879.832,
+  "rss_mib": 1057.59,
+  "samples": 3418
+}

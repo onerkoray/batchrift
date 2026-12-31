@@ -1,0 +1,8 @@
+Local Linux x86_64
+Python 3.12.16
+batchrift 0.9.0
+dbt-core 1.10.22
+dbt-duckdb 1.10.1
+dbt-postgres 1.10.0
+duckdb 1.4.4
+psycopg2-binary 2.9.13

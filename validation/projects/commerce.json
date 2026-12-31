@@ -1,0 +1,133 @@
+{
+  "model": "fct_orders",
+  "key": [
+    "order_id"
+  ],
+  "relations": {
+    "raw.raw_orders": {
+      "columns": {
+        "order_id": "INTEGER",
+        "customer_id": "INTEGER",
+        "order_date": "DATE",
+        "status": "VARCHAR",
+        "channel": "VARCHAR",
+        "updated_at": "TIMESTAMP"
+      }
+    },
+    "raw.raw_order_items": {
+      "columns": {
+        "order_id": "INTEGER",
+        "product_id": "INTEGER",
+        "quantity": "INTEGER",
+        "unit_price": "DOUBLE",
+        "discount_pct": "DOUBLE"
+      }
+    },
+    "raw.raw_products": {
+      "columns": {
+        "product_id": "INTEGER",
+        "product_name": "VARCHAR",
+        "category": "VARCHAR"
+      }
+    }
+  },
+  "steps": [
+    {
+      "raw.raw_orders": [
+        [
+          1,
+          2,
+          "2026-01-15",
+          "completed",
+          "web",
+          "2026-01-15 12:00:00"
+        ]
+      ],
+      "raw.raw_order_items": [
+        [
+          1,
+          1,
+          2,
+          10.0,
+          0.0
+        ]
+      ],
+      "raw.raw_products": [
+        [
+          1,
+          "Item",
+          "Tools"
+        ]
+      ]
+    },
+    {
+      "raw.raw_orders": [
+        [
+          2,
+          2,
+          "2026-01-09",
+          "completed",
+          "web",
+          "2026-01-09 12:00:00"
+        ]
+      ],
+      "raw.raw_order_items": [
+        [
+          2,
+          2,
+          2,
+          10.0,
+          0.0
+        ]
+      ],
+      "raw.raw_products": [
+        [
+          2,
+          "Item",
+          "Tools"
+        ]
+      ]
+    },
+    {
+      "raw.raw_orders": [
+        [
+          3,
+          2,
+          "2026-01-16",
+          "completed",
+          "web",
+          "2026-01-16 12:00:00"
+        ]
+      ],
+      "raw.raw_order_items": [
+        [
+          3,
+          3,
+          2,
+          10.0,
+          0.0
+        ]
+      ],
+      "raw.raw_products": [
+        [
+          3,
+          "Item",
+          "Tools"
+        ]
+      ]
+    }
+  ],
+  "plans": [
+    [],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ]
+}

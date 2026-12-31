@@ -1,0 +1,8 @@
+<!-- batchrift-policy-v1 -->
+## BatchRift · PASS
+
+| Target | Result | Engine parity | Schedules | dbt runs | Elapsed |
+|---|---|---|---:|---:|---:|
+| `ratios` | stable | equal | 2 | 20 | 25439 ms |
+
+All policy requirements met

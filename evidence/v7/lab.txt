@@ -1,0 +1,11 @@
+test_all_states (test_lab.Cases.test_all_states) ... ok
+test_counts (test_lab.Cases.test_counts) ... ok
+test_input (test_lab.Cases.test_input) ... ok
+test_one_boundary (test_lab.Cases.test_one_boundary) ... ok
+test_plans (test_lab.Cases.test_plans) ... ok
+test_two_extremes_miss_failure (test_lab.Cases.test_two_extremes_miss_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK

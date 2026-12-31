@@ -1,0 +1,4 @@
+PASS energy-49 | independent | sensitive | exit 1
+PASS payments-8 | independent | sensitive | exit 1
+PASS territories | independent | stable | exit 0
+PASS industrial | independent | stable | exit 0

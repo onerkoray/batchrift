@@ -1,0 +1,74 @@
+{
+  "model": "stg_311__request_versions",
+  "key": [
+    "unique_key",
+    "sys_updated_at"
+  ],
+  "relations": {
+    "raw.service_requests": {
+      "columns": {
+        "unique_key": "VARCHAR",
+        "sys_updated_at": "VARCHAR",
+        "status": "VARCHAR",
+        "closed_date": "VARCHAR",
+        "resolution_description": "VARCHAR",
+        "agency": "VARCHAR",
+        "_ingested_at": "TIMESTAMP"
+      }
+    }
+  },
+  "steps": [
+    {
+      "raw.service_requests": [
+        [
+          "1",
+          "2026-01-15 12:00:00",
+          "open",
+          null,
+          null,
+          "desk",
+          "2026-01-15 12:00:00"
+        ]
+      ]
+    },
+    {
+      "raw.service_requests": [
+        [
+          "2",
+          "2026-01-09 12:00:00",
+          "open",
+          null,
+          null,
+          "desk",
+          "2026-01-09 12:00:00"
+        ]
+      ]
+    },
+    {
+      "raw.service_requests": [
+        [
+          "3",
+          "2026-01-16 12:00:00",
+          "open",
+          null,
+          null,
+          "desk",
+          "2026-01-16 12:00:00"
+        ]
+      ]
+    }
+  ],
+  "plans": [
+    [],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ]
+}

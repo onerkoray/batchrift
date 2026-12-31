@@ -1,0 +1,5 @@
+{
+  "model":"received",
+  "relations":{"raw.events":{"columns":{"id":"BIGINT"}}},
+  "steps":[{"raw.events":{"file":"start.csv"}},{"raw.events":{"file":"finish.csv"}}]
+}

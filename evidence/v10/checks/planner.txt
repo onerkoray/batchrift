@@ -1,0 +1,3 @@
+PASS seed 0 | 63 lengths x 31 budgets | 1953 configurations
+PASS seed 4294967295 | 63 lengths x 31 budgets | 1953 configurations
+PASS 3906 configurations | bounds, uniqueness, adjacency and budget prefix stability

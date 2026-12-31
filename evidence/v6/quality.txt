@@ -1,0 +1,4 @@
+All checks passed!
+57 files already formatted
+No broken requirements found.
+BatchRift 0.6.0

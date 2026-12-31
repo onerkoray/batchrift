@@ -1,0 +1,4 @@
+PASS territories | block | 0 selected executions
+PASS industrial | pass | 1 selected executions
+PASS energy | block | 1 selected executions
+PASS payments | block | 1 selected executions

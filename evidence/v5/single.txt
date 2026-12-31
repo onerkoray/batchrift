@@ -1,0 +1,2 @@
+PASS PostgreSQL single engine, 10 dbt calls, independent schedule groups
+PASS altered proposal rejected, exit 2 and no completed report

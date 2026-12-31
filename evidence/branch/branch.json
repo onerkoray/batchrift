@@ -1,0 +1,428 @@
+{
+  "format": "batchrift.check/4",
+  "dag": {
+    "target": "model.branch.totals",
+    "nodes": {
+      "model.branch.accepted": {
+        "name": "accepted",
+        "materialized": "incremental",
+        "schema": "main",
+        "alias": "accepted",
+        "parents": [
+          "model.branch.events"
+        ],
+        "external": []
+      },
+      "model.branch.events": {
+        "name": "events",
+        "materialized": "view",
+        "schema": "main",
+        "alias": "events",
+        "parents": [],
+        "external": []
+      },
+      "model.branch.totals": {
+        "name": "totals",
+        "materialized": "incremental",
+        "schema": "main",
+        "alias": "totals",
+        "parents": [
+          "model.branch.accepted",
+          "model.branch.volume"
+        ],
+        "external": []
+      },
+      "model.branch.volume": {
+        "name": "volume",
+        "materialized": "view",
+        "schema": "main",
+        "alias": "volume",
+        "parents": [
+          "model.branch.events"
+        ],
+        "external": []
+      }
+    },
+    "comparisons": [
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [],
+        "first": [],
+        "models": {
+          "model.branch.accepted": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.branch.events": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.branch.totals": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.branch.volume": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 1,
+        "cuts": [
+          1
+        ],
+        "first": [],
+        "models": {
+          "model.branch.accepted": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.branch.events": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.branch.totals": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.branch.volume": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [
+          1
+        ],
+        "first": [
+          "model.branch.accepted"
+        ],
+        "models": {
+          "model.branch.accepted": {
+            "left_rows": 2,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 1,
+            "right_only": 0,
+            "equal": false
+          },
+          "model.branch.events": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.branch.totals": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 1,
+            "right_only": 1,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 1,
+            "changed_columns": {
+              "amount": 1
+            }
+          },
+          "model.branch.volume": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 2,
+        "without": [],
+        "with_cut": [
+          1
+        ],
+        "after_step": 1,
+        "first": [
+          "model.branch.accepted"
+        ],
+        "models": {
+          "model.branch.accepted": {
+            "left_rows": 2,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 1,
+            "right_only": 0,
+            "equal": false
+          },
+          "model.branch.events": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          },
+          "model.branch.totals": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 1,
+            "right_only": 1,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 1,
+            "changed_columns": {
+              "amount": 1
+            }
+          },
+          "model.branch.volume": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      }
+    ],
+    "first_difference": {
+      "kind": "neighbor",
+      "through": 2,
+      "without": [],
+      "with_cut": [
+        1
+      ],
+      "after_step": 1,
+      "first": [
+        "model.branch.accepted"
+      ]
+    },
+    "different_comparisons": 2,
+    "verdict": "sensitive"
+  },
+  "target_verdict": "sensitive",
+  "sql_diff": {
+    "status": "compared",
+    "initial_matches_refresh": true,
+    "changed": false,
+    "before_sha256": "e5d8db775de1e339e28636458e5e7785627c28cfa7778deae0e4347ca36f5190",
+    "after_sha256": "e5d8db775de1e339e28636458e5e7785627c28cfa7778deae0e4347ca36f5190",
+    "changed_clauses": [],
+    "feature_delta": {}
+  },
+  "diagnosis": {
+    "status": "unclassified",
+    "pattern": "unclassified",
+    "witness": {
+      "through": 2,
+      "after_step": 1,
+      "without": [],
+      "with": [
+        1
+      ],
+      "signals": [],
+      "comparison": "neighbor"
+    },
+    "counts": {
+      "left_only": 1,
+      "right_only": 1,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "changed_keys": 1
+    },
+    "next_check": "Inspect upstream models and target materialization at the first divergence."
+  },
+  "packages": [],
+  "planning": {
+    "mode": "exhaustive",
+    "seed": 0,
+    "budget": null,
+    "watch": [],
+    "signals": {},
+    "estimated_dbt_runs": 10,
+    "all_partitions": true,
+    "reuse_prefixes": false,
+    "independent_dbt_runs": 10
+  },
+  "version": "0.4.0",
+  "verdict": "sensitive",
+  "model": "totals",
+  "case_sha256": "1bd034f0739886b2ad91613b9cfcd696b219dcb37ce0c98a62b5006f5a636e09",
+  "project_sha256": "7802b071ab90becb3c15c70ae72fd336c023d6b87a9d34388f5a767a247f76a1",
+  "target": {
+    "schema": "main",
+    "alias": "totals",
+    "strategy": "delete+insert",
+    "nodes": [
+      "accepted",
+      "events",
+      "totals",
+      "volume"
+    ]
+  },
+  "versions": {
+    "dbt-core": "1.10.22",
+    "dbt-duckdb": "1.10.1",
+    "duckdb": "1.4.4"
+  },
+  "key": [
+    "id"
+  ],
+  "ignored": [],
+  "steps": 2,
+  "summary": {
+    "tested_plans": 2,
+    "possible_plans": 2,
+    "plans_differing_from_refresh": 1,
+    "final_differences_from_unsplit": 1,
+    "neighbor_pairs": 1,
+    "changed_pairs": 1,
+    "dbt_runs": 10,
+    "repeat_count": 2,
+    "full_refresh_prefixes": [
+      1,
+      2
+    ]
+  },
+  "trials": [
+    {
+      "cuts": [],
+      "checkpoints": [
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        1
+      ],
+      "checkpoints": [
+        {
+          "through": 1,
+          "vs_refresh": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 1,
+            "right_only": 1,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 1,
+            "changed_columns": {
+              "amount": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "after_step": 1,
+      "without": [],
+      "with": [
+        1
+      ],
+      "comparisons": [
+        {
+          "through": 2,
+          "diff": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 1,
+            "right_only": 1,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 1,
+            "changed_columns": {
+              "amount": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

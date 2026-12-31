@@ -1,0 +1,7 @@
+PASS payments | 2/12 models | 1 incremental | dbt child map
+PASS industrial | 2/7 models | 1 incremental | dbt child map
+PASS energy | 4/6 models | 1 incremental | dbt child map
+PASS territories | 3/9 models | 2 incremental | dbt child map
+PASS danish | 7/106 models | 1 incremental | dbt child map
+PASS macro change | 24 models | 8 incremental
+PASS {'kind': 'synthetic_chain', 'models': 20000, 'selected': 15000, 'incremental': 1500, 'depth': 14999, 'seconds': 0.6676}

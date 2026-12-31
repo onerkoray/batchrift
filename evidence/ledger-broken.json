@@ -1,0 +1,2384 @@
+{
+  "format": "batchrift.check/4",
+  "dag": {
+    "target": "model.ledger.balances",
+    "nodes": {
+      "model.ledger.balances": {
+        "name": "balances",
+        "materialized": "incremental",
+        "schema": "main",
+        "alias": "bin_stock",
+        "parents": [
+          "model.ledger.stg_transfers"
+        ],
+        "external": []
+      },
+      "model.ledger.stg_transfers": {
+        "name": "stg_transfers",
+        "materialized": "view",
+        "schema": "main",
+        "alias": "stg_transfers",
+        "parents": [],
+        "external": [
+          "source.ledger.raw.transfers"
+        ]
+      }
+    },
+    "comparisons": [
+      {
+        "kind": "refresh",
+        "through": 4,
+        "cuts": [],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 1,
+        "cuts": [
+          1
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 4,
+        "cuts": [
+          1
+        ],
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [
+          2
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 4,
+        "cuts": [
+          2
+        ],
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 1,
+        "cuts": [
+          1,
+          2
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [
+          1,
+          2
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 4,
+        "cuts": [
+          1,
+          2
+        ],
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 3,
+        "cuts": [
+          3
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 4,
+        "cuts": [
+          3
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 1,
+        "cuts": [
+          1,
+          3
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 3,
+        "cuts": [
+          1,
+          3
+        ],
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 4,
+        "cuts": [
+          1,
+          3
+        ],
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [
+          2,
+          3
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 3,
+        "cuts": [
+          2,
+          3
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 4,
+        "cuts": [
+          2,
+          3
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 1,
+        "cuts": [
+          1,
+          2,
+          3
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 1,
+            "right_rows": 1,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 2,
+        "cuts": [
+          1,
+          2,
+          3
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 3,
+        "cuts": [
+          1,
+          2,
+          3
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "refresh",
+        "through": 4,
+        "cuts": [
+          1,
+          2,
+          3
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 4,
+        "without": [],
+        "with_cut": [
+          1
+        ],
+        "after_step": 1,
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 4,
+        "without": [],
+        "with_cut": [
+          2
+        ],
+        "after_step": 2,
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 2,
+        "without": [
+          2
+        ],
+        "with_cut": [
+          1,
+          2
+        ],
+        "after_step": 1,
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 4,
+        "without": [
+          2
+        ],
+        "with_cut": [
+          1,
+          2
+        ],
+        "after_step": 1,
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 4,
+        "without": [
+          1
+        ],
+        "with_cut": [
+          1,
+          2
+        ],
+        "after_step": 2,
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 4,
+        "without": [],
+        "with_cut": [
+          3
+        ],
+        "after_step": 3,
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 3,
+        "without": [
+          3
+        ],
+        "with_cut": [
+          1,
+          3
+        ],
+        "after_step": 1,
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 4,
+        "without": [
+          3
+        ],
+        "with_cut": [
+          1,
+          3
+        ],
+        "after_step": 1,
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 4,
+        "without": [
+          1
+        ],
+        "with_cut": [
+          1,
+          3
+        ],
+        "after_step": 3,
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 3,
+        "without": [
+          3
+        ],
+        "with_cut": [
+          2,
+          3
+        ],
+        "after_step": 2,
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 4,
+        "without": [
+          3
+        ],
+        "with_cut": [
+          2,
+          3
+        ],
+        "after_step": 2,
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 4,
+        "without": [
+          2
+        ],
+        "with_cut": [
+          2,
+          3
+        ],
+        "after_step": 3,
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 2,
+        "without": [
+          2,
+          3
+        ],
+        "with_cut": [
+          1,
+          2,
+          3
+        ],
+        "after_step": 1,
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 3,
+        "without": [
+          2,
+          3
+        ],
+        "with_cut": [
+          1,
+          2,
+          3
+        ],
+        "after_step": 1,
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 4,
+        "without": [
+          2,
+          3
+        ],
+        "with_cut": [
+          1,
+          2,
+          3
+        ],
+        "after_step": 1,
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 3,
+        "without": [
+          1,
+          3
+        ],
+        "with_cut": [
+          1,
+          2,
+          3
+        ],
+        "after_step": 2,
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 3,
+            "right_rows": 3,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 4,
+        "without": [
+          1,
+          3
+        ],
+        "with_cut": [
+          1,
+          2,
+          3
+        ],
+        "after_step": 2,
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "neighbor",
+        "through": 4,
+        "without": [
+          1,
+          2
+        ],
+        "with_cut": [
+          1,
+          2,
+          3
+        ],
+        "after_step": 3,
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "unsplit",
+        "through": 4,
+        "cuts": [
+          1,
+          2
+        ],
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "unsplit",
+        "through": 4,
+        "cuts": [
+          1,
+          3
+        ],
+        "first": [
+          "model.ledger.balances"
+        ],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "unsplit",
+        "through": 4,
+        "cuts": [
+          2,
+          3
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      },
+      {
+        "kind": "unsplit",
+        "through": 4,
+        "cuts": [
+          1,
+          2,
+          3
+        ],
+        "first": [],
+        "models": {
+          "model.ledger.balances": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          },
+          "model.ledger.stg_transfers": {
+            "left_rows": 4,
+            "right_rows": 4,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true
+          }
+        }
+      }
+    ],
+    "first_difference": {
+      "kind": "neighbor",
+      "through": 3,
+      "without": [
+        3
+      ],
+      "with_cut": [
+        1,
+        3
+      ],
+      "after_step": 1,
+      "first": [
+        "model.ledger.balances"
+      ]
+    },
+    "different_comparisons": 17,
+    "verdict": "sensitive"
+  },
+  "target_verdict": "sensitive",
+  "sql_diff": {
+    "status": "compared",
+    "initial_matches_refresh": true,
+    "changed": true,
+    "before_sha256": "009dddfb91f116a0916e5d294f494c18d63ff1a9b7ad35d31791e96eef6fd3f9",
+    "after_sha256": "399fef5081ac8da100fd0128a1d5b875764f44c36f9c3534f7498a6fc431ee2c",
+    "changed_clauses": [
+      "qualify",
+      "select_list"
+    ],
+    "feature_delta": {
+      "qualify_row_number": 1
+    }
+  },
+  "diagnosis": {
+    "status": "hypothesis",
+    "pattern": "qualify_row_number",
+    "witness": {
+      "through": 3,
+      "after_step": 1,
+      "without": [
+        3
+      ],
+      "with": [
+        1,
+        3
+      ],
+      "signals": [],
+      "comparison": "neighbor"
+    },
+    "counts": {
+      "left_only": 2,
+      "right_only": 2,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "changed_keys": 2
+    },
+    "next_check": "Check whether every event is needed before filtering to one ranked row."
+  },
+  "packages": [],
+  "planning": {
+    "mode": "exhaustive",
+    "seed": 0,
+    "budget": null,
+    "watch": [],
+    "signals": {},
+    "estimated_dbt_runs": 38,
+    "all_partitions": true,
+    "reuse_prefixes": true,
+    "independent_dbt_runs": 48
+  },
+  "version": "0.4.0",
+  "verdict": "sensitive",
+  "model": "balances",
+  "case_sha256": "7f0c692774b8de67d4dbeb73f5ef87276212edf4f457f5a90c58479721237731",
+  "project_sha256": "fbfddbed8ef0bd3e158784a3c130a134b8ab8862eda196bc20577409d1cced3f",
+  "target": {
+    "schema": "main",
+    "alias": "bin_stock",
+    "strategy": "delete+insert",
+    "nodes": [
+      "balances",
+      "stg_transfers"
+    ]
+  },
+  "versions": {
+    "dbt-core": "1.10.22",
+    "dbt-duckdb": "1.10.1",
+    "duckdb": "1.4.4"
+  },
+  "key": [
+    "bin"
+  ],
+  "ignored": [],
+  "steps": 4,
+  "summary": {
+    "tested_plans": 8,
+    "possible_plans": 8,
+    "plans_differing_from_refresh": 4,
+    "final_differences_from_unsplit": 4,
+    "neighbor_pairs": 12,
+    "changed_pairs": 8,
+    "dbt_runs": 38,
+    "repeat_count": 2,
+    "full_refresh_prefixes": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "trials": [
+    {
+      "cuts": [],
+      "checkpoints": [
+        {
+          "through": 4,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        1
+      ],
+      "checkpoints": [
+        {
+          "through": 1,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 4,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        2
+      ],
+      "checkpoints": [
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 4,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        1,
+        2
+      ],
+      "checkpoints": [
+        {
+          "through": 1,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 4,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        3
+      ],
+      "checkpoints": [
+        {
+          "through": 3,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 4,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        1,
+        3
+      ],
+      "checkpoints": [
+        {
+          "through": 1,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 3,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        },
+        {
+          "through": 4,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        2,
+        3
+      ],
+      "checkpoints": [
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 3,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 4,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "cuts": [
+        1,
+        2,
+        3
+      ],
+      "checkpoints": [
+        {
+          "through": 1,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 2,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 3,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 4,
+          "vs_refresh": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "after_step": 1,
+      "without": [],
+      "with": [
+        1
+      ],
+      "comparisons": [
+        {
+          "through": 4,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 2,
+      "without": [],
+      "with": [
+        2
+      ],
+      "comparisons": [
+        {
+          "through": 4,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 1,
+      "without": [
+        2
+      ],
+      "with": [
+        1,
+        2
+      ],
+      "comparisons": [
+        {
+          "through": 2,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 4,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 2,
+      "without": [
+        1
+      ],
+      "with": [
+        1,
+        2
+      ],
+      "comparisons": [
+        {
+          "through": 4,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 3,
+      "without": [],
+      "with": [
+        3
+      ],
+      "comparisons": [
+        {
+          "through": 4,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 1,
+      "without": [
+        3
+      ],
+      "with": [
+        1,
+        3
+      ],
+      "comparisons": [
+        {
+          "through": 3,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        },
+        {
+          "through": 4,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 3,
+      "without": [
+        1
+      ],
+      "with": [
+        1,
+        3
+      ],
+      "comparisons": [
+        {
+          "through": 4,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 2,
+      "without": [
+        3
+      ],
+      "with": [
+        2,
+        3
+      ],
+      "comparisons": [
+        {
+          "through": 3,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 4,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 3,
+      "without": [
+        2
+      ],
+      "with": [
+        2,
+        3
+      ],
+      "comparisons": [
+        {
+          "through": 4,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 1,
+      "without": [
+        2,
+        3
+      ],
+      "with": [
+        1,
+        2,
+        3
+      ],
+      "comparisons": [
+        {
+          "through": 2,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 3,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        },
+        {
+          "through": 4,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 0,
+            "right_only": 0,
+            "equal": true,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 0,
+            "changed_columns": {}
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 2,
+      "without": [
+        1,
+        3
+      ],
+      "with": [
+        1,
+        2,
+        3
+      ],
+      "comparisons": [
+        {
+          "through": 3,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        },
+        {
+          "through": 4,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "after_step": 3,
+      "without": [
+        1,
+        2
+      ],
+      "with": [
+        1,
+        2,
+        3
+      ],
+      "comparisons": [
+        {
+          "through": 4,
+          "diff": {
+            "left_rows": 2,
+            "right_rows": 2,
+            "schema_equal": true,
+            "left_only": 2,
+            "right_only": 2,
+            "equal": false,
+            "missing_keys": 0,
+            "extra_keys": 0,
+            "changed_keys": 2,
+            "changed_columns": {
+              "units": 2
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

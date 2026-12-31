@@ -1,0 +1,81 @@
+{
+  "model": "fct_orders",
+  "key": [
+    "order_id"
+  ],
+  "relations": {
+    "raw.order_events": {
+      "columns": {
+        "event_id": "INTEGER",
+        "order_id": "INTEGER",
+        "customer_id": "INTEGER",
+        "ordered_at": "DATE",
+        "effective_at": "TIMESTAMP",
+        "status": "VARCHAR",
+        "gross_cents": "INTEGER",
+        "refund_cents": "INTEGER",
+        "ingest_batch": "INTEGER"
+      }
+    }
+  },
+  "steps": [
+    {
+      "raw.order_events": [
+        [
+          1,
+          1,
+          1,
+          "2026-01-15",
+          "2026-01-15 12:00:00",
+          "paid",
+          1800,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "raw.order_events": [
+        [
+          2,
+          2,
+          1,
+          "2026-01-09",
+          "2026-01-09 12:00:00",
+          "paid",
+          1800,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "raw.order_events": [
+        [
+          3,
+          3,
+          1,
+          "2026-01-16",
+          "2026-01-16 12:00:00",
+          "paid",
+          1800,
+          0,
+          3
+        ]
+      ]
+    }
+  ],
+  "plans": [
+    [],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ]
+}

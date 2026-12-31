@@ -1,0 +1,12 @@
+{
+  "id": "batchrift",
+  "title": "BatchRift · Test incremental dbt models across batch boundaries",
+  "description": "Replay the same events in different batches. Find where an incremental dbt model diverges from a full refresh on DuckDB or PostgreSQL.",
+  "tagline": "test incremental dbt models across batch boundaries",
+  "note": "Local replay · No data leaves this demo.",
+  "repo": "onerkoray/batchrift",
+  "licence": "Apache-2.0",
+  "logo": "../brand/logo.svg",
+  "profilePage": true,
+  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+}

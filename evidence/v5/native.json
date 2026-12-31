@@ -1,0 +1,26 @@
+[
+  {
+    "project": "energy",
+    "project_sha256": "04ab449a78b20ba4dbe4a718c67293c8747d0ccaba3e1e7400a0044715bdeb2c",
+    "case_sha256": "526368ddc25ef0a935d7ccc2990fb39f9a5fe56adc87bc5c855de0771f8a31b9",
+    "verdict": "inconclusive",
+    "engine": "postgres",
+    "first_error": "Two-argument rounding on double precision"
+  },
+  {
+    "project": "industrial",
+    "project_sha256": "53dd061f25ef9d8a3e8d8e198c549f29e869d639b8bc1df3f5132508884bc9e0",
+    "case_sha256": "b7711379dd487a2766869eef2bd3c5c366a1744ae2b07808da2da98e4bc32341",
+    "verdict": "inconclusive",
+    "engine": "postgres",
+    "first_error": "TRY_CAST expression in staging views"
+  },
+  {
+    "project": "territories",
+    "project_sha256": "2322676cb4dbdc135dfa26d19b695db0dc537f1223a8d908c54ad941710e1b73",
+    "case_sha256": "ebdafd868e4f95007199d383c4d5216f9686cf048cf5ab684dfec7861d2f81c5",
+    "verdict": "inconclusive",
+    "engine": "postgres",
+    "first_error": "Unquoted interval in the incremental path"
+  }
+]

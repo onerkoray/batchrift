@@ -1,0 +1,6 @@
+[
+  {"seq": 1, "tick": 9,  "delta_a": -10},
+  {"seq": 2, "tick": 10, "delta_a": -30},
+  {"seq": 3, "tick": 10, "delta_a":   5},
+  {"seq": 4, "tick": 11, "delta_a": -10}
+]

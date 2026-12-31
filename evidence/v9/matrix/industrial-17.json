@@ -1,0 +1,266 @@
+{
+  "format": "batchrift.matrix/1",
+  "version": "0.9.0",
+  "case_sha256": "64a9878d0d2b241054ab0c28b61580602b690f29638292943bf1a85af74f10c8",
+  "project_sha256": "53dd061f25ef9d8a3e8d8e198c549f29e869d639b8bc1df3f5132508884bc9e0",
+  "postgres_project_sha256": "3c572eae293ba1874570220c15d88d1630b39f4786c94d8a9c2f7582c9119727",
+  "postgres_packages": [],
+  "model": "fct_energy_efficiency",
+  "packages": [],
+  "versions": {
+    "duckdb": {
+      "adapter": "1.10.1",
+      "database": "1.4.4"
+    },
+    "postgres": {
+      "adapter": "1.10.0",
+      "database": "170012"
+    }
+  },
+  "workers": 2,
+  "repeats": 2,
+  "dbt_runs": 20,
+  "sql_change": {
+    "status": "compared",
+    "initial_matches_refresh": true,
+    "changed": true,
+    "before_sha256": "cc51159d2ac28e8d0e557727b573988a5242f07ae167edab67078d798135813a",
+    "after_sha256": "cc1f11827501fc78ce8bdb6398ba0c54b8b87d533892d007ce869c1f932c62a8",
+    "changed_clauses": [
+      "select_list",
+      "where_clause"
+    ],
+    "feature_delta": {
+      "bounded_lookback": 1,
+      "lower_bound": 1
+    }
+  },
+  "checkpoints": [
+    {
+      "engine": "duckdb",
+      "task": "refresh-1",
+      "through": 1,
+      "rows": 12
+    },
+    {
+      "engine": "duckdb",
+      "task": "refresh-2",
+      "through": 2,
+      "rows": 16
+    },
+    {
+      "engine": "duckdb",
+      "task": "plan-0",
+      "through": 2,
+      "rows": 16
+    },
+    {
+      "engine": "duckdb",
+      "task": "plan-1",
+      "through": 1,
+      "rows": 12
+    },
+    {
+      "engine": "duckdb",
+      "task": "plan-1",
+      "through": 2,
+      "rows": 16
+    },
+    {
+      "engine": "postgres",
+      "task": "refresh-1",
+      "through": 1,
+      "rows": 12
+    },
+    {
+      "engine": "postgres",
+      "task": "refresh-2",
+      "through": 2,
+      "rows": 16
+    },
+    {
+      "engine": "postgres",
+      "task": "plan-0",
+      "through": 2,
+      "rows": 16
+    },
+    {
+      "engine": "postgres",
+      "task": "plan-1",
+      "through": 1,
+      "rows": 12
+    },
+    {
+      "engine": "postgres",
+      "task": "plan-1",
+      "through": 2,
+      "rows": 16
+    }
+  ],
+  "inputs": [
+    {
+      "format": "csv",
+      "sha256": "b44f26f7dca41fc30dee42c2c779974ef9154d9a73e4f61bb12545e613fb1e54",
+      "rows": 4
+    },
+    {
+      "format": "csv",
+      "sha256": "d91d7a5e58adab4d4513fdf588f04f716ea744f10a45015058e93a04d39c7f11",
+      "rows": 12
+    },
+    {
+      "format": "csv",
+      "sha256": "a21b67cbecc5379a417a7c1c876958df2897f87529ff62c7ec8a4cc71cea5327",
+      "rows": 12
+    },
+    {
+      "format": "parquet",
+      "sha256": "3c0bb66f6b28884cb7a1bca9e9e405154f436d947ec205b6b6279317e9330a19",
+      "rows": 4
+    },
+    {
+      "format": "parquet",
+      "sha256": "8498d5ed3a34b27e54501914f4627862abc52f24cfbf4fd489619984714e927e",
+      "rows": 16
+    },
+    {
+      "format": "parquet",
+      "sha256": "4f90e92f4814e4aaa1bc069b79b6eaabd5107b0d51ce65363dc8e011a3e3c086",
+      "rows": 16
+    }
+  ],
+  "stream": {
+    "chunk_rows": 3,
+    "encodings": [
+      "portable"
+    ],
+    "observed_rows": 144
+  },
+  "performance": {
+    "independent_runs": 20,
+    "reuse": false,
+    "engines": {
+      "duckdb": {
+        "calls": 10,
+        "hits": 0,
+        "skipped": 0,
+        "snapshots": 0
+      },
+      "postgres": {
+        "calls": 10,
+        "hits": 0,
+        "skipped": 0,
+        "snapshots": 0
+      }
+    },
+    "elapsed_ms": 44587
+  },
+  "tasks": [
+    {
+      "id": "refresh-1",
+      "refresh": true,
+      "ends": [
+        1
+      ]
+    },
+    {
+      "id": "refresh-2",
+      "refresh": true,
+      "ends": [
+        2
+      ]
+    },
+    {
+      "id": "plan-0",
+      "refresh": false,
+      "ends": [
+        2
+      ],
+      "cuts": []
+    },
+    {
+      "id": "plan-1",
+      "refresh": false,
+      "ends": [
+        1,
+        2
+      ],
+      "cuts": [
+        1
+      ]
+    }
+  ],
+  "engines": {
+    "duckdb": {
+      "verdict": "stable",
+      "refresh_mismatches": [],
+      "schedule_differences": []
+    },
+    "postgres": {
+      "verdict": "stable",
+      "refresh_mismatches": [],
+      "schedule_differences": []
+    }
+  },
+  "parity": "equal",
+  "comparisons": [
+    {
+      "task": "refresh-1",
+      "through": 1,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 12,
+      "right_rows": 12,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "refresh-2",
+      "through": 2,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 16,
+      "right_rows": 16,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-0",
+      "through": 2,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 16,
+      "right_rows": 16,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-1",
+      "through": 1,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 12,
+      "right_rows": 12,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-1",
+      "through": 2,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 16,
+      "right_rows": 16,
+      "left_only": 0,
+      "right_only": 0
+    }
+  ],
+  "verdict": "stable",
+  "diagnosis": {
+    "format": "batchrift.diagnosis/1",
+    "model": "fct_energy_efficiency",
+    "verdict": "stable",
+    "findings": 0,
+    "status": "no_difference"
+  }
+}

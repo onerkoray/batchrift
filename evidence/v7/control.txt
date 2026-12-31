@@ -1,0 +1,2 @@
+PostgreSQL build differs. Excluding that build number.
+PASS control | stable | 20 calls | elapsed time excluded

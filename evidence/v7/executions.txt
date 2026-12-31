@@ -1,0 +1,15 @@
+PASS payments | PostgreSQL 16 | sensitive | 40 calls | same outcome as 0.6.0
+PASS payments | PostgreSQL 17 | sensitive | 40 calls | same outcome as 0.6.0
+PASS payments | PostgreSQL 18 | sensitive | 40 calls | same outcome as 0.6.0
+PASS industrial | PostgreSQL 16 | stable | 20 calls | same outcome as 0.6.0
+PASS industrial | PostgreSQL 17 | stable | 20 calls | same outcome as 0.6.0
+PASS industrial | PostgreSQL 18 | stable | 20 calls | same outcome as 0.6.0
+PASS territories | PostgreSQL 16 | stable | 20 calls | same outcome as 0.6.0
+PASS territories | PostgreSQL 17 | stable | 20 calls | same outcome as 0.6.0
+PASS territories | PostgreSQL 18 | stable | 20 calls | same outcome as 0.6.0
+PASS energy | PostgreSQL 16 | sensitive | 20 calls | same outcome as 0.6.0
+PASS energy | PostgreSQL 17 | sensitive | 20 calls | same outcome as 0.6.0
+PASS energy | PostgreSQL 18 | sensitive | 20 calls | same outcome as 0.6.0
+PASS PG 16 | 10000000 final rows per engine | 40000000 paired rows | 269.896 s | 1135.24 MiB
+PASS PG 17 | 10000000 final rows per engine | 40000000 paired rows | 502.438 s | 1145.81 MiB
+PASS PG 18 | 10000000 final rows per engine | 40000000 paired rows | 523.589 s | 1179.36 MiB

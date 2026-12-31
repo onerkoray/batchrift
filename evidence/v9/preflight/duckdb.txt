@@ -1,0 +1,7 @@
+{"format": "batchrift.soak-journal/1", "engine": "duckdb", "database": "1.4.4", "seconds": 7, "interval": 1, "max_gap": 120, "interrupt_every": 1, "width": 1024}
+{"cycle": 1, "rows": 1024, "elapsed_ms": 511, "exit": 77, "verified": true}
+{"cycle": 2, "rows": 2048, "elapsed_ms": 2264, "exit": 77, "verified": true}
+{"cycle": 3, "rows": 3072, "elapsed_ms": 3597, "exit": 77, "verified": true}
+{"cycle": 4, "rows": 4096, "elapsed_ms": 5162, "exit": 77, "verified": true}
+{"cycle": 5, "rows": 5120, "elapsed_ms": 6546, "exit": 77, "verified": true}
+{"cycle": 6, "rows": 6144, "elapsed_ms": 8232, "exit": 77, "verified": true}

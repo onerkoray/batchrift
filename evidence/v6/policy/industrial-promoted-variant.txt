@@ -1,0 +1,8 @@
+<!-- batchrift-policy-v1 -->
+## BatchRift · PASS
+
+| Target | Result | Engine parity | Schedules | dbt runs | Elapsed |
+|---|---|---|---:|---:|---:|
+| `fct_energy_efficiency` | stable | equal | 2 | 20 | 38259 ms |
+
+All policy requirements met

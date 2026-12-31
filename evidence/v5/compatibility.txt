@@ -1,0 +1,16 @@
+PASS industrial | stable | 2 plans | 10 dbt invocations
+PASS territories | stable | 2 plans | 10 dbt invocations
+PASS payments-7 | stable | 4 plans | 20 dbt invocations
+PASS payments-8 | sensitive | 4 plans | 20 dbt invocations
+PASS energy-48 | stable | 4 plans | 20 dbt invocations
+PASS energy-49 | sensitive | 4 plans | 20 dbt invocations
+PASS ledger-broken | sensitive | 8 plans | 38 dbt invocations
+PASS ledger-fixed | stable | 8 plans | 38 dbt invocations
+PASS payments-neutral | stable | 2 plans | 10 dbt invocations
+PASS payments-64 | sensitive | 2 plans | 10 dbt invocations
+PASS payments-smart | sensitive | 2 plans | 34 dbt invocations
+PASS payments-reduced | sensitive | 2 plans | 10 dbt invocations
+PASS energy-smart | sensitive | 2 plans | 22 dbt invocations
+PASS energy-reduced | sensitive | 2 plans | 10 dbt invocations
+48 schedules, 96 checkpoints and 48 neighboring pairs.
+14 reports checked, 272 dbt invocations including reduction, 14 baseline comparisons.

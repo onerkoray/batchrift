@@ -1,0 +1,21 @@
+{"format": "batchrift.server-journal/1", "engine": "postgres", "database": "180007", "seconds": 86400, "interval": 30, "max_gap": 120, "interrupt_every": 10, "width": 1024}
+{"cycle": 1, "restart_ms": 0, "rows": 1024, "elapsed_ms": 43, "exit": 0, "verified": true}
+{"cycle": 2, "restart_ms": 0, "rows": 2048, "elapsed_ms": 30508, "exit": 0, "verified": true}
+{"cycle": 3, "restart_ms": 0, "rows": 3072, "elapsed_ms": 61100, "exit": 0, "verified": true}
+{"cycle": 4, "restart_ms": 0, "rows": 4096, "elapsed_ms": 91166, "exit": 0, "verified": true}
+{"cycle": 5, "restart_ms": 0, "rows": 5120, "elapsed_ms": 121308, "exit": 0, "verified": true}
+{"cycle": 6, "restart_ms": 0, "rows": 6144, "elapsed_ms": 151386, "exit": 0, "verified": true}
+{"cycle": 7, "restart_ms": 0, "rows": 7168, "elapsed_ms": 181478, "exit": 0, "verified": true}
+{"cycle": 8, "restart_ms": 0, "rows": 8192, "elapsed_ms": 211591, "exit": 0, "verified": true}
+{"cycle": 9, "restart_ms": 0, "rows": 9216, "elapsed_ms": 241969, "exit": 0, "verified": true}
+{"cycle": 10, "restart_ms": 351, "rows": 10240, "elapsed_ms": 272588, "exit": 77, "verified": true}
+{"cycle": 11, "restart_ms": 0, "rows": 11264, "elapsed_ms": 302686, "exit": 0, "verified": true}
+{"cycle": 12, "restart_ms": 0, "rows": 12288, "elapsed_ms": 332971, "exit": 0, "verified": true}
+{"cycle": 13, "restart_ms": 0, "rows": 13312, "elapsed_ms": 363161, "exit": 0, "verified": true}
+{"cycle": 14, "restart_ms": 0, "rows": 14336, "elapsed_ms": 393346, "exit": 0, "verified": true}
+{"cycle": 15, "restart_ms": 0, "rows": 15360, "elapsed_ms": 423491, "exit": 0, "verified": true}
+{"cycle": 16, "restart_ms": 0, "rows": 16384, "elapsed_ms": 453575, "exit": 0, "verified": true}
+{"cycle": 17, "restart_ms": 0, "rows": 17408, "elapsed_ms": 483979, "exit": 0, "verified": true}
+{"cycle": 18, "restart_ms": 0, "rows": 18432, "elapsed_ms": 514060, "exit": 0, "verified": true}
+{"cycle": 19, "restart_ms": 0, "rows": 19456, "elapsed_ms": 544121, "exit": 0, "verified": true}
+{"cycle": 20, "restart_ms": 243, "rows": 20480, "elapsed_ms": 574633, "exit": 77, "verified": true}

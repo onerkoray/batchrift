@@ -1,0 +1,6 @@
+{"format": "batchrift.server-journal/1", "engine": "postgres", "database": "180007", "seconds": 7, "interval": 1, "max_gap": 120, "interrupt_every": 1, "width": 1024}
+{"cycle": 1, "restart_ms": 150, "rows": 1024, "elapsed_ms": 416, "exit": 77, "verified": true}
+{"cycle": 2, "restart_ms": 300, "rows": 2048, "elapsed_ms": 2316, "exit": 77, "verified": true}
+{"cycle": 3, "restart_ms": 268, "rows": 3072, "elapsed_ms": 4038, "exit": 77, "verified": true}
+{"cycle": 4, "restart_ms": 480, "rows": 4096, "elapsed_ms": 6301, "exit": 77, "verified": true}
+{"cycle": 5, "restart_ms": 206, "rows": 5120, "elapsed_ms": 8004, "exit": 77, "verified": true}

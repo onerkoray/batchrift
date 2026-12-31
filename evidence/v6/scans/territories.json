@@ -1,0 +1,22 @@
+{
+  "format": "batchrift.port/1",
+  "project_sha256": "2322676cb4dbdc135dfa26d19b695db0dc537f1223a8d908c54ad941710e1b73",
+  "model": "dim_territories",
+  "models": [
+    "dim_territories",
+    "stg_territories"
+  ],
+  "promote_division": false,
+  "findings": [
+    {
+      "resource": "models/curated/dim_territories.sql",
+      "line": 88,
+      "rule": "interval",
+      "action": "candidate",
+      "guidance": "Quote the interval value and unit."
+    }
+  ],
+  "outputs": {
+    "models/curated/dim_territories.sql": "b4a5e0a64c69d2d2524b7bb0465a8661a85b909a9105c034478eb9f6fd464490"
+  }
+}

@@ -1,0 +1,5 @@
+PASS 4 projects | 12 paired matrices | 78 matching checkpoints | 300 calls
+PASS 6 additional projects | 12 matrices | 6 stable ordered controls | 5 late losses | 264 calls
+PASS 2 local events | 4 matrices | 80 calls
+PASS 600-second paired rehearsal | 24-hour threshold correctly blocked
+PASS 10 external projects | 28 retained matrices | 644 dbt calls | site reproduced

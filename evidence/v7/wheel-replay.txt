@@ -1,0 +1,1 @@
+PASS industrial | PostgreSQL 18 | stable | 20 calls | same outcome as 0.6.0

@@ -1,0 +1,12 @@
+PASS energy | PG 16 | sensitive | 20 calls | matched archived comparisons
+PASS energy | PG 17 | sensitive | 20 calls | matched archived comparisons
+PASS energy | PG 18 | sensitive | 20 calls | matched archived comparisons
+PASS industrial | PG 16 | stable | 20 calls | matched archived comparisons
+PASS industrial | PG 17 | stable | 20 calls | matched archived comparisons
+PASS industrial | PG 18 | stable | 20 calls | matched archived comparisons
+PASS payments | PG 16 | sensitive | 40 calls | matched archived comparisons
+PASS payments | PG 17 | sensitive | 40 calls | matched archived comparisons
+PASS payments | PG 18 | sensitive | 40 calls | matched archived comparisons
+PASS territories | PG 16 | stable | 20 calls | matched archived comparisons
+PASS territories | PG 17 | stable | 20 calls | matched archived comparisons
+PASS territories | PG 18 | stable | 20 calls | matched archived comparisons

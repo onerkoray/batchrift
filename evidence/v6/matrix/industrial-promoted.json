@@ -1,0 +1,143 @@
+{
+  "format": "batchrift.matrix/1",
+  "version": "0.6.0",
+  "case_sha256": "b7711379dd487a2766869eef2bd3c5c366a1744ae2b07808da2da98e4bc32341",
+  "project_sha256": "53dd061f25ef9d8a3e8d8e198c549f29e869d639b8bc1df3f5132508884bc9e0",
+  "postgres_project_sha256": "3c572eae293ba1874570220c15d88d1630b39f4786c94d8a9c2f7582c9119727",
+  "postgres_packages": [],
+  "model": "fct_energy_efficiency",
+  "packages": [],
+  "versions": {
+    "duckdb": {
+      "adapter": "1.10.1",
+      "database": "1.4.4"
+    },
+    "postgres": {
+      "adapter": "1.10.0",
+      "database": "160002"
+    }
+  },
+  "workers": 2,
+  "repeats": 2,
+  "dbt_runs": 20,
+  "performance": {
+    "independent_runs": 20,
+    "reuse": false,
+    "engines": {
+      "duckdb": {
+        "calls": 10,
+        "hits": 0,
+        "skipped": 0,
+        "snapshots": 0
+      },
+      "postgres": {
+        "calls": 10,
+        "hits": 0,
+        "skipped": 0,
+        "snapshots": 0
+      }
+    },
+    "elapsed_ms": 38259
+  },
+  "tasks": [
+    {
+      "id": "refresh-1",
+      "refresh": true,
+      "ends": [
+        1
+      ]
+    },
+    {
+      "id": "refresh-2",
+      "refresh": true,
+      "ends": [
+        2
+      ]
+    },
+    {
+      "id": "plan-0",
+      "refresh": false,
+      "ends": [
+        2
+      ],
+      "cuts": []
+    },
+    {
+      "id": "plan-1",
+      "refresh": false,
+      "ends": [
+        1,
+        2
+      ],
+      "cuts": [
+        1
+      ]
+    }
+  ],
+  "engines": {
+    "duckdb": {
+      "verdict": "stable",
+      "refresh_mismatches": [],
+      "schedule_differences": []
+    },
+    "postgres": {
+      "verdict": "stable",
+      "refresh_mismatches": [],
+      "schedule_differences": []
+    }
+  },
+  "parity": "equal",
+  "comparisons": [
+    {
+      "task": "refresh-1",
+      "through": 1,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 12,
+      "right_rows": 12,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "refresh-2",
+      "through": 2,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 16,
+      "right_rows": 16,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-0",
+      "through": 2,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 16,
+      "right_rows": 16,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-1",
+      "through": 1,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 12,
+      "right_rows": 12,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "task": "plan-1",
+      "through": 2,
+      "equal": true,
+      "schema_equal": true,
+      "left_rows": 16,
+      "right_rows": 16,
+      "left_only": 0,
+      "right_only": 0
+    }
+  ],
+  "verdict": "stable"
+}

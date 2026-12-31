@@ -1,0 +1,72 @@
+{
+  "model": "fct_orders",
+  "key": [
+    "order_id"
+  ],
+  "relations": {
+    "main.raw_orders": {
+      "columns": {
+        "order_id": "VARCHAR",
+        "customer_id": "VARCHAR",
+        "order_ts": "VARCHAR",
+        "status": "VARCHAR",
+        "amount_aed": "VARCHAR",
+        "payment_method": "VARCHAR"
+      }
+    }
+  },
+  "steps": [
+    {
+      "main.raw_orders": [
+        [
+          "1",
+          "c1",
+          "2026-01-15 12:00:00",
+          "Paid",
+          "15.00",
+          "Card"
+        ]
+      ]
+    },
+    {
+      "main.raw_orders": [
+        [
+          "2",
+          "c1",
+          "2026-01-09 12:00:00",
+          "Paid",
+          "15.00",
+          "Card"
+        ]
+      ]
+    },
+    {
+      "main.raw_orders": [
+        [
+          "3",
+          "c1",
+          "2026-01-16 12:00:00",
+          "Paid",
+          "15.00",
+          "Card"
+        ]
+      ]
+    }
+  ],
+  "plans": [
+    [],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "ignore": [
+    "loaded_at"
+  ]
+}

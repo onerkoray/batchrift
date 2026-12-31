@@ -1,0 +1,17 @@
+PASS branch/branch | 4 models | 2 differing comparisons
+PASS branch/masked | 3 models | 2 differing comparisons
+PASS payments-8 | 3 models | 7 differing comparisons
+PASS payments-7 | 3 models | 0 differing comparisons
+PASS payments-64 | 3 models | 2 differing comparisons
+PASS payments-neutral | 3 models | 0 differing comparisons
+PASS payments-smart | 3 models | 2 differing comparisons
+PASS payments-reduced | 3 models | 2 differing comparisons
+PASS energy-49 | 5 models | 7 differing comparisons
+PASS energy-48 | 5 models | 0 differing comparisons
+PASS energy-smart | 5 models | 2 differing comparisons
+PASS energy-reduced | 5 models | 2 differing comparisons
+PASS industrial | 6 models | 0 differing comparisons
+PASS territories | 2 models | 0 differing comparisons
+PASS ledger-broken | 2 models | 17 differing comparisons
+PASS ledger-fixed | 2 models | 0 differing comparisons
+PASS 180 comparisons, 540 model outputs, 45 differing comparisons, 3 generated tests, explorer and 2 workload records

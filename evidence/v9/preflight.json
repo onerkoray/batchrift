@@ -1,0 +1,38 @@
+{
+  "format": "batchrift.endurance/1",
+  "requested_seconds": 7,
+  "smoke": true,
+  "decision": "pass",
+  "jobs": [
+    {
+      "format": "batchrift.soak/1",
+      "engine": "duckdb",
+      "database": "1.4.4",
+      "requested_seconds": 7,
+      "elapsed_ms": 8232,
+      "cycles": 6,
+      "recovered": 6,
+      "rows": 6144,
+      "worst_gap_ms": 1753,
+      "limit_ms": 120000,
+      "journal_sha256": "c32c448b85a72f70f70e2e45fae1fc8fcda3e2f948ccfd0a2bc931e7f6f6433b",
+      "decision": "pass"
+    },
+    {
+      "format": "batchrift.soak/1",
+      "server_restarts": 5,
+      "slowest_restart_ms": 480,
+      "engine": "postgres",
+      "database": "180007",
+      "requested_seconds": 7,
+      "elapsed_ms": 8004,
+      "cycles": 5,
+      "recovered": 5,
+      "rows": 5120,
+      "worst_gap_ms": 2263,
+      "limit_ms": 120000,
+      "journal_sha256": "c3719824c64f9208d00707f8ca6bd9568ec3f1b223dada1c2f575d8433bf7aa7",
+      "decision": "pass"
+    }
+  ]
+}

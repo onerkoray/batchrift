@@ -1,0 +1,43 @@
+{
+  "format": "batchrift.ci/1",
+  "project_sha256": "53dd061f25ef9d8a3e8d8e198c549f29e869d639b8bc1df3f5132508884bc9e0",
+  "selection": {
+    "format": "batchrift.impact/1",
+    "project": "industrial_operations",
+    "total_models": 7,
+    "direct_resources": 1,
+    "changed_paths": 1,
+    "fallback_all": false,
+    "selected_models": [
+      "fct_energy_efficiency",
+      "stg_energy"
+    ],
+    "incremental_models": [
+      "fct_energy_efficiency"
+    ],
+    "downstream_tests": 12,
+    "removed_resources": 0,
+    "max_depth": 1,
+    "selected_cases": [
+      "industrial.json"
+    ],
+    "uncovered": []
+  },
+  "runs": [
+    {
+      "case": "industrial.json",
+      "case_sha256": "64a9878d0d2b241054ab0c28b61580602b690f29638292943bf1a85af74f10c8",
+      "model": "fct_energy_efficiency",
+      "verdict": "stable",
+      "calls": 10,
+      "diagnosis": {
+        "format": "batchrift.diagnosis/1",
+        "model": "fct_energy_efficiency",
+        "verdict": "stable",
+        "findings": 0,
+        "status": "no_difference"
+      }
+    }
+  ],
+  "decision": "pass"
+}

@@ -1,0 +1,6 @@
+{
+  "model":"masked",
+  "key":["id"],
+  "relations":{"raw.feed":{"columns":{"id":"INTEGER","t":"INTEGER","amount":"INTEGER"}}},
+  "steps":[{"raw.feed":[[1,7,12]]},{"raw.feed":[[2,7,5]]}]
+}
