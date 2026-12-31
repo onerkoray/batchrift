@@ -27,6 +27,8 @@ jobs:
           python -m venv "$RUNNER_TEMP/tools"
           "$RUNNER_TEMP/tools/bin/pip" install build twine
           "$RUNNER_TEMP/tools/bin/python" -m build
+          python validation/normalize_sdist.py dist/*.tar.gz "$(git show -s --format=%ct HEAD)"
+          python validation/check_distribution.py dist
           "$RUNNER_TEMP/tools/bin/twine" check --strict dist/*
           python -m pip install -r requirements-postgres.txt dist/*.whl
           python -m pip check
@@ -68,11 +70,12 @@ jobs:
           set -euo pipefail
           [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
           test "$REVIEWED_COMMIT" = "$GITHUB_SHA"
-          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern 'endurance.zip'
+          gh api "repos/$GITHUB_REPOSITORY/contents/evidence/v10/day/evidence.zip?ref=$GITHUB_SHA" \
+            -H "Accept: application/vnd.github.raw+json" > endurance.zip
           echo "$EXPECTED  endurance.zip" | sha256sum --check --strict -
           sha256sum --check --strict SHA256SUMS
           python -m pip install dist/*.whl
-          batchrift qualify endurance.zip --out qualification.json
+          batchrift qualify endurance.zip --min-seconds 86400 --out qualification.json
           echo "Verified both recovery journals for at least 86400 seconds." >> "$GITHUB_STEP_SUMMARY"
   attest:
     if: inputs.publish && github.ref == 'refs/tags/v1.0.0'
@@ -109,3 +112,33 @@ jobs:
         with:
           attestations: true
           skip-existing: false
+
+  verify-install:
+    needs: publish
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: verified-python
+      - name: Install the public wheel in an empty environment without a checkout
+        run: |
+          set -euo pipefail
+          sha256sum --check --strict SHA256SUMS
+          python -m venv "$RUNNER_TEMP/clean"
+          source "$RUNNER_TEMP/clean/bin/activate"
+          mkdir registry
+          for attempt in {1..10}; do
+            python -m pip --isolated download --no-cache-dir --no-deps --only-binary=:all: \
+              --index-url https://pypi.org/simple -d registry batchrift==1.0.0 && break
+            sleep 15
+          done
+          cmp dist/*.whl registry/*.whl
+          python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple registry/*.whl
+          python -m pip check
+          test "$(batchrift --version)" = "BatchRift 1.0.0"
+          batchrift --help

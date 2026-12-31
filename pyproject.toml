@@ -6,7 +6,15 @@ build-backend = "setuptools.build_meta"
 name = "batchrift"
 version = "1.0.0"
 description = "Find the batch boundary that changes the output of an incremental dbt model."
-readme = "README.md"
+readme = "PYPI.md"
+keywords = ["dbt", "duckdb", "postgresql", "incremental", "data-testing"]
+classifiers = [
+  "Environment :: Console",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Testing",
+]
 requires-python = ">=3.11,<3.14"
 license = "Apache-2.0"
 dependencies = [
@@ -17,6 +25,13 @@ dependencies = [
   "sqlparse==0.5.4",
   "packaging>=23"
 ]
+
+[project.urls]
+Homepage = "https://batchrift.korayoner.dev/"
+Repository = "https://github.com/onerkoray/batchrift"
+Documentation = "https://github.com/onerkoray/batchrift/blob/v1.0.0/docs/cases.md"
+Issues = "https://github.com/onerkoray/batchrift/issues"
+Changelog = "https://github.com/onerkoray/batchrift/blob/v1.0.0/CHANGELOG.md"
 
 [project.optional-dependencies]
 postgres = ["dbt-postgres==1.10.0", "psycopg2-binary==2.9.13"]

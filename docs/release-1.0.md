@@ -1,6 +1,11 @@
 # Release operations for BatchRift 1.0.0
 
-The release archive is a local build. It contains code, tests, field observations, a signed distribution manifest and an offline product page. The GitHub, PyPI and Pages workflows are preparation for publication. They require separate external configuration. For the status of each check see [the verification report](validation.md).
+The original local archive and GitHub-built distributions have separate provenance.
+The public packages use the 1.0.0 runtime and a registry-specific description.
+The GitHub workflow checks the installed code, source archive and recovery inputs
+before requesting an OpenID Connect identity for PyPI. After publication, a job
+without a repository checkout downloads the public wheel, compares it byte for
+byte with the approved artifact and tests a clean installation.
 
 ## Verify the full-day run in this repository
 
@@ -63,7 +68,7 @@ The portable adapter preserves signed and unsigned DuckDB 128-bit output values 
 
 1. Inspect the reviewed commit, dependencies, workflows and event fixtures. Bootstrap the revision workflow on a trusted branch containing the checker. The pull request and merge group check uses the baseline case and read-only checkouts. Require **Compare base and candidate** on the protected branch and enable merge groups after a successful live rehearsal. Check the retained revision JSON and Markdown in the workflow artifacts. See [GitHub checks](github.md).
 2. Dispatch the release workflow with publishing disabled. Inspect the wheel, source distribution, SBOM and test logs. The inventory uses the installed runtime plus the PostgreSQL extra and both lock files. It excludes the operating system, external PostgreSQL binary, optional browser and build tooling.
-3. On a reviewed v1.0.0 tag, run the full-day test on an isolated host. Review the evidence and bind it to the exact tested commit. Upload its original ZIP as endurance.zip on the matching draft release. Protect the endurance environment with required reviewers. Give it ENDURANCE_SHA256 for that ZIP and ENDURANCE_COMMIT for the reviewed tag commit. The release job validates both values and runs the default qualification command. Never promote short rehearsal evidence.
+3. Protect the endurance environment with required reviewers and restrict deployments to the v1.0.0 tag. Review the original full-day ZIP in the repository. The recovery run predates the packaging commit. Its scope is the frozen runtime and supervisor, not a new run of the CI-built wheel. The distribution check compares all 38 runtime files against a digest from the original wheel and checks the supervisor and original evidence hashes. A runtime change requires new evidence and review. Set ENDURANCE_SHA256 to the reviewed ZIP digest and ENDURANCE_COMMIT to the tag commit approved for packaging. The workflow fetches the ZIP from this exact commit and replays both journals at the 86,400-second threshold.
 4. Set up PyPI Trusted Publishing for the intended repository, release.yml and the protected pypi environment. Allow the release tag only and require approval. The publisher uses OIDC. No long-lived upload token is stored. Confirm project ownership or name availability before publishing. The workflow does not overwrite a published version.
 5. Dispatch **Verify Python release** on the reviewed tag with publish enabled after the preceding checks. The protected jobs validate endurance, request provenance for both distributions and inventory, then upload the two Python formats. Inspect the actual registry and attestations before announcing availability. GitHub-built bytes may differ from local packages. The local one-time signature does not apply to a separate CI build.
 
