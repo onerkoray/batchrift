@@ -2,6 +2,8 @@
 
 **30 December 2026 · Linux x86-64 · Python 3.12.16 · Local build**
 
+Updated 31 December 2026 with the full-day audit and live deployment checks.
+
 Ten separate upstream dbt repositories were exercised. Seven selected models were sensitive to at least one tested batch boundary. Each of six additional projects passed with three records in time order. In five of those six, moving the oldest record into the second batch changed the incremental result. This describes the supplied test cases. It is not an estimate of failure rates in deployed warehouses.
 
 ## Release status
@@ -12,9 +14,9 @@ Ten separate upstream dbt repositories were exercised. Seven selected models wer
 | GitHub PR and merge group | Real local Git revisions and dbt runs, workflow lint, pass and block decisions | Hosted events, required check configuration and queue enforcement |
 | Ten external projects | 24 project matrices, 564 dbt calls, ten distinct repository IDs | Selected models and local data only |
 | Python distribution | Local Ed25519 signature, CycloneDX inventory, offline rebuild and Twine checks | Trusted Publishing, hosted provenance and registry upload |
-| Product site | Generic offline demo, target-specific local render and portfolio entry | Domain verification, deployment and public HTTPS checks |
+| Product site | [Vercel site](https://batchrift.korayoner.dev/) and [directory entry](https://oss.korayoner.dev/#batchrift) verified over HTTPS | Six viewport widths checked on the live site |
 
-The main suite passed 283 tests including 28 new cases, with 6 additional lab tests. The planner exercised 3,906 configurations. Archived release checks are separate. Runtime versions were dbt Core 1.10.22, dbt-duckdb 1.10.1, DuckDB 1.4.4, dbt-postgres 1.10.0 and psycopg2-binary 2.9.13. No production credentials or remote warehouse were used.
+The initial local suite passed 283 tests including 28 new cases, with 6 additional lab tests. The planner exercised 3,906 configurations. Archived release checks are separate. Runtime versions were dbt Core 1.10.22, dbt-duckdb 1.10.1, DuckDB 1.4.4, dbt-postgres 1.10.0 and psycopg2-binary 2.9.13. No production credentials or remote warehouse were used.
 
 ## Four paired projects
 
@@ -102,7 +104,7 @@ The count covers the retained final measurements. It excludes exploratory probes
 
 The CycloneDX 1.6 inventory covers the application and 56 pinned Python dependencies, with 103 dependency edges. It was checked against the CycloneDX JSON schema. The release manifest binds both Python artifacts and this inventory to a one-time local Ed25519 signature. A separate signature trust anchor is needed to authenticate a publisher. GitHub provenance and PyPI publication are still pending.
 
-The standalone page and the locally staged deployment passed Chromium checks at widths of 320, 390, 970 and 1,440 pixels. The browser exercises all 16 ledger states, three database versions, the two arrival orders and eight guide sections. The host-specific build also generated canonical metadata, favicon, CNAME, sitemap, robots file and a separate portfolio fragment. Account-specific output is excluded from the repository.
+The standalone page and the locally staged deployment passed Chromium checks at widths of 320, 390, 970 and 1,440 pixels. The browser exercises all 16 ledger states, three database versions, the two arrival orders and eight guide sections. The host-specific build also generated canonical metadata, favicon, CNAME, sitemap, robots file and a separate portfolio fragment. The published Vercel site in `public/` uses the directory design system, local fonts and a separate interactive demo. The live page passed layout checks at 320, 360, 390, 768, 1,024 and 1,440 pixels. The initial Windows CI run exposed an implicit newline conversion in the CSV fixture. The test now writes explicit LF bytes and a second regression checks CRLF inside a quoted field. Runtime code is unchanged.
 
 ## Verify the archive
 

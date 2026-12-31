@@ -35,7 +35,7 @@ class LocalFiles(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name).resolve()
         self.file = self.folder / "records.csv"
-        self.file.write_text('id,txt\n1,"first, item"\n2,\\N\n3,""\n4,"multi\nline"\n')
+        self.file.write_bytes(b'id,txt\n1,"first, item"\n2,\\N\n3,""\n4,"multi\nline"\n')
         self.columns = {"id": "BIGINT", "txt": "VARCHAR"}
         self.con = duckdb.connect(config={"threads": 1})
         self.addCleanup(self.con.close)
@@ -52,6 +52,12 @@ class LocalFiles(unittest.TestCase):
             self.con.execute("select * from dest order by id").fetchall(),
             [(1, "first, item"), (2, None), (3, ""), (4, "multi\nline")],
         )
+
+    def test_csv_preserves_embedded_crlf(self):
+        # Keep record and field line endings independent of the host platform.
+        self.file.write_bytes(b'id,txt\r\n1,"multi\r\nline"\r\n')
+        insert(self.con, False, "dest", self.columns, self.feed())
+        self.assertEqual(self.con.execute("from dest").fetchall(), [(1, "multi\r\nline")])
 
     def test_staged_immutable(self):
         item = self.feed()
